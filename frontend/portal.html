@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CIVIX.AI — Civic Portal</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Kannada:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+
+    <!-- Accessible Skip Link -->
+    <a href="#portal-main" class="skip-link">Skip to portal content</a>
+
+    <!-- Demo Role Switcher Bar -->
+    <div class="demo-role-bar">
+        <span>⚡ <strong>Role Quick-Switch:</strong></span>
+        <button class="demo-pill" onclick="switchUserRole('admin@bbmp.gov.in', 'admin123')">👔 Administrator</button>
+        <button class="demo-pill" onclick="switchUserRole('citizen@bengaluru.in', 'citizen123')">🧑 Citizen</button>
+        <button class="demo-pill" onclick="switchUserRole('officer.roads@bbmp.gov.in', 'officer123')">📋 Department
+            Officer</button>
+        <button class="demo-pill" onclick="switchUserRole('worker.rajesh@bbmp.gov.in', 'worker123')">🛠️ Field
+            Worker</button>
+    </div>
+
+    <!-- Main Navigation Bar -->
+    <header class="navbar">
+        <div class="nav-container">
+            <div class="brand">
+                <a href="index.html" style="display:flex; align-items:center; gap:0.85rem; text-decoration:none;">
+                    <div class="brand-logo">CX</div>
+                    <div class="brand-text">
+                        <h1 data-i18n="appName">CIVIX.AI</h1>
+                        <span id="userRoleBadge" style="font-weight:700; color:var(--color-espresso);">Loading...</span>
+                    </div>
+                </a>
+            </div>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link" data-i18n="navHome">Public Dashboard</a>
+                <span id="userNameLabel"
+                    style="font-size:0.9rem; font-weight:600; color:var(--color-espresso);">--</span>
+                <button id="langToggleBtn" class="lang-btn" onclick="toggleLang()">ಕನ್ನಡ</button>
+                <button class="btn btn-sm btn-secondary" onclick="handleLogout()" data-i18n="navLogout">Sign
+                    Out</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Portal Master Layout -->
+    <div class="portal-layout">
+
+        <!-- Sidebar Navigation -->
+        <aside class="portal-sidebar">
+            <div class="sidebar-heading" id="sidebarRoleHeading">Navigation</div>
+            <div id="sidebarNavItems" style="display:flex; flex-direction:column; gap:0.35rem;">
+                <!-- Populated dynamically based on user role -->
+            </div>
+        </aside>
+
+        <!-- Main Workspace View -->
+        <main class="portal-content" id="portal-main">
+
+            <!-- Alert / Notification Banner -->
+            <div id="portalAlert"
+                style="display:none; padding:0.85rem 1.25rem; border-radius:8px; margin-bottom:1.5rem; font-size:0.9rem;">
+            </div>
+
+            <!-- ==========================================
+                 VIEW 1: Citizen "My Complaints"
+                 ========================================== -->
+            <section id="view-citizen-complaints" class="portal-view" style="display:none;">
+                <div class="section-header">
+                    <div>
+                        <h3 data-i18n="tabMyComplaints">My Reported Civic Issues</h3>
+                        <p>Track progress, view field worker updates, and verify resolutions</p>
+                    </div>
+                    <button class="btn btn-accent" onclick="showView('citizen-new')">
+                        ➕ <span data-i18n="tabNewComplaint">Report New Grievance</span>
+                    </button>
+                </div>
+
+                <div class="card">
+                    <div class="table-responsive">
+                        <table class="civic-table">
+                            <thead>
+                                <tr>
+                                    <th data-i18n="thId">Tracking ID</th>
+                                    <th data-i18n="thTitle">Issue</th>
+                                    <th data-i18n="thCategory">Category</th>
+                                    <th data-i18n="thWard">Ward</th>
+                                    <th data-i18n="thPriority">Priority</th>
+                                    <th data-i18n="thStatus">Status</th>
+                                    <th>Upvotes</th>
+                                    <th data-i18n="thActions">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="citizenComplaintsTbody">
+                                <!-- Populated dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==========================================
+                 VIEW 2: Citizen "Report New Complaint" Wizard
+                 ========================================== -->
+            <section id="view-citizen-new" class="portal-view" style="display:none;">
+                <div class="section-header">
+                    <div>
+                        <h3 data-i18n="tabNewComplaint">Report a New Grievance</h3>
+                        <p>Our bilingual Agentic AI assists with category suggestions, priority detection, and prevents
+                            duplicates</p>
+                    </div>
+                </div>
+
+                <!-- 4-Step Progress Indicator per Section 19.5 -->
+                <div
+                    style="display:flex; justify-content:space-between; max-width:680px; margin:0 auto 1.5rem auto; position:relative;">
+                    <div style="text-align:center; flex:1;">
+                        <div
+                            style="width:32px; height:32px; border-radius:50%; background:var(--color-espresso); color:#FFFFFF; display:flex; align-items:center; justify-content:center; margin:0 auto 4px auto; font-weight:700; font-size:0.85rem;">
+                            1</div>
+                        <span style="font-size:0.75rem; font-weight:600; color:var(--color-espresso);">Category</span>
+                    </div>
+                    <div style="text-align:center; flex:1;">
+                        <div
+                            style="width:32px; height:32px; border-radius:50%; background:var(--color-espresso); color:#FFFFFF; display:flex; align-items:center; justify-content:center; margin:0 auto 4px auto; font-weight:700; font-size:0.85rem;">
+                            2</div>
+                        <span style="font-size:0.75rem; font-weight:600; color:var(--color-espresso);">Details &
+                            Photo</span>
+                    </div>
+                    <div style="text-align:center; flex:1;">
+                        <div
+                            style="width:32px; height:32px; border-radius:50%; background:var(--color-espresso); color:#FFFFFF; display:flex; align-items:center; justify-content:center; margin:0 auto 4px auto; font-weight:700; font-size:0.85rem;">
+                            3</div>
+                        <span style="font-size:0.75rem; font-weight:600; color:var(--color-espresso);">Location</span>
+                    </div>
+                    <div style="text-align:center; flex:1;">
+                        <div
+                            style="width:32px; height:32px; border-radius:50%; background:var(--color-sand); color:var(--color-text); display:flex; align-items:center; justify-content:center; margin:0 auto 4px auto; font-weight:700; font-size:0.85rem;">
+                            4</div>
+                        <span style="font-size:0.75rem; font-weight:600; color:var(--color-mocha);">Review &
+                            Submit</span>
+                    </div>
+                </div>
+
+                <!-- Duplicate Detection Warning Modal / Alert Banner -->
+                <div id="duplicateAlertBox" class="duplicate-banner" style="display:none;">
+                    <div class="duplicate-banner-icon">⚠️</div>
+                    <div style="flex:1;">
+                        <h4 style="color:#C2410C; margin-bottom:4px;" data-i18n="aiDuplicateAlert">Potential Duplicate
+                            Issue Detected!</h4>
+                        <p style="font-size:0.88rem; color:#9A3412; margin-bottom:8px;" data-i18n="aiDuplicateNotice">
+                            Another resident reported a similar problem within 300m. You can confirm their report to
+                            expedite repair without creating duplicate work.
+                        </p>
+                        <div id="duplicateDetails"
+                            style="font-size:0.85rem; margin-bottom:8px; background:#FFEDD5; padding:8px; border-radius:6px; border:1px solid #FDBA74;">
+                            <!-- Injected by AI detector -->
+                        </div>
+                        <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+                            <button id="btnUpvoteExisting" class="btn btn-sm btn-accent"
+                                onclick="confirmExistingFromAlert()" data-i18n="btnConfirmExisting">
+                                👍 Confirm Existing Issue (+1 Upvote)
+                            </button>
+                            <button class="btn btn-sm btn-secondary" onclick="dismissDuplicateAlert()">Continue
+                                Submitting Anyway</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AI Live Advisory Card (Cream Surface per Section 19.4) -->
+                <div class="ai-advisor-box">
+                    <div class="ai-header">
+                        <div style="display:flex; align-items:center; gap:0.5rem;">
+                            <span class="ai-badge">🤖 AI SUGGESTED CO-PILOT</span>
+                            <span style="font-size:0.85rem; font-weight:700; color:var(--color-espresso);">Real-time
+                                Bilingual Grievance Analysis</span>
+                        </div>
+                        <span id="aiInferenceStatus" style="font-size:0.8rem; color:var(--color-mocha);">Type
+                            description below to trigger AI</span>
+                    </div>
+
+                    <div
+                        style="display:grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap:1rem; margin-top:0.5rem;">
+                        <div>
+                            <span style="font-size:0.75rem; color:var(--color-mocha); font-weight:700;"
+                                data-i18n="aiCategoryMatch">AI Suggested Category</span>
+                            <div id="aiCategorySuggestion"
+                                style="font-size:1.05rem; font-weight:700; color:var(--color-espresso); margin:2px 0;">
+                                --</div>
+                            <div class="confidence-bar">
+                                <div id="aiConfidenceFill" class="confidence-fill" style="width:0%;"></div>
+                            </div>
+                            <span id="aiConfidenceText"
+                                style="font-size:0.75rem; color:#2F5222; font-weight:700;">--</span>
+                        </div>
+                        <div>
+                            <span style="font-size:0.75rem; color:var(--color-mocha); font-weight:700;"
+                                data-i18n="aiPriorityMatch">AI Assessed Urgency</span>
+                            <div id="aiPrioritySuggestion"
+                                style="font-size:1.05rem; font-weight:700; color:var(--color-espresso); margin:2px 0;">
+                                --</div>
+                            <span id="aiSlaTargetText"
+                                style="font-size:0.75rem; color:var(--color-mocha); font-weight:600;">SLA Target:
+                                --</span>
+                            <div id="aiReasonsText" style="font-size:0.75rem; color:#7A2A1A; font-style:italic;"></div>
+                        </div>
+                        <div>
+                            <span style="font-size:0.75rem; color:var(--color-mocha); font-weight:700;">Smart Department
+                                Routing</span>
+                            <div id="aiDeptSuggestion"
+                                style="font-size:0.95rem; font-weight:700; color:var(--color-espresso); margin:2px 0;">
+                                --</div>
+                            <span style="font-size:0.75rem; color:var(--color-mocha);">Automated Municipal Ward
+                                Allocation</span>
+                        </div>
+                    </div>
+
+                    <div style="margin-top:0.75rem;">
+                        <span style="font-size:0.75rem; color:var(--color-mocha); font-weight:600;">Alternative Category
+                            Suggestions:</span>
+                        <div id="aiAlternativePills" class="suggestion-pills">
+                            <!-- Populated with pills -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Registration Form -->
+                <form id="newComplaintForm" onsubmit="handleNewComplaintSubmit(event)">
+                    <div class="card">
+                        <div class="form-grid">
+                            <div class="form-group" style="grid-column: 1 / -1;">
+                                <label class="form-label" data-i18n="fieldTitle">Complaint Title</label>
+                                <input type="text" id="newTitle" class="form-control"
+                                    placeholder="E.g., Deep dangerous pothole on 80ft road near bus stop"
+                                    data-i18n="fieldTitlePh" required oninput="triggerAIClassification()">
+                            </div>
+                            <div class="form-group" style="grid-column: 1 / -1;">
+                                <div style="display:flex; justify-content:space-between; align-items:center;">
+                                    <label class="form-label" data-i18n="fieldDesc">Detailed Description (English or
+                                        ಕನ್ನಡ)</label>
+                                    <span id="descCharCount" style="font-size:0.75rem; color:var(--color-mocha);">0 /
+                                        500 characters</span>
+                                </div>
+                                <textarea id="newDesc" class="form-control" rows="4" maxlength="500"
+                                    placeholder="Describe the civic problem clearly. AI will auto-categorize and assess urgency in real-time..."
+                                    data-i18n="fieldDescPh" required
+                                    oninput="triggerAIClassification(); document.getElementById('descCharCount').innerText = this.value.length + ' / 500 characters';"></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" data-i18n="fieldCategory">Civic Category</label>
+                                <select id="newCategory" class="form-control" required>
+                                    <option value="Garbage Accumulation">Solid Waste Management (Garbage / ಕಸ)</option>
+                                    <option value="Potholes & Road Damage">Roads & Engineering (Potholes / ಗುಂಡಿ)
+                                    </option>
+                                    <option value="Broken Streetlights & Electrical">Electrical Maintenance
+                                        (Streetlights / ಬೀದಿ ದೀಪ)</option>
+                                    <option value="Blocked Drainage & Sewage">Drainage & Sanitation (ಚರಂಡಿ ಬ್ಲಾಕ್)
+                                    </option>
+                                    <option value="Water Leakage & Supply">Water Supply & Leakage (ನೀರಿನ ಸೋರಿಕೆ)
+                                    </option>
+                                    <option value="Public Health & Sanitation">Public Health & Sanitation (ಸಾರ್ವಜನಿಕ
+                                        ನೈರ್ಮಲ್ಯ)</option>
+                                    <option value="Other">Other Civic Issue (ಇತರೆ)</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" data-i18n="fieldPriority">Assessed Priority</label>
+                                <select id="newPriority" class="form-control" required>
+                                    <option value="Medium">Medium (48h SLA)</option>
+                                    <option value="High">High (24h SLA)</option>
+                                    <option value="Urgent">Urgent (6h SLA)</option>
+                                    <option value="Low">Low (72h SLA)</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" data-i18n="fieldWard">BBMP Ward</label>
+                                <select id="newWard" class="form-control" required onchange="handleWardChange()">
+                                    <!-- Populated from DB -->
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" data-i18n="fieldLandmark">Prominent Landmark</label>
+                                <input type="text" id="newLandmark" class="form-control"
+                                    placeholder="E.g., Opp. Central Mall Backgate">
+                            </div>
+                            <div class="form-group" style="grid-column: 1 / -1;">
+                                <label class="form-label" data-i18n="fieldAddress">Street Address / Locality</label>
+                                <input type="text" id="newAddress" class="form-control"
+                                    placeholder="E.g., 14th Cross, 5th Main, Sector 3">
+                            </div>
+                            <div class="form-group" style="grid-column: 1 / -1;">
+                                <label class="form-label" data-i18n="fieldPhoto">Attach Photograph Evidence</label>
+                                <input type="file" id="newPhoto" class="form-control" accept="image/*"
+                                    onchange="handlePhotoUploadPreview(this)">
+                                <div id="photoAnalysisPreview"
+                                    style="margin-top:6px; font-size:0.8rem; color:var(--color-mocha);"></div>
+                            </div>
+                        </div>
+
+                        <!-- Map Geotagging Picker -->
+                        <div style="margin-top:1.5rem;">
+                            <!-- Privacy Note -->
+                            <div style="font-size:0.8rem; color:var(--color-mocha); background:var(--color-bg); padding:8px 12px; border-radius:6px; margin-bottom:0.75rem; border:1px solid var(--color-sand);"
+                                data-i18n="privacyNote">
+                                🔒 Your phone number and exact address are not shown publicly. Only approximate location
+                                is visible on the community map.
+                            </div>
+
+                            <div
+                                style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.75rem;">
+                                <div>
+                                    <label class="form-label" style="margin-bottom:0;"
+                                        data-i18n="fieldLocation">Pinpoint Location on Map</label>
+                                    <span style="font-size:0.8rem; color:var(--color-mocha);">Click on the map or drag
+                                        the pin to set the exact issue location</span>
+                                </div>
+                                <button type="button" class="btn btn-sm btn-outline-primary"
+                                    onclick="detectUserLocation()" data-i18n="btnUseMyLocation">
+                                    📍 Detect My GPS Location
+                                </button>
+                            </div>
+
+                            <div id="pickerMap"></div>
+
+                            <div style="display:flex; gap:1rem; margin-top:0.75rem;">
+                                <input type="hidden" id="latitude" value="12.9716">
+                                <input type="hidden" id="longitude" value="77.5946">
+                                <span style="font-size:0.8rem; color:var(--color-mocha);" id="geoCoordsDisplay">GPS:
+                                    12.971600, 77.594600</span>
+                            </div>
+                        </div>
+
+                        <div style="margin-top:2rem; text-align:right;">
+                            <button type="submit" id="btnSubmitNewComplaint" class="btn btn-lg btn-accent"
+                                data-i18n="btnSubmitComplaint">
+                                Submit Grievance to Municipality
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </section>
+
+            <!-- ==========================================
+                 VIEW 3: Administrator / Officer "Triage & Dispatch"
+                 ========================================== -->
+            <section id="view-admin-triage" class="portal-view" style="display:none;">
+                <div class="section-header">
+                    <div>
+                        <h3 data-i18n="tabTriageQueue">Municipal AI Triage & Smart Dispatch</h3>
+                        <p>Review AI-categorized grievances, override priorities, and allocate field teams with SLA
+                            targets</p>
+                    </div>
+                    <div style="display:flex; gap:0.5rem;">
+                        <select id="triageFilterStatus" class="form-control" style="width:auto;"
+                            onchange="loadAdminComplaints()">
+                            <option value="">All Statuses</option>
+                            <option value="Submitted">Submitted (Pending Triage)</option>
+                            <option value="Under Review">Under Review</option>
+                            <option value="Assigned">Assigned</option>
+                            <option value="In Progress">In Progress</option>
+                            <option value="Resolved">Resolved</option>
+                        </select>
+                        <select id="triageFilterPriority" class="form-control" style="width:auto;"
+                            onchange="loadAdminComplaints()">
+                            <option value="">All Priorities</option>
+                            <option value="Urgent">Urgent</option>
+                            <option value="High">High</option>
+                            <option value="Medium">Medium</option>
+                            <option value="Low">Low</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="table-responsive">
+                        <table class="civic-table">
+                            <thead>
+                                <tr>
+                                    <th data-i18n="thId">Tracking ID</th>
+                                    <th data-i18n="thTitle">Issue</th>
+                                    <th data-i18n="thCategory">Category (AI Conf)</th>
+                                    <th data-i18n="thWard">Ward</th>
+                                    <th data-i18n="thPriority">Priority</th>
+                                    <th data-i18n="thStatus">Status</th>
+                                    <th data-i18n="thAssignedTo">Assigned Dept / Worker</th>
+                                    <th data-i18n="thActions">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="adminComplaintsTbody">
+                                <!-- Populated dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==========================================
+                 VIEW 4: Field Worker "Assigned Tasks"
+                 ========================================== -->
+            <section id="view-worker-tasks" class="portal-view" style="display:none;">
+                <div class="section-header">
+                    <div>
+                        <h3 data-i18n="tabFieldTasks">My Assigned Field Tasks</h3>
+                        <p>Execute assigned repairs, update progress, and upload resolution proof photos</p>
+                    </div>
+                </div>
+
+                <div id="workerCardsContainer"
+                    style="display:grid; grid-template-columns:repeat(auto-fit, minmax(320px, 1fr)); gap:1.25rem;">
+                    <!-- Worker cards injected dynamically -->
+                </div>
+            </section>
+
+            <!-- ==========================================
+                 VIEW 5: Analytics & Municipal Performance
+                 ========================================== -->
+            <section id="view-analytics" class="portal-view" style="display:none;">
+                <div class="section-header">
+                    <div>
+                        <h3 data-i18n="tabAnalytics">Municipal Analytics & SLA Monitoring</h3>
+                        <p>Real-time grievance statistics, category breakdown, ward performance, and overdue SLA
+                            breaches</p>
+                    </div>
+                </div>
+
+                <div class="stats-grid" style="margin:0 0 2rem 0; padding:0;">
+                    <div class="stat-card">
+                        <span class="stat-header">Total Complaints</span>
+                        <span class="stat-number" id="analyticsTotal">--</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-header">Resolved Issues</span>
+                        <span class="stat-number" id="analyticsResolved" style="color:#2F5222;">--</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-header">Overdue SLA Violations</span>
+                        <span class="stat-number" id="analyticsOverdue" style="color:#7A2A1A;">--</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-header">Citizen Rating</span>
+                        <span class="stat-number" id="analyticsRating">-- / 5</span>
+                    </div>
+                </div>
+
+                <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap:1.5rem;">
+                    <div class="card">
+                        <h4 style="margin-bottom:1rem; font-weight:700; color:var(--color-espresso);">Status Breakdown
+                        </h4>
+                        <div id="analyticsStatusContainer" style="display:flex; flex-direction:column; gap:0.6rem;">
+                        </div>
+                    </div>
+                    <div class="card">
+                        <h4 style="margin-bottom:1rem; font-weight:700; color:var(--color-espresso);">Ward Grievance
+                            Volume</h4>
+                        <div id="analyticsWardContainer" style="display:flex; flex-direction:column; gap:0.6rem;"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==========================================
+                 VIEW 6: Municipal Audit Trail
+                 ========================================== -->
+            <section id="view-audit-logs" class="portal-view" style="display:none;">
+                <div class="section-header">
+                    <div>
+                        <h3 data-i18n="tabAuditLogs">Municipal Audit Trail & Change Log</h3>
+                        <p>Immutable record of all transitions, triages, assignments, and resolution notes</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="table-responsive">
+                        <table class="civic-table">
+                            <thead>
+                                <tr>
+                                    <th>Timestamp</th>
+                                    <th>Complaint ID</th>
+                                    <th>Transition</th>
+                                    <th>Actor</th>
+                                    <th>Remarks & Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="auditLogsTbody">
+                                <!-- Populated dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- ==========================================
+         MODAL 1: Detail & Audit Timeline Modal
+         ========================================== -->
+    <div id="complaintDetailModal" class="modal-overlay">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3 id="detailModalTitle" style="color:var(--color-espresso);">Complaint Details</h3>
+                <button class="btn btn-sm btn-secondary" onclick="closeModal('complaintDetailModal')">✕</button>
+            </div>
+            <div id="detailModalBody">
+                <!-- Content injected via JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         MODAL 2: Admin Smart Dispatch Modal
+         ========================================== -->
+    <div id="dispatchModal" class="modal-overlay">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3 id="dispatchModalTitle" style="color:var(--color-espresso);">Assign Department & Worker</h3>
+                <button class="btn btn-sm btn-secondary" onclick="closeModal('dispatchModal')">✕</button>
+            </div>
+            <form id="dispatchForm" onsubmit="handleDispatchSubmit(event)">
+                <input type="hidden" id="dispatchComplaintId">
+
+                <div class="form-group">
+                    <label class="form-label">Municipal Department</label>
+                    <select id="dispatchDept" class="form-control" required onchange="filterWorkersForDept()">
+                        <!-- Departments loaded via JS -->
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Assigned Field Specialist</label>
+                    <select id="dispatchWorker" class="form-control">
+                        <!-- Workers filtered via JS -->
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Administrative Dispatch Remarks</label>
+                    <textarea id="dispatchRemarks" class="form-control"
+                        placeholder="E.g., Allocated to Ward 150 team. High priority repair required."></textarea>
+                </div>
+
+                <div style="text-align:right; margin-top:1.5rem; display:flex; justify-content:flex-end; gap:0.5rem;">
+                    <button type="button" class="btn btn-secondary"
+                        onclick="closeModal('dispatchModal')">Cancel</button>
+                    <button type="submit" class="btn btn-primary" data-i18n="btnAssignDept">Confirm Assignment</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         MODAL 3: Field Worker Proof Upload & Resolve Modal
+         ========================================== -->
+    <div id="workerProofModal" class="modal-overlay">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3 id="workerProofModalTitle" style="color:var(--color-espresso);">Submit Proof of Completion</h3>
+                <button class="btn btn-sm btn-secondary" onclick="closeModal('workerProofModal')">✕</button>
+            </div>
+            <form id="workerProofForm" onsubmit="handleWorkerProofSubmit(event)">
+                <input type="hidden" id="proofComplaintId">
+
+                <div class="form-group">
+                    <label class="form-label">Work Completion Photograph (Proof)</label>
+                    <input type="file" id="proofPhotoInput" class="form-control" accept="image/*" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Field Completion Remarks</label>
+                    <textarea id="proofRemarks" class="form-control"
+                        placeholder="Describe the repair completed (e.g. asphalt patch completed, wire insulated, silt removed)..."
+                        required></textarea>
+                </div>
+
+                <div style="text-align:right; margin-top:1.5rem; display:flex; justify-content:flex-end; gap:0.5rem;">
+                    <button type="button" class="btn btn-secondary"
+                        onclick="closeModal('workerProofModal')">Cancel</button>
+                    <button type="submit" class="btn btn-accent" data-i18n="btnMarkResolved">Mark Issue
+                        Resolved</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         MODAL 4: Citizen Feedback / Dispute Reopen Modal
+         ========================================== -->
+    <div id="citizenFeedbackModal" class="modal-overlay">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3 id="feedbackModalTitle" style="color:var(--color-espresso);">Rate Grievance Resolution</h3>
+                <button class="btn btn-sm btn-secondary" onclick="closeModal('citizenFeedbackModal')">✕</button>
+            </div>
+            <form id="feedbackForm" onsubmit="handleFeedbackSubmit(event)">
+                <input type="hidden" id="feedbackComplaintId">
+
+                <div class="form-group">
+                    <label class="form-label">Resolution Satisfaction Rating</label>
+                    <select id="feedbackRating" class="form-control" required>
+                        <option value="5">⭐⭐⭐⭐⭐ Excellent (5/5)</option>
+                        <option value="4">⭐⭐⭐⭐ Good (4/5)</option>
+                        <option value="3">⭐⭐⭐ Satisfactory (3/5)</option>
+                        <option value="2">⭐⭐ Poor (2/5)</option>
+                        <option value="1">⭐ Unsatisfied (1/5)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Citizen Comments</label>
+                    <textarea id="feedbackComments" class="form-control"
+                        placeholder="Add your feedback on the repair quality..."></textarea>
+                </div>
+                <div class="form-group"
+                    style="background:#F4D3CB; border:1px solid #E8B4A8; padding:10px; border-radius:8px;">
+                    <label
+                        style="display:flex; align-items:center; gap:0.5rem; font-weight:600; color:#7A2A1A; cursor:pointer;">
+                        <input type="checkbox" id="feedbackReopenCheck">
+                        <span>Dispute Resolution (Issue was NOT fixed or unsatisfactory - Reopen)</span>
+                    </label>
+                </div>
+
+                <div style="text-align:right; margin-top:1.5rem; display:flex; justify-content:flex-end; gap:0.5rem;">
+                    <button type="button" class="btn btn-secondary"
+                        onclick="closeModal('citizenFeedbackModal')">Cancel</button>
+                    <button type="submit" class="btn btn-primary" data-i18n="btnSubmitFeedback">Submit Rating</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/i18n.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/map.js"></script>
+    <script src="js/portal.js"></script>
+</body>
+
+</html>

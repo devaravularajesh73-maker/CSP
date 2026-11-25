@@ -1,0 +1,139 @@
+"""
+Complaint Workflow REST Endpoints.
+"""
+import os
+import uuid
+import aiofiles
+from typing import Optional
+from fastapi import APIRouter, HTTPException, Depends, UploadFile, File, Form, Query
+from backend.app.models.schemas import ComplaintCreateRequest, ComplaintAssignRequest, ComplaintStatusUpdateRequest, FeedbackCreateRequest
+from backend.app.auth import get_current_user, require_roles
+from backend.app.services.complaint_service import (
+    create_complaint, get_complaint_by_id, list_complaints,
+    assign_complaint, update_complaint_status, add_community_confirmation,
+    add_feedback
+)
+from backend.app.database import execute_insert
+from backend.app.config import UPLOAD_DIR
+
+router = APIRouter(prefix="/api/complaints", tags=["Complaints"])
+
+@router.post("")
+def submit_complaint(req: ComplaintCreateRequest, current_user: dict = Depends(get_current_user)):
+    complaint = create_complaint(req.model_dump(), current_user["id"])
+    return complaint
+
+@router.get("")
+def get_complaints(
+    status: Optional[str] = None,
+    category: Optional[str] = None,
+    ward_id: Optional[int] = None,
+    priority: Optional[str] = None,
+    mine_only: Optional[bool] = Query(False),
+    current_user: dict = Depends(get_current_user)
+):
+    filters = {
+        "status": status,
+        "category": category,
+        "ward_id": ward_id,
+        "priority": priority,
+        "mine_only": mine_only
+    }
+    return list_complaints(current_user, filters)
+
+@router.get("/{complaint_id}")
+def get_complaint(complaint_id: int, current_user: dict = Depends(get_current_user)):
+    complaint = get_complaint_by_id(complaint_id)
+    if not complaint:
+        raise HTTPException(status_code=404, detail="Complaint not found.")
+    return complaint
+
+@router.post("/{complaint_id}/images")
+async def upload_complaint_image(
+    complaint_id: int,
+    image_type: str = Form("complaint_photo"),
+    file: UploadFile = File(...),
+    current_user: dict = Depends(get_current_user)
+):
+    complaint = get_complaint_by_id(complaint_id)
+    if not complaint:
+        raise HTTPException(status_code=404, detail="Complaint not found.")
+
+    # Generate unique filename
+    ext = os.path.splitext(file.filename)[1] or ".jpg"
+    filename = f"{uuid.uuid4().hex}{ext}"
+    filepath = os.path.join(UPLOAD_DIR, filename)
+
+    async with aiofiles.open(filepath, "wb") as out_file:
+        content = await file.read()
+        await out_file.write(content)
+
+    web_path = f"/uploads/{filename}"
+    img_id = execute_insert("""
+    INSERT INTO complaint_images (complaint_id, image_type, storage_path, uploaded_by)
+    VALUES (?, ?, ?, ?);
+    """, (complaint_id, image_type, web_path, current_user["id"]))
+
+    return {"image_id": img_id, "storage_path": web_path, "image_type": image_type}
+
+@router.patch("/{complaint_id}/assign")
+def assign_handler(
+    complaint_id: int,
+    req: ComplaintAssignRequest,
+    current_user: dict = Depends(require_roles("administrator", "department_officer"))
+):
+    try:
+        updated = assign_complaint(
+            complaint_id=complaint_id,
+            department_id=req.department_id,
+            worker_id=req.worker_id,
+            actor_id=current_user["id"],
+            remarks=req.remarks or ""
+        )
+        return updated
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e))
+
+@router.patch("/{complaint_id}/status")
+def status_update_handler(
+    complaint_id: int,
+    req: ComplaintStatusUpdateRequest,
+    current_user: dict = Depends(get_current_user)
+):
+    try:
+        updated = update_complaint_status(
+            complaint_id=complaint_id,
+            new_status=req.status,
+            actor_id=current_user["id"],
+            remarks=req.remarks or ""
+        )
+        return updated
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e))
+
+@router.post("/{complaint_id}/confirm")
+def community_confirm_handler(
+    complaint_id: int,
+    current_user: dict = Depends(get_current_user)
+):
+    result = add_community_confirmation(complaint_id, current_user["id"])
+    return result
+
+@router.post("/{complaint_id}/feedback")
+def feedback_handler(
+    complaint_id: int,
+    req: FeedbackCreateRequest,
+    current_user: dict = Depends(require_roles("citizen", "administrator"))
+):
+    try:
+        updated = add_feedback(
+            complaint_id=complaint_id,
+            citizen_id=current_user["id"],
+            rating=req.rating,
+            comments=req.comments or "",
+            reopen=bool(req.reopen_requested)
+        )
+        return updated
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e))
+

@@ -1,0 +1,218 @@
+/**
+ * REST API Client
+ * Wraps backend endpoints with token management and clean JSON promises.
+ */
+const API = {
+    getToken() {
+        return localStorage.getItem("jwt_token");
+    },
+
+    setToken(token) {
+        localStorage.setItem("jwt_token", token);
+    },
+
+    clearToken() {
+        localStorage.removeItem("jwt_token");
+        localStorage.removeItem("user_profile");
+    },
+
+    getUser() {
+        try {
+            return JSON.parse(localStorage.getItem("user_profile"));
+        } catch {
+            return null;
+        }
+    },
+
+    setUser(user) {
+        localStorage.setItem("user_profile", JSON.stringify(user));
+    },
+
+    async request(endpoint, options = {}) {
+        const url = `${CONFIG.API_BASE_URL}${endpoint}`;
+        const headers = options.headers || {};
+
+        const token = this.getToken();
+        if (token && !headers["Authorization"]) {
+            headers["Authorization"] = `Bearer ${token}`;
+        }
+
+        if (!(options.body instanceof FormData) && !headers["Content-Type"]) {
+            headers["Content-Type"] = "application/json";
+        }
+
+        const config = {
+            ...options,
+            headers
+        };
+
+        try {
+            const res = await fetch(url, config);
+            if (res.status === 401 && !endpoint.includes("/auth/login")) {
+                this.clearToken();
+                if (window.location.pathname.includes("portal.html")) {
+                    window.location.href = "login.html";
+                }
+            }
+
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok) {
+                const message = data.detail || (Array.isArray(data) ? data[0].msg : "Request failed");
+                throw new Error(message);
+            }
+            return data;
+        } catch (err) {
+            console.error(`API Error on ${endpoint}:`, err);
+            throw err;
+        }
+    },
+
+    // Authentication Endpoints
+    async register(payload) {
+        const res = await this.request("/api/auth/register", {
+            method: "POST",
+            body: JSON.stringify(payload)
+        });
+        this.setToken(res.access_token);
+        this.setUser(res.user);
+        return res;
+    },
+
+    async login(email, password) {
+        const res = await this.request("/api/auth/login", {
+            method: "POST",
+            body: JSON.stringify({ email, password })
+        });
+        this.setToken(res.access_token);
+        this.setUser(res.user);
+        return res;
+    },
+
+    async getMe() {
+        return this.request("/api/auth/me");
+    },
+
+    async getNotifications() {
+        return this.request("/api/auth/notifications");
+    },
+
+    // AI Inference
+    async classify(payload) {
+        return this.request("/api/ai/classify", {
+            method: "POST",
+            body: JSON.stringify(payload)
+        });
+    },
+
+    async checkDuplicates(payload) {
+        return this.request("/api/ai/duplicates", {
+            method: "POST",
+            body: JSON.stringify(payload)
+        });
+    },
+
+    async analyzeImage(file) {
+        const formData = new FormData();
+        formData.append("file", file);
+        return this.request("/api/ai/analyze-image", {
+            method: "POST",
+            body: formData
+        });
+    },
+
+    // Complaints
+    async createComplaint(payload) {
+        return this.request("/api/complaints", {
+            method: "POST",
+            body: JSON.stringify(payload)
+        });
+    },
+
+    async listComplaints(params = {}) {
+        const qs = new URLSearchParams(params).toString();
+        return this.request(`/api/complaints${qs ? '?' + qs : ''}`);
+    },
+
+    async getComplaint(id) {
+        return this.request(`/api/complaints/${id}`);
+    },
+
+    async uploadComplaintImage(complaintId, file, imageType = "complaint_photo") {
+        const formData = new FormData();
+        formData.append("file", file);
+        formData.append("image_type", imageType);
+        return this.request(`/api/complaints/${complaintId}/images`, {
+            method: "POST",
+            body: formData
+        });
+    },
+
+    async assignComplaint(complaintId, departmentId, workerId = null, remarks = "") {
+        return this.request(`/api/complaints/${complaintId}/assign`, {
+            method: "PATCH",
+            body: JSON.stringify({
+                department_id: departmentId,
+                worker_id: workerId,
+                remarks
+            })
+        });
+    },
+
+    async updateComplaintStatus(complaintId, status, remarks = "") {
+        return this.request(`/api/complaints/${complaintId}/status`, {
+            method: "PATCH",
+            body: JSON.stringify({ status, remarks })
+        });
+    },
+
+    async confirmComplaint(complaintId) {
+        return this.request(`/api/complaints/${complaintId}/confirm`, {
+            method: "POST"
+        });
+    },
+
+    async submitFeedback(complaintId, rating, comments = "", reopenRequested = false) {
+        return this.request(`/api/complaints/${complaintId}/feedback`, {
+            method: "POST",
+            body: JSON.stringify({
+                rating,
+                comments,
+                reopen_requested: reopenRequested
+            })
+        });
+    },
+
+    // Admin & Public
+    async getAnalytics() {
+        return this.request("/api/admin/analytics");
+    },
+
+    async getWards() {
+        return this.request("/api/admin/wards");
+    },
+
+    async getDepartments() {
+        return this.request("/api/admin/departments");
+    },
+
+    async getWorkers() {
+        return this.request("/api/admin/workers");
+    },
+
+    async getAuditLogs() {
+        return this.request("/api/admin/audit-logs");
+    },
+
+    async getTransparency() {
+        return this.request("/api/public/transparency");
+    },
+
+    async getHotspots() {
+        return this.request("/api/public/hotspots");
+    },
+
+    async trackComplaint(uid) {
+        return this.request(`/api/public/track/${encodeURIComponent(uid)}`);
+    }
+};
+

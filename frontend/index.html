@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CIVIX.AI — Agentic AI Community Complaint Management System</title>
+    <!-- Google Fonts: Inter & Noto Sans Kannada -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Kannada:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+
+    <!-- Accessible Skip to Content Link -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- Demo Role Switcher Bar for Quick Demonstration -->
+    <div class="demo-role-bar">
+        <span>⚡ <strong>Quick Demo Access:</strong> Switch roles instantly:</span>
+        <button class="demo-pill" onclick="quickLogin('admin@bbmp.gov.in', 'admin123')">👔 Chief Administrator</button>
+        <button class="demo-pill" onclick="quickLogin('citizen@bengaluru.in', 'citizen123')">🧑 Priya (Citizen)</button>
+        <button class="demo-pill" onclick="quickLogin('officer.roads@bbmp.gov.in', 'officer123')">📋 Officer Ramesh (Roads)</button>
+        <button class="demo-pill" onclick="quickLogin('worker.rajesh@bbmp.gov.in', 'worker123')">🛠️ Rajesh (Field Worker)</button>
+    </div>
+
+    <!-- Navigation Header -->
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="brand">
+                <div class="brand-logo">CX</div>
+                <div class="brand-text">
+                    <h1 data-i18n="appName">CIVIX.AI</h1>
+                    <span data-i18n="tagline">Namma Ooru, Namma Javabdari — Report. Track. Resolve.</span>
+                </div>
+            </a>
+            <nav class="nav-links">
+                <a href="index.html" class="nav-link active" data-i18n="navHome">Public Dashboard</a>
+                <a href="#hotspots-section" class="nav-link" data-i18n="navHotspots">Hotspot Map</a>
+                <a href="#tracking-section" class="nav-link" data-i18n="navTrack">Track Issue</a>
+                <a href="portal.html" class="btn btn-sm btn-outline-primary" data-i18n="navPortal">Portal</a>
+                <a href="login.html" id="authNavBtn" class="btn btn-sm btn-primary" data-i18n="navLogin">Sign In</a>
+                <button id="langToggleBtn" class="lang-btn" onclick="toggleLang()">ಕನ್ನಡ</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="main-content">
+        <div class="hero-inner">
+            <div class="hero-pill">
+                <span>🤖 Powered by Bilingual Agentic AI (English & ಕನ್ನಡ)</span>
+            </div>
+            <h2 data-i18n="heroTitle">Smarter, Accountable Civic Solutions for Bengaluru</h2>
+            <p data-i18n="heroSubtitle">
+                Report garbage accumulation, dangerous potholes, broken streetlights, blocked drainage and water leaks.
+                AI-assisted agents classify complaints, estimate urgency, identify duplicates and route cases to the right department.
+            </p>
+            <div class="hero-cta">
+                <a href="portal.html?tab=new" class="btn btn-lg btn-accent" data-i18n="btnReportIssue">Report a Civic Issue</a>
+                <a href="#hotspots-section" class="btn btn-lg btn-secondary" data-i18n="btnExploreHotspots">View Live Hotspot Map</a>
+            </div>
+
+            <!-- Public Tracker Search Box -->
+            <div class="search-card" id="tracking-section">
+                <input type="text" id="trackInput" class="search-input"
+                    placeholder="Enter Complaint Tracking ID (e.g. CMP-2026-1001)..." data-i18n="searchPlaceholder">
+                <button class="btn btn-primary" onclick="handleTrackComplaint()" data-i18n="btnSearch">Track Status</button>
+            </div>
+
+            <!-- 3-Step "How It Works" per UI/UX Specification Section 19.5 -->
+            <div style="display:flex; justify-content:center; gap:2rem; margin-top:2.5rem; flex-wrap:wrap;">
+                <div style="text-align:center; max-width:220px; background:#FFFFFF; padding:1.2rem; border-radius:12px; border:1px solid #CCBEB1; box-shadow:0 1px 3px rgba(43,29,18,0.05);">
+                    <div style="font-size:2rem; margin-bottom:0.4rem;">📝</div>
+                    <h4 style="font-weight:700; color:#664930; margin-bottom:0.25rem;" data-i18n="stepReport">Report</h4>
+                    <p style="font-size:0.82rem; color:#997E67; line-height:1.4;" data-i18n="stepReportDesc">Describe your issue with text, photo and location in under 2 mins</p>
+                </div>
+                <div style="text-align:center; max-width:220px; background:#FFFFFF; padding:1.2rem; border-radius:12px; border:1px solid #CCBEB1; box-shadow:0 1px 3px rgba(43,29,18,0.05);">
+                    <div style="font-size:2rem; margin-bottom:0.4rem;">🤖</div>
+                    <h4 style="font-weight:700; color:#664930; margin-bottom:0.25rem;" data-i18n="stepAIRoutes">AI Routes</h4>
+                    <p style="font-size:0.82rem; color:#997E67; line-height:1.4;" data-i18n="stepAIRoutesDesc">Specialized agents classify, estimate urgency and assign teams</p>
+                </div>
+                <div style="text-align:center; max-width:220px; background:#FFFFFF; padding:1.2rem; border-radius:12px; border:1px solid #CCBEB1; box-shadow:0 1px 3px rgba(43,29,18,0.05);">
+                    <div style="font-size:2rem; margin-bottom:0.4rem;">✅</div>
+                    <h4 style="font-weight:700; color:#664930; margin-bottom:0.25rem;" data-i18n="stepResolved">Resolved</h4>
+                    <p style="font-size:0.82rem; color:#997E67; line-height:1.4;" data-i18n="stepResolvedDesc">Track resolution with photo proof and confirm or reopen</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Live Statistics Metric Bar -->
+    <section class="stats-grid">
+        <div class="stat-card">
+            <span class="stat-header" data-i18n="statTotal">Total Grievances</span>
+            <span class="stat-number" id="statTotalCount">--</span>
+            <span class="stat-sub">Across 10 BBMP Wards</span>
+        </div>
+        <div class="stat-card">
+            <span class="stat-header" data-i18n="statResolved">Issues Resolved</span>
+            <span class="stat-number" id="statResolvedCount" style="color:#2F5222;">--</span>
+            <span class="stat-sub" id="statRatePercent">--% Completion Rate</span>
+        </div>
+        <div class="stat-card">
+            <span class="stat-header" data-i18n="statActive">In Progress / Backlog</span>
+            <span class="stat-number" id="statActiveCount" style="color:#997E67;">--</span>
+            <span class="stat-sub">Active Field Operations</span>
+        </div>
+        <div class="stat-card">
+            <span class="stat-header" data-i18n="statSatisfaction">Citizen Satisfaction</span>
+            <span class="stat-number" id="statRating">4.8 / 5</span>
+            <span class="stat-sub">⭐ Verified Resident Ratings</span>
+        </div>
+    </section>
+
+    <!-- Hotspot Map Section -->
+    <section class="container" id="hotspots-section">
+        <div class="section-header">
+            <div>
+                <h3 data-i18n="navHotspots">Interactive Civic Hotspot Map</h3>
+                <p>Live geospatial clustering of open complaints across BBMP municipal wards (Leaflet & OpenStreetMap)</p>
+            </div>
+            <div style="display:flex; gap:0.5rem; align-items:center;">
+                <span style="font-size:0.8rem; color:#997E67; font-weight:600;">Legend:</span>
+                <span class="priority-pill priority-urgent">Urgent</span>
+                <span class="priority-pill priority-high">High</span>
+                <span class="priority-pill priority-medium">Medium</span>
+                <span class="priority-pill priority-low">Low</span>
+            </div>
+        </div>
+
+        <div class="card" style="padding:0.75rem;">
+            <div id="hotspotMap"></div>
+        </div>
+    </section>
+
+    <!-- Transparency & Municipal Performance Section -->
+    <section class="container">
+        <div class="section-header">
+            <div>
+                <h3 data-i18n="btnPublicScorecard">Municipal Transparency Scorecard</h3>
+                <p>Real-time department accountability metrics and ward distribution</p>
+            </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap:1.5rem;">
+            <!-- Category Distribution Card -->
+            <div class="card">
+                <h4 style="font-size:1.1rem; margin-bottom:1rem; font-weight:700; color:#664930;">Grievances by Category</h4>
+                <div id="categoryProgressContainer" style="display:flex; flex-direction:column; gap:0.75rem;">
+                    <!-- Populated dynamically via landing.js -->
+                </div>
+            </div>
+
+            <!-- Ward Backlog Table Card -->
+            <div class="card">
+                <h4 style="font-size:1.1rem; margin-bottom:1rem; font-weight:700; color:#664930;">BBMP Ward Performance</h4>
+                <div class="table-responsive">
+                    <table class="civic-table">
+                        <thead>
+                            <tr>
+                                <th>Ward</th>
+                                <th>Zone</th>
+                                <th>Total Issues</th>
+                            </tr>
+                        </thead>
+                        <tbody id="wardTableBody">
+                            <!-- Populated dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Activity Feed -->
+        <div class="card" style="margin-top:1.5rem;">
+            <h4 style="font-size:1.1rem; margin-bottom:1rem; font-weight:700; color:#664930;">Recent Verified Activity Feed</h4>
+            <div class="table-responsive">
+                <table class="civic-table">
+                    <thead>
+                        <tr>
+                            <th data-i18n="thId">Tracking ID</th>
+                            <th data-i18n="thTitle">Issue</th>
+                            <th data-i18n="thCategory">Category</th>
+                            <th data-i18n="thWard">Ward</th>
+                            <th data-i18n="thPriority">Priority</th>
+                            <th data-i18n="thStatus">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="recentActivityBody">
+                        <!-- Populated dynamically -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Public Tracking Modal -->
+    <div id="trackingModal" class="modal-overlay">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3 id="modalTrackId">Complaint Status</h3>
+                <button class="btn btn-sm btn-secondary" onclick="closeTrackingModal()">✕</button>
+            </div>
+            <div id="modalTrackBody">
+                <!-- Injected via JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/i18n.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/map.js"></script>
+    <script src="js/landing.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In - CIVIX.AI Community Complaint Management</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Kannada:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body style="min-height:100vh; display:flex; flex-direction:column; background: linear-gradient(135deg, #FFFAF5 0%, #FFDBBB 100%);">
+
+    <!-- Accessible Skip Link -->
+    <a href="#auth-card" class="skip-link">Skip to sign in</a>
+
+    <!-- Demo Role Switcher Bar -->
+    <div class="demo-role-bar">
+        <span>⚡ <strong>Quick Demo Access:</strong> Click any role to test immediately:</span>
+        <button class="demo-pill" onclick="fillAndLogin('admin@bbmp.gov.in', 'admin123')">👔 Administrator</button>
+        <button class="demo-pill" onclick="fillAndLogin('citizen@bengaluru.in', 'citizen123')">🧑 Citizen (Priya)</button>
+        <button class="demo-pill" onclick="fillAndLogin('officer.roads@bbmp.gov.in', 'officer123')">📋 Officer (Roads)</button>
+        <button class="demo-pill" onclick="fillAndLogin('worker.rajesh@bbmp.gov.in', 'worker123')">🛠️ Field Worker (Rajesh)</button>
+    </div>
+
+    <!-- Minimal Header -->
+    <header class="navbar" style="background:transparent; border-bottom:none;">
+        <div class="nav-container">
+            <a href="index.html" class="brand">
+                <div class="brand-logo">CX</div>
+                <div class="brand-text">
+                    <h1 data-i18n="appName">CIVIX.AI</h1>
+                    <span data-i18n="tagline">Namma Ooru, Namma Javabdari</span>
+                </div>
+            </a>
+            <div style="display:flex; gap:1rem; align-items:center;">
+                <a href="index.html" class="nav-link" data-i18n="navHome">Back to Public Site</a>
+                <button id="langToggleBtn" class="lang-btn" onclick="toggleLang()">ಕನ್ನಡ</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Auth Card Container -->
+    <main style="flex:1; display:flex; align-items:center; justify-content:center; padding:2rem 1.5rem;">
+        <div class="card" id="auth-card" style="width:100%; max-width:440px; box-shadow:var(--shadow-lg); padding:2rem; border-color:var(--color-sand);">
+            
+            <!-- Auth Tabs -->
+            <div style="display:flex; border-bottom:2px solid var(--color-sand); margin-bottom:1.5rem;">
+                <button id="tabBtnLogin" class="btn" style="flex:1; border-radius:0; border-bottom:3px solid var(--color-espresso); color:var(--color-espresso); background:transparent; font-weight:700;" onclick="switchAuthTab('login')">
+                    <span data-i18n="navLogin">Sign In</span>
+                </button>
+                <button id="tabBtnRegister" class="btn" style="flex:1; border-radius:0; border-bottom:3px solid transparent; color:var(--color-mocha); background:transparent; font-weight:600;" onclick="switchAuthTab('register')">
+                    <span data-i18n="navRegister">Citizen Register</span>
+                </button>
+            </div>
+
+            <!-- Error Banner -->
+            <div id="authErrorAlert" style="display:none; background:#F4D3CB; border:1px solid #E8B4A8; color:#7A2A1A; padding:0.65rem 0.85rem; border-radius:8px; font-size:0.85rem; margin-bottom:1rem;">
+            </div>
+
+            <!-- Login Form -->
+            <form id="loginForm" onsubmit="handleLoginSubmit(event)">
+                <div class="form-group">
+                    <label class="form-label">Email Address</label>
+                    <input type="email" id="loginEmail" class="form-control" placeholder="admin@bbmp.gov.in" required>
+                </div>
+                <div class="form-group">
+                    <div style="display:flex; justify-content:space-between; align-items:center;">
+                        <label class="form-label">Password</label>
+                        <a href="javascript:void(0)" onclick="togglePasswordVisibility('loginPassword', this)" style="font-size:0.78rem; color:var(--color-mocha); text-decoration:none;">Show</a>
+                    </div>
+                    <input type="password" id="loginPassword" class="form-control" placeholder="••••••••" required>
+                </div>
+                <button type="submit" id="loginSubmitBtn" class="btn btn-primary" style="width:100%; margin-top:0.5rem;" data-i18n="navLogin">
+                    Sign In to Portal
+                </button>
+            </form>
+
+            <!-- Register Form -->
+            <form id="registerForm" style="display:none;" onsubmit="handleRegisterSubmit(event)">
+                <div class="form-group">
+                    <label class="form-label">Full Name</label>
+                    <input type="text" id="regName" class="form-control" placeholder="Priya Sharma" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Email Address</label>
+                    <input type="email" id="regEmail" class="form-control" placeholder="priya@example.com" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Phone Number</label>
+                    <input type="tel" id="regPhone" class="form-control" placeholder="+91 98450 12345">
+                </div>
+                <div class="form-group">
+                    <div style="display:flex; justify-content:space-between; align-items:center;">
+                        <label class="form-label">Create Password</label>
+                        <a href="javascript:void(0)" onclick="togglePasswordVisibility('regPassword', this)" style="font-size:0.78rem; color:var(--color-mocha); text-decoration:none;">Show</a>
+                    </div>
+                    <input type="password" id="regPassword" class="form-control" placeholder="At least 6 characters" minlength="4" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Preferred Interface Language</label>
+                    <select id="regLang" class="form-control">
+                        <option value="en">English</option>
+                        <option value="kn">ಕನ್ನಡ (Kannada)</option>
+                    </select>
+                </div>
+
+                <!-- Privacy Note per Section 19.11 -->
+                <div style="font-size:0.78rem; color:var(--color-mocha); background:var(--color-bg); padding:8px 10px; border-radius:6px; margin-bottom:1rem; border:1px solid var(--color-sand);" data-i18n="privacyNote">
+                    🔒 Your phone number and exact address are not shown publicly.
+                </div>
+
+                <button type="submit" id="regSubmitBtn" class="btn btn-accent" style="width:100%;" data-i18n="navRegister">
+                    Create Citizen Account
+                </button>
+            </form>
+
+            <!-- Quick Hint -->
+            <div style="margin-top:1.5rem; text-align:center; font-size:0.8rem; color:var(--color-mocha);">
+                Testing roles? Use the demo buttons at top or credentials in documentation.
+            </div>
+        </div>
+    </main>
+
+    <!-- Scripts -->
+    <script src="js/config.js"></script>
+    <script src="js/i18n.js"></script>
+    <script src="js/api.js"></script>
+    <script>
+        function togglePasswordVisibility(fieldId, triggerEl) {
+            const input = document.getElementById(fieldId);
+            if (!input) return;
+            if (input.type === "password") {
+                input.type = "text";
+                triggerEl.innerText = "Hide";
+            } else {
+                input.type = "password";
+                triggerEl.innerText = "Show";
+            }
+        }
+
+        function switchAuthTab(tab) {
+            const loginForm = document.getElementById("loginForm");
+            const regForm = document.getElementById("registerForm");
+            const tabBtnLogin = document.getElementById("tabBtnLogin");
+            const tabBtnRegister = document.getElementById("tabBtnRegister");
+            const errAlert = document.getElementById("authErrorAlert");
+            errAlert.style.display = "none";
+
+            if (tab === "login") {
+                loginForm.style.display = "block";
+                regForm.style.display = "none";
+                tabBtnLogin.style.borderBottomColor = "var(--color-espresso)";
+                tabBtnLogin.style.color = "var(--color-espresso)";
+                tabBtnRegister.style.borderBottomColor = "transparent";
+                tabBtnRegister.style.color = "var(--color-mocha)";
+            } else {
+                loginForm.style.display = "none";
+                regForm.style.display = "block";
+                tabBtnRegister.style.borderBottomColor = "var(--color-espresso)";
+                tabBtnRegister.style.color = "var(--color-espresso)";
+                tabBtnLogin.style.borderBottomColor = "transparent";
+                tabBtnLogin.style.color = "var(--color-mocha)";
+            }
+        }
+
+        async function handleLoginSubmit(e) {
+            e.preventDefault();
+            const email = document.getElementById("loginEmail").value.trim();
+            const password = document.getElementById("loginPassword").value;
+            const errAlert = document.getElementById("authErrorAlert");
+            const btn = document.getElementById("loginSubmitBtn");
+
+            btn.disabled = true;
+            btn.innerText = "Signing in...";
+            errAlert.style.display = "none";
+
+            try {
+                await API.login(email, password);
+                window.location.href = "portal.html";
+            } catch (err) {
+                errAlert.innerText = err.message || "Login failed. Check credentials.";
+                errAlert.style.display = "block";
+            } finally {
+                btn.disabled = false;
+                btn.innerText = t("navLogin");
+            }
+        }
+
+        async function handleRegisterSubmit(e) {
+            e.preventDefault();
+            const name = document.getElementById("regName").value.trim();
+            const email = document.getElementById("regEmail").value.trim();
+            const phone = document.getElementById("regPhone").value.trim();
+            const password = document.getElementById("regPassword").value;
+            const lang = document.getElementById("regLang").value;
+            const errAlert = document.getElementById("authErrorAlert");
+            const btn = document.getElementById("regSubmitBtn");
+
+            btn.disabled = true;
+            btn.innerText = "Creating account...";
+            errAlert.style.display = "none";
+
+            try {
+                await API.register({
+                    name,
+                    email,
+                    phone,
+                    password,
+                    role: "citizen",
+                    preferred_language: lang
+                });
+                setLang(lang);
+                window.location.href = "portal.html";
+            } catch (err) {
+                errAlert.innerText = err.message || "Registration failed.";
+                errAlert.style.display = "block";
+            } finally {
+                btn.disabled = false;
+                btn.innerText = t("navRegister");
+            }
+        }
+
+        async function fillAndLogin(email, password) {
+            document.getElementById("loginEmail").value = email;
+            document.getElementById("loginPassword").value = password;
+            switchAuthTab("login");
+            await handleLoginSubmit({ preventDefault: () => {} });
+        }
+    </script>
+</body>
+</html>
