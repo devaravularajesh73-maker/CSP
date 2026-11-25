@@ -118,7 +118,7 @@ const CivicMap = {
             if (res.ok) {
                 const data = await res.json();
                 const addr = data.address || {};
-                
+
                 const road = addr.road || addr.residential || addr.suburb || "";
                 const suburb = addr.suburb || addr.neighbourhood || addr.city_district || "";
                 const city = addr.city || addr.town || "Bengaluru";
@@ -164,7 +164,7 @@ const CivicMap = {
     // -------------------------------------------------------------
     extractExifGPS(file, callback) {
         const reader = new FileReader();
-        reader.onload = function(e) {
+        reader.onload = function (e) {
             try {
                 const view = new DataView(e.target.result);
                 if (view.getUint16(0, false) !== 0xFFD8) {

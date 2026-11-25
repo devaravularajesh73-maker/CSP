@@ -876,6 +876,11 @@ textarea.form-control {
    ==================================================================== */
 
 /* --- Language Selector --- */
+.lang-selector-wrapper {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+}
 .lang-selector-select {
     background: #FFFFFF;
     color: var(--color-espresso);
@@ -886,11 +891,18 @@ textarea.form-control {
     font-weight: 600;
     cursor: pointer;
     transition: border-color 0.15s ease;
-    max-width: 170px;
+    max-width: 175px;
 }
 .lang-selector-select:focus {
     border-color: var(--color-espresso);
     outline: none;
+}
+@media (max-width: 768px) {
+    .lang-selector-select {
+        max-width: 120px;
+        font-size: 0.78rem;
+        padding: 0.3rem 0.5rem;
+    }
 }
 
 /* --- Real-Time Notification Bell & Dropdown --- */

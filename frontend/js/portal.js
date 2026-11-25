@@ -50,6 +50,14 @@ document.addEventListener("DOMContentLoaded", async () => {
     // Initialize Real-Time SSE Notifications & Chatbot
     initRealTimeNotifications();
     initAIChatbot();
+
+    // Listen to live language change events
+    window.addEventListener("civix:lang-changed", () => {
+        setupUserInterface();
+        if (typeof applyLanguage === "function") {
+            applyLanguage();
+        }
+    });
 });
 
 // Configure UI headers and navigation according to user role
@@ -73,18 +81,18 @@ function setupUserInterface() {
         items = [
             { id: "citizen-complaints", label: t("tabMyComplaints") || "My Reported Issues", icon: "📋" },
             { id: "citizen-new", label: t("tabNewComplaint") || "Report New Grievance", icon: "➕" },
-            { id: "ward-map", label: "Interactive Ward Map", icon: "🗺️" }
+            { id: "ward-map", label: t("tabWardMap") || "Interactive Ward Map", icon: "🗺️" }
         ];
     } else if (currentUser.role === "field_worker") {
         items = [
             { id: "worker-tasks", label: t("tabFieldTasks") || "Assigned Field Tasks", icon: "🛠️" },
-            { id: "ward-map", label: "Interactive Ward Map", icon: "🗺️" }
+            { id: "ward-map", label: t("tabWardMap") || "Interactive Ward Map", icon: "🗺️" }
         ];
     } else {
         // Administrator and Department Officer
         items = [
             { id: "admin-triage", label: t("tabTriageQueue") || "AI Triage & Dispatch", icon: "⚡" },
-            { id: "ward-map", label: "Interactive Ward Map", icon: "🗺️" },
+            { id: "ward-map", label: t("tabWardMap") || "Interactive Ward Map", icon: "🗺️" },
             { id: "analytics", label: t("tabAnalytics") || "Analytics & SLA", icon: "📊" },
             { id: "audit-logs", label: t("tabAuditLogs") || "Municipal Audit Trail", icon: "📜" }
         ];
@@ -187,7 +195,7 @@ function detectUserLocation() {
                 const lng = pos.coords.longitude;
                 CivicMap.setPickerLocation(lat, lng);
                 document.getElementById("geoCoordsDisplay").innerText = `GPS: ${lat.toFixed(6)}, ${lng.toFixed(6)} (Detected)`;
-                
+
                 // Automatic reverse geocode
                 const geo = await CivicMap.reverseGeocode(lat, lng);
                 if (geo && geo.road) {
@@ -1017,14 +1025,14 @@ async function handleNotifClick(notifId, complaintId) {
         if (complaintId) {
             viewComplaintDetail(complaintId);
         }
-    } catch (e) {}
+    } catch (e) { }
 }
 
 async function handleMarkAllNotifsRead() {
     try {
         await API.markAllNotificationsRead();
         loadNotificationsList();
-    } catch (e) {}
+    } catch (e) { }
 }
 
 // Web Audio API Synthesized Chime for Real-Time Alerts
@@ -1062,7 +1070,7 @@ function initAIChatbot() {
         if (activeLabel && data.gemini_configured) {
             activeLabel.innerText = "Gemini + Ollama Online";
         }
-    }).catch(() => {});
+    }).catch(() => { });
 
     // Speech Recognition setup
     const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -1312,7 +1320,7 @@ function downloadDraftGrievancePDF() {
     doc.text(`Priority: ${d.priority}`, 14, 65);
     doc.text(`Location: ${d.address || d.landmark || 'Bengaluru'}`, 14, 75);
     doc.text(`Hazards: ${d.safety_hazard_details || 'Standard'}`, 14, 85);
-    
+
     doc.text("Description:", 14, 100);
     const splitDesc = doc.splitTextToSize(d.description || "", 180);
     doc.text(splitDesc, 14, 108);

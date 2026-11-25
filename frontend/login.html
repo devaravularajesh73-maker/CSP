@@ -68,19 +68,19 @@
             <!-- Login Form -->
             <form id="loginForm" onsubmit="handleLoginSubmit(event)">
                 <div class="form-group">
-                    <label class="form-label">Email Address or Mobile Number</label>
+                    <label class="form-label" data-i18n="lblEmailOrPhone">Email Address or Mobile Number</label>
                     <input type="text" id="loginEmail" class="form-control" placeholder="admin@bbmp.gov.in" required autocomplete="username">
                 </div>
                 <div class="form-group">
                     <div style="display:flex; justify-content:space-between; align-items:center;">
-                        <label class="form-label">Password</label>
+                        <label class="form-label" data-i18n="lblPassword">Password</label>
                         <a href="javascript:void(0)" onclick="togglePasswordVisibility('loginPassword', this)" style="font-size:0.78rem; color:var(--color-mocha); text-decoration:none;">Show</a>
                     </div>
                     <input type="password" id="loginPassword" class="form-control" placeholder="••••••••" required autocomplete="current-password">
                 </div>
 
                 <div style="display:flex; justify-content:flex-end; margin-bottom:1rem;">
-                    <button type="button" class="btn-link-action" onclick="openForgotPasswordModal()">Forgot Password?</button>
+                    <button type="button" class="btn-link-action" onclick="openForgotPasswordModal()" data-i18n="lblForgotPw">Forgot Password?</button>
                 </div>
 
                 <button type="submit" id="loginSubmitBtn" class="btn btn-primary" style="width:100%;" data-i18n="navLogin">
@@ -91,26 +91,26 @@
             <!-- Register Form (Citizen Only) -->
             <form id="registerForm" style="display:none;" onsubmit="handleRegisterSubmit(event)">
                 <div class="form-group">
-                    <label class="form-label">Full Name</label>
+                    <label class="form-label" data-i18n="lblFullName">Full Name</label>
                     <input type="text" id="regName" class="form-control" placeholder="Priya Sharma" required autocomplete="name">
                 </div>
                 <div class="form-group">
-                    <label class="form-label">Email Address</label>
+                    <label class="form-label" data-i18n="lblEmail">Email Address</label>
                     <input type="email" id="regEmail" class="form-control" placeholder="priya@example.com" required autocomplete="email">
                 </div>
                 <div class="form-group">
-                    <label class="form-label">Phone Number</label>
+                    <label class="form-label" data-i18n="lblPhone">Phone Number</label>
                     <input type="tel" id="regPhone" class="form-control" placeholder="+91 98450 12345" autocomplete="tel">
                 </div>
                 <div class="form-group">
                     <div style="display:flex; justify-content:space-between; align-items:center;">
-                        <label class="form-label">Create Password</label>
+                        <label class="form-label" data-i18n="lblCreatePassword">Create Password</label>
                         <a href="javascript:void(0)" onclick="togglePasswordVisibility('regPassword', this)" style="font-size:0.78rem; color:var(--color-mocha); text-decoration:none;">Show</a>
                     </div>
                     <input type="password" id="regPassword" class="form-control" placeholder="At least 6 characters" minlength="4" required autocomplete="new-password">
                 </div>
                 <div class="form-group">
-                    <label class="form-label">Preferred Interface Language</label>
+                    <label class="form-label" data-i18n="lblPreferredLang">Preferred Interface Language</label>
                     <select id="regLang" class="form-control">
                         <!-- Populated by script -->
                     </select>
@@ -223,15 +223,20 @@
 
         document.addEventListener("DOMContentLoaded", () => {
             // Render comprehensive Indian language selector in header
-            I18N.renderLanguageSelector("headerLangSelectContainer");
+            if (typeof I18N !== "undefined" && I18N.renderLanguageSelector) {
+                I18N.renderLanguageSelector("headerLangSelectContainer");
+            }
 
             // Populate languages into register dropdown
             const regLangSelect = document.getElementById("regLang");
-            if (regLangSelect && I18N.LANGUAGES) {
-                regLangSelect.innerHTML = Object.entries(I18N.LANGUAGES).map(([code, meta]) => 
-                    `<option value="${code}">${meta.native} (${meta.name})</option>`
+            if (regLangSelect && typeof SUPPORTED_LANGUAGES !== "undefined") {
+                regLangSelect.innerHTML = SUPPORTED_LANGUAGES.map(l => 
+                    `<option value="${l.code}">${l.nativeName} (${l.name})</option>`
                 ).join("");
-                regLangSelect.value = I18N.getCurrentLanguage();
+                regLangSelect.value = getLang();
+            }
+            if (typeof applyLanguage === "function") {
+                applyLanguage();
             }
         });
 

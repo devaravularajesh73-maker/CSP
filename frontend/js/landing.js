@@ -9,6 +9,13 @@ document.addEventListener("DOMContentLoaded", async () => {
     updateNavAuth();
     await loadPublicMetrics();
     await loadHotspots();
+
+    window.addEventListener("civix:lang-changed", () => {
+        updateNavAuth();
+        if (typeof applyLanguage === "function") {
+            applyLanguage();
+        }
+    });
 });
 
 function updateNavAuth() {
