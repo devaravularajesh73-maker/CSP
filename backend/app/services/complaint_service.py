@@ -5,14 +5,14 @@ Handles state transitions, audit logging, notifications, and permissions.
 from datetime import datetime
 import random
 from typing import Optional, List, Dict, Any
-from backend.app.database import fetch_all, fetch_one, execute_insert, execute_query
+from backend.app.database import fetch_all, fetch_one, execute_insert, execute_query, log_audit_action
 from backend.app.services.routing_service import suggest_routing, calculate_sla_due
+from backend.app.services.notification_service import send_notification
 from backend.app.ml.classifier_service import predict_category, assess_priority, detect_duplicates
 
 def generate_complaint_uid() -> str:
     year = datetime.now().year
     rand_id = random.randint(1000, 9999)
-    # Check uniqueness
     uid = f"CMP-{year}-{rand_id}"
     while fetch_one("SELECT id FROM complaints WHERE complaint_uid = ?;", (uid,)):
         rand_id = random.randint(1000, 9999)
@@ -30,6 +30,11 @@ def create_complaint(data: dict, citizen_id: int) -> dict:
     address = data.get("address", "")
     landmark = data.get("landmark", "")
     canonical_id = data.get("canonical_complaint_id")
+    pincode = data.get("pincode")
+    locality = data.get("locality")
+    exif_lat = data.get("exif_lat")
+    exif_lng = data.get("exif_lng")
+    safety_hazard = data.get("safety_hazard_details")
 
     # Run AI inference if not provided
     ai_result = predict_category(f"{title} {desc}")
@@ -59,14 +64,16 @@ def create_complaint(data: dict, citizen_id: int) -> dict:
         ai_suggested_priority, status, latitude, longitude,
         address, landmark, ward_id, assigned_department_id,
         assigned_worker_id, canonical_complaint_id, upvotes,
-        sla_due_at, created_at, updated_at
-    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'Submitted', ?, ?, ?, ?, ?, ?, ?, ?, 1, ?, datetime('now'), datetime('now'));
+        sla_due_at, pincode, locality, exif_lat, exif_lng, safety_hazard_details,
+        created_at, updated_at
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'Submitted', ?, ?, ?, ?, ?, ?, ?, ?, 1, ?, ?, ?, ?, ?, ?, datetime('now'), datetime('now'));
     """, (
         uid, citizen_id, title, desc, category,
         ai_cat, ai_conf, priority,
         ai_prio, lat, lon,
         address, landmark, ward_id, assigned_dept,
-        assigned_worker, canonical_id, sla_due
+        assigned_worker, canonical_id, sla_due,
+        pincode, locality, exif_lat, exif_lng, safety_hazard
     ))
 
     # Log initial status history
@@ -84,17 +91,43 @@ def create_complaint(data: dict, citizen_id: int) -> dict:
     except Exception:
         pass
 
-    # Send Notification to Admin & Citizen
-    create_notification(citizen_id, complaint_id, f"Your complaint {uid} has been submitted successfully.")
+    # Audit log
+    log_audit_action(citizen_id, "COMPLAINT_CREATED", f"Complaint {uid}", f"Category: {category}, Priority: {priority}, Ward: {ward_id}")
+
+    # Send Notification to Citizen
+    send_notification(
+        citizen_id, complaint_id,
+        f"Grievance {uid} submitted successfully. Assigned Priority: {priority} (SLA: {routing['sla_hours']}h).",
+        notification_type="complaint_created"
+    )
+
+    # If field worker auto-assigned, notify worker immediately!
+    if assigned_worker:
+        is_urgent = priority in ["Urgent", "High"]
+        send_notification(
+            assigned_worker, complaint_id,
+            f"🚨 New {'URGENT ' if is_urgent else ''}Field Task: {title} ({uid}) in Ward {ward_id}. Due by {sla_due}.",
+            notification_type="task_assigned",
+            priority_alert=is_urgent
+        )
+
+    # Notify department officers
+    officers = fetch_all("SELECT id FROM users WHERE role = 'department_officer' AND department_id = ?;", (assigned_dept,))
+    for off in officers:
+        send_notification(
+            off["id"], complaint_id,
+            f"New complaint {uid} ({category}) routed to your department.",
+            notification_type="department_new"
+        )
 
     return get_complaint_by_id(complaint_id)
 
-def get_complaint_by_id(complaint_id: int) -> Optional[dict]:
+def get_complaint_by_id(complaint_id: int, viewer_user: Optional[dict] = None) -> Optional[dict]:
     query = """
     SELECT c.*,
            w.ward_name, w.ward_number, w.zone,
            d.name AS department_name,
-           u_cit.name AS citizen_name, u_cit.phone AS citizen_phone,
+           u_cit.name AS citizen_name, u_cit.phone AS citizen_phone, u_cit.email AS citizen_email,
            u_work.name AS worker_name, u_work.phone AS worker_phone
     FROM complaints c
     LEFT JOIN wards w ON c.ward_id = w.id
@@ -106,6 +139,15 @@ def get_complaint_by_id(complaint_id: int) -> Optional[dict]:
     row = fetch_one(query, (complaint_id,))
     if not row:
         return None
+
+    # Privacy Protection: Mask citizen contact details unless viewer is Administrator, the assigned Officer, or the Citizen themselves
+    if viewer_user:
+        is_owner = viewer_user.get("id") == row["citizen_id"]
+        is_admin = viewer_user.get("role") == "administrator"
+        is_officer = viewer_user.get("role") == "department_officer" and viewer_user.get("department_id") == row["assigned_department_id"]
+        if not (is_owner or is_admin or is_officer):
+            row["citizen_phone"] = "Protected"
+            row["citizen_email"] = "Protected"
 
     # Fetch images
     images = fetch_all("SELECT * FROM complaint_images WHERE complaint_id = ? ORDER BY uploaded_at DESC;", (complaint_id,))
@@ -135,21 +177,22 @@ def list_complaints(user: dict, filters: dict = None) -> List[dict]:
     role = user.get("role")
     user_id = user.get("id")
 
-    # Role-based access control
+    # Strict Role-Based Access Control
     if role == "citizen":
-        # Citizens see their own complaints, or public view of unresolved issues
-        if filters.get("mine_only", True):
-            conditions.append("c.citizen_id = ?")
-            params.append(user_id)
+        # Citizens can ONLY access their own personal grievance reports
+        conditions.append("c.citizen_id = ?")
+        params.append(user_id)
     elif role == "department_officer":
+        # Officers only access complaints assigned to their department
         dept_id = user.get("department_id")
         if dept_id:
             conditions.append("c.assigned_department_id = ?")
             params.append(dept_id)
     elif role == "field_worker":
+        # Field workers only access their assigned complaints
         conditions.append("c.assigned_worker_id = ?")
         params.append(user_id)
-    # 'administrator' sees all complaints
+    # 'administrator' sees all complaints across authorized BBMP wards
 
     if filters.get("status"):
         conditions.append("c.status = ?")
@@ -169,7 +212,7 @@ def list_complaints(user: dict, filters: dict = None) -> List[dict]:
            w.ward_name, w.ward_number, w.zone,
            d.name AS department_name,
            u_cit.name AS citizen_name,
-           u_work.name AS worker_name
+           u_work.name AS worker_name, u_work.phone AS worker_phone
     FROM complaints c
     LEFT JOIN wards w ON c.ward_id = w.id
     LEFT JOIN departments d ON c.assigned_department_id = d.id
@@ -210,13 +253,35 @@ def assign_complaint(complaint_id: int, department_id: int, worker_id: Optional[
     VALUES (?, ?, ?, ?, ?);
     """, (complaint_id, old_status, new_status, actor_id, remarks or f"Assigned to department and field crew."))
 
-    create_notification(complaint["citizen_id"], complaint_id, f"Your complaint {complaint['complaint_uid']} has been assigned to field staff.")
+    log_audit_action(actor_id, "COMPLAINT_ASSIGNED", f"Complaint {complaint['complaint_uid']}", f"Assigned to Dept {department_id}, Worker {worker_id}")
+
+    # Notify Citizen
+    send_notification(
+        complaint["citizen_id"], complaint_id,
+        f"Your grievance {complaint['complaint_uid']} has been assigned to municipal field specialists.",
+        notification_type="status_change"
+    )
+
+    # Real-time notification to the field worker!
     if worker_id:
-        create_notification(worker_id, complaint_id, f"New task assigned: {complaint['title']} ({complaint['complaint_uid']}).")
+        is_urgent = complaint.get("priority") in ["Urgent", "High"]
+        send_notification(
+            worker_id, complaint_id,
+            f"🛠️ New Task Assigned: {complaint['title']} ({complaint['complaint_uid']}). Due: {complaint.get('sla_due_at') or 'Urgent'}",
+            notification_type="task_assigned",
+            priority_alert=is_urgent
+        )
 
     return get_complaint_by_id(complaint_id)
 
-def update_complaint_status(complaint_id: int, new_status: str, actor_id: int, remarks: str = "") -> dict:
+def update_complaint_status(
+    complaint_id: int,
+    new_status: str,
+    actor_id: int,
+    remarks: str = "",
+    delay_reason: str = None,
+    resource_request: str = None
+) -> dict:
     complaint = get_complaint_by_id(complaint_id)
     if not complaint:
         raise ValueError("Complaint not found.")
@@ -229,12 +294,37 @@ def update_complaint_status(complaint_id: int, new_status: str, actor_id: int, r
     WHERE id = ?;
     """, (new_status, complaint_id))
 
+    detail_remarks = remarks or f"Status transitioned to {new_status}."
+    if delay_reason:
+        detail_remarks += f" [Delay Report: {delay_reason}]"
+    if resource_request:
+        detail_remarks += f" [Resource Request: {resource_request}]"
+
     execute_insert("""
     INSERT INTO status_history (complaint_id, old_status, new_status, actor_id, remarks)
     VALUES (?, ?, ?, ?, ?);
-    """, (complaint_id, old_status, new_status, actor_id, remarks or f"Status transitioned to {new_status}."))
+    """, (complaint_id, old_status, new_status, actor_id, detail_remarks))
 
-    create_notification(complaint["citizen_id"], complaint_id, f"Update on {complaint['complaint_uid']}: Status is now '{new_status}'.")
+    log_audit_action(actor_id, "STATUS_UPDATED", f"Complaint {complaint['complaint_uid']}", f"Changed from {old_status} to {new_status}")
+
+    # Notify citizen of progress
+    send_notification(
+        complaint["citizen_id"], complaint_id,
+        f"Grievance {complaint['complaint_uid']} is now '{new_status}': {remarks or 'Operation updated by field team.'}",
+        notification_type="status_change"
+    )
+
+    # Notify department officers if delay or resource requested
+    if delay_reason or resource_request:
+        officers = fetch_all("SELECT id FROM users WHERE role = 'department_officer' AND department_id = ?;", (complaint.get("assigned_department_id"),))
+        for off in officers:
+            send_notification(
+                off["id"], complaint_id,
+                f"Field Worker Alert on {complaint['complaint_uid']}: {detail_remarks}",
+                notification_type="worker_alert",
+                priority_alert=True
+            )
+
     return get_complaint_by_id(complaint_id)
 
 def add_community_confirmation(complaint_id: int, user_id: int) -> dict:
@@ -244,10 +334,8 @@ def add_community_confirmation(complaint_id: int, user_id: int) -> dict:
         VALUES (?, ?);
         """, (complaint_id, user_id))
     except Exception:
-        # Already confirmed
         return {"status": "already_confirmed", "upvotes": fetch_one("SELECT upvotes FROM complaints WHERE id = ?;", (complaint_id,))["upvotes"]}
 
-    # Increment upvotes
     execute_query("UPDATE complaints SET upvotes = upvotes + 1 WHERE id = ?;", (complaint_id,))
     c = get_complaint_by_id(complaint_id)
 
@@ -268,18 +356,19 @@ def add_feedback(complaint_id: int, citizen_id: int, rating: int, comments: str 
     """, (complaint_id, citizen_id, rating, comments, 1 if reopen else 0))
 
     if reopen:
-        update_complaint_status(complaint_id, "Reopened", citizen_id, f"Citizen requested reopening: {comments}")
+        update_complaint_status(complaint_id, "Reopened", citizen_id, f"Citizen disputed resolution and reopened: {comments}")
+        # Notify officer and worker
+        if complaint.get("assigned_worker_id"):
+            send_notification(
+                complaint["assigned_worker_id"], complaint_id,
+                f"Reopened Grievance: {complaint['complaint_uid']} resolution was disputed by resident.",
+                notification_type="dispute_reopened",
+                priority_alert=True
+            )
     else:
-        update_complaint_status(complaint_id, "Closed", citizen_id, f"Citizen confirmed resolution with rating {rating}/5.")
+        update_complaint_status(complaint_id, "Closed", citizen_id, f"Citizen confirmed satisfactory resolution with rating {rating}/5.")
 
     return get_complaint_by_id(complaint_id)
 
-def create_notification(user_id: int, complaint_id: Optional[int], message: str):
-    execute_insert("""
-    INSERT INTO notifications (user_id, complaint_id, message)
-    VALUES (?, ?, ?);
-    """, (user_id, complaint_id, message))
-
 def get_user_notifications(user_id: int) -> List[dict]:
-    return fetch_all("SELECT * FROM notifications WHERE user_id = ? ORDER BY created_at DESC LIMIT 20;", (user_id,))
-
+    return fetch_all("SELECT * FROM notifications WHERE user_id = ? ORDER BY created_at DESC LIMIT 30;", (user_id,))

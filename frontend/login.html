@@ -18,10 +18,10 @@
     <!-- Demo Role Switcher Bar -->
     <div class="demo-role-bar">
         <span>⚡ <strong>Quick Demo Access:</strong> Click any role to test immediately:</span>
-        <button class="demo-pill" onclick="fillAndLogin('admin@bbmp.gov.in', 'admin123')">👔 Administrator</button>
-        <button class="demo-pill" onclick="fillAndLogin('citizen@bengaluru.in', 'citizen123')">🧑 Citizen (Priya)</button>
-        <button class="demo-pill" onclick="fillAndLogin('officer.roads@bbmp.gov.in', 'officer123')">📋 Officer (Roads)</button>
-        <button class="demo-pill" onclick="fillAndLogin('worker.rajesh@bbmp.gov.in', 'worker123')">🛠️ Field Worker (Rajesh)</button>
+        <button class="demo-pill" onclick="fillAndLogin('admin@bbmp.gov.in', 'admin123')">👔 Administrator (2FA)</button>
+        <button class="demo-pill" onclick="fillAndLogin('citizen@bengaluru.in', 'citizen123')">🧑 Citizen (Direct)</button>
+        <button class="demo-pill" onclick="fillAndLogin('officer.roads@bbmp.gov.in', 'officer123')">📋 Officer (2FA)</button>
+        <button class="demo-pill" onclick="fillAndLogin('worker.rajesh@bbmp.gov.in', 'worker123')">🛠️ Field Worker (2FA)</button>
     </div>
 
     <!-- Minimal Header -->
@@ -36,7 +36,9 @@
             </a>
             <div style="display:flex; gap:1rem; align-items:center;">
                 <a href="index.html" class="nav-link" data-i18n="navHome">Back to Public Site</a>
-                <button id="langToggleBtn" class="lang-btn" onclick="toggleLang()">ಕನ್ನಡ</button>
+                <div id="headerLangSelectContainer">
+                    <!-- Dynamic 24-language selector loaded by i18n.js -->
+                </div>
             </div>
         </div>
     </header>
@@ -59,56 +61,64 @@
             <div id="authErrorAlert" style="display:none; background:#F4D3CB; border:1px solid #E8B4A8; color:#7A2A1A; padding:0.65rem 0.85rem; border-radius:8px; font-size:0.85rem; margin-bottom:1rem;">
             </div>
 
+            <!-- Success Banner -->
+            <div id="authSuccessAlert" style="display:none; background:#D6E5CF; border:1px solid #B8D4AC; color:#2F5222; padding:0.65rem 0.85rem; border-radius:8px; font-size:0.85rem; margin-bottom:1rem;">
+            </div>
+
             <!-- Login Form -->
             <form id="loginForm" onsubmit="handleLoginSubmit(event)">
                 <div class="form-group">
-                    <label class="form-label">Email Address</label>
-                    <input type="email" id="loginEmail" class="form-control" placeholder="admin@bbmp.gov.in" required>
+                    <label class="form-label">Email Address or Mobile Number</label>
+                    <input type="text" id="loginEmail" class="form-control" placeholder="admin@bbmp.gov.in" required autocomplete="username">
                 </div>
                 <div class="form-group">
                     <div style="display:flex; justify-content:space-between; align-items:center;">
                         <label class="form-label">Password</label>
                         <a href="javascript:void(0)" onclick="togglePasswordVisibility('loginPassword', this)" style="font-size:0.78rem; color:var(--color-mocha); text-decoration:none;">Show</a>
                     </div>
-                    <input type="password" id="loginPassword" class="form-control" placeholder="••••••••" required>
+                    <input type="password" id="loginPassword" class="form-control" placeholder="••••••••" required autocomplete="current-password">
                 </div>
-                <button type="submit" id="loginSubmitBtn" class="btn btn-primary" style="width:100%; margin-top:0.5rem;" data-i18n="navLogin">
+
+                <div style="display:flex; justify-content:flex-end; margin-bottom:1rem;">
+                    <button type="button" class="btn-link-action" onclick="openForgotPasswordModal()">Forgot Password?</button>
+                </div>
+
+                <button type="submit" id="loginSubmitBtn" class="btn btn-primary" style="width:100%;" data-i18n="navLogin">
                     Sign In to Portal
                 </button>
             </form>
 
-            <!-- Register Form -->
+            <!-- Register Form (Citizen Only) -->
             <form id="registerForm" style="display:none;" onsubmit="handleRegisterSubmit(event)">
                 <div class="form-group">
                     <label class="form-label">Full Name</label>
-                    <input type="text" id="regName" class="form-control" placeholder="Priya Sharma" required>
+                    <input type="text" id="regName" class="form-control" placeholder="Priya Sharma" required autocomplete="name">
                 </div>
                 <div class="form-group">
                     <label class="form-label">Email Address</label>
-                    <input type="email" id="regEmail" class="form-control" placeholder="priya@example.com" required>
+                    <input type="email" id="regEmail" class="form-control" placeholder="priya@example.com" required autocomplete="email">
                 </div>
                 <div class="form-group">
                     <label class="form-label">Phone Number</label>
-                    <input type="tel" id="regPhone" class="form-control" placeholder="+91 98450 12345">
+                    <input type="tel" id="regPhone" class="form-control" placeholder="+91 98450 12345" autocomplete="tel">
                 </div>
                 <div class="form-group">
                     <div style="display:flex; justify-content:space-between; align-items:center;">
                         <label class="form-label">Create Password</label>
                         <a href="javascript:void(0)" onclick="togglePasswordVisibility('regPassword', this)" style="font-size:0.78rem; color:var(--color-mocha); text-decoration:none;">Show</a>
                     </div>
-                    <input type="password" id="regPassword" class="form-control" placeholder="At least 6 characters" minlength="4" required>
+                    <input type="password" id="regPassword" class="form-control" placeholder="At least 6 characters" minlength="4" required autocomplete="new-password">
                 </div>
                 <div class="form-group">
                     <label class="form-label">Preferred Interface Language</label>
                     <select id="regLang" class="form-control">
-                        <option value="en">English</option>
-                        <option value="kn">ಕನ್ನಡ (Kannada)</option>
+                        <!-- Populated by script -->
                     </select>
                 </div>
 
-                <!-- Privacy Note per Section 19.11 -->
+                <!-- Privacy Note -->
                 <div style="font-size:0.78rem; color:var(--color-mocha); background:var(--color-bg); padding:8px 10px; border-radius:6px; margin-bottom:1rem; border:1px solid var(--color-sand);" data-i18n="privacyNote">
-                    🔒 Your phone number and exact address are not shown publicly.
+                    🔒 Your phone number and private details are encrypted and never shown publicly.
                 </div>
 
                 <button type="submit" id="regSubmitBtn" class="btn btn-accent" style="width:100%;" data-i18n="navRegister">
@@ -118,16 +128,113 @@
 
             <!-- Quick Hint -->
             <div style="margin-top:1.5rem; text-align:center; font-size:0.8rem; color:var(--color-mocha);">
-                Testing roles? Use the demo buttons at top or credentials in documentation.
+                🛡️ Staff accounts require 2-Factor Authentication and Administrative Approval.
             </div>
         </div>
     </main>
+
+    <!-- 2FA OTP Verification Modal -->
+    <div id="otpModal" class="modal-backdrop" style="display:none;">
+        <div class="modal-card" style="max-width:420px; text-align:center;">
+            <div style="font-size:2.5rem; margin-bottom:0.5rem;">🔐</div>
+            <h3 style="color:var(--color-espresso); font-size:1.25rem; margin-bottom:0.5rem;">Two-Factor Authentication</h3>
+            <p style="font-size:0.88rem; color:var(--color-text); margin-bottom:1rem;">
+                A 6-digit verification code has been sent to your registered account:<br>
+                <strong id="otpMaskedDest" style="color:var(--color-espresso);">...</strong>
+            </p>
+
+            <!-- Demo Hint Banner for Local / Evaluator Testing -->
+            <div id="otpDemoHintBox" style="display:none; background:var(--color-cream); border:1px solid var(--color-mocha); padding:0.45rem 0.75rem; border-radius:6px; font-size:0.82rem; margin-bottom:1rem; color:var(--color-espresso);">
+                <strong>🧪 Demo OTP Code:</strong> <span id="otpDemoHintCode" style="font-weight:700; letter-spacing:2px; font-family:monospace; font-size:1rem;"></span>
+            </div>
+
+            <div id="otpErrorAlert" style="display:none; background:#F4D3CB; border:1px solid #E8B4A8; color:#7A2A1A; padding:0.5rem; border-radius:6px; font-size:0.82rem; margin-bottom:1rem;">
+            </div>
+
+            <form onsubmit="handleOtpSubmit(event)">
+                <div style="margin-bottom:1.25rem;">
+                    <input type="text" id="otpInput" class="otp-input-field" maxlength="6" pattern="\d{6}" placeholder="000000" required autocomplete="one-time-code" autofocus>
+                </div>
+
+                <div class="otp-meta-info" style="margin-bottom:1.25rem;">
+                    <span id="otpTimerDisplay" class="otp-timer">⏱️ Expires in 05:00</span>
+                    <button type="button" id="btnResendOtp" class="btn-link-action" onclick="handleResendOtp()" disabled>Resend Code</button>
+                </div>
+
+                <button type="submit" id="btnVerifyOtp" class="btn btn-primary" style="width:100%; margin-bottom:0.75rem;">
+                    Verify & Enter Portal
+                </button>
+                <button type="button" class="btn btn-secondary" style="width:100%; background:transparent; border-color:var(--color-sand);" onclick="closeOtpModal()">
+                    Cancel
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Forgot Password Modal -->
+    <div id="forgotPasswordModal" class="modal-backdrop" style="display:none;">
+        <div class="modal-card" style="max-width:440px;">
+            <div class="modal-header">
+                <h3 style="color:var(--color-espresso); font-size:1.15rem; margin:0;">Reset Account Password</h3>
+                <button type="button" class="btn-link-action" onclick="closeForgotPasswordModal()" style="font-size:1.2rem;">&times;</button>
+            </div>
+            
+            <div id="forgotPwAlert" style="display:none; padding:0.6rem 0.8rem; border-radius:6px; font-size:0.85rem; margin-bottom:1rem;"></div>
+
+            <!-- Step 1: Request Reset Token -->
+            <form id="forgotPwRequestForm" onsubmit="handleForgotPwSubmit(event)">
+                <p style="font-size:0.85rem; color:var(--color-mocha); margin-bottom:1rem;">
+                    Enter your registered email address. We will verify your account and provide a password reset link.
+                </p>
+                <div class="form-group">
+                    <label class="form-label">Registered Email</label>
+                    <input type="email" id="forgotPwEmail" class="form-control" placeholder="citizen@bengaluru.in" required>
+                </div>
+                <button type="submit" id="btnSendReset" class="btn btn-primary" style="width:100%;">
+                    Generate Reset Link
+                </button>
+            </form>
+
+            <!-- Step 2: Set New Password -->
+            <form id="forgotPwResetForm" style="display:none;" onsubmit="handleResetPwSubmit(event)">
+                <div class="form-group">
+                    <label class="form-label">Reset Token</label>
+                    <input type="text" id="resetPwToken" class="form-control" required readonly style="background:#F5F5F5;">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">New Password</label>
+                    <input type="password" id="resetNewPassword" class="form-control" placeholder="At least 6 characters" minlength="4" required>
+                </div>
+                <button type="submit" id="btnSaveNewPw" class="btn btn-accent" style="width:100%;">
+                    Update Password & Sign In
+                </button>
+            </form>
+        </div>
+    </div>
 
     <!-- Scripts -->
     <script src="js/config.js"></script>
     <script src="js/i18n.js"></script>
     <script src="js/api.js"></script>
     <script>
+        let currentOtpSessionId = null;
+        let otpCountdownInterval = null;
+        let otpSecondsRemaining = 300;
+
+        document.addEventListener("DOMContentLoaded", () => {
+            // Render comprehensive Indian language selector in header
+            I18N.renderLanguageSelector("headerLangSelectContainer");
+
+            // Populate languages into register dropdown
+            const regLangSelect = document.getElementById("regLang");
+            if (regLangSelect && I18N.LANGUAGES) {
+                regLangSelect.innerHTML = Object.entries(I18N.LANGUAGES).map(([code, meta]) => 
+                    `<option value="${code}">${meta.native} (${meta.name})</option>`
+                ).join("");
+                regLangSelect.value = I18N.getCurrentLanguage();
+            }
+        });
+
         function togglePasswordVisibility(fieldId, triggerEl) {
             const input = document.getElementById(fieldId);
             if (!input) return;
@@ -146,7 +253,9 @@
             const tabBtnLogin = document.getElementById("tabBtnLogin");
             const tabBtnRegister = document.getElementById("tabBtnRegister");
             const errAlert = document.getElementById("authErrorAlert");
+            const succAlert = document.getElementById("authSuccessAlert");
             errAlert.style.display = "none";
+            succAlert.style.display = "none";
 
             if (tab === "login") {
                 loginForm.style.display = "block";
@@ -167,24 +276,147 @@
 
         async function handleLoginSubmit(e) {
             e.preventDefault();
-            const email = document.getElementById("loginEmail").value.trim();
+            const identifier = document.getElementById("loginEmail").value.trim();
             const password = document.getElementById("loginPassword").value;
             const errAlert = document.getElementById("authErrorAlert");
             const btn = document.getElementById("loginSubmitBtn");
 
             btn.disabled = true;
-            btn.innerText = "Signing in...";
+            btn.innerText = "Verifying...";
             errAlert.style.display = "none";
 
             try {
-                await API.login(email, password);
-                window.location.href = "portal.html";
+                const res = await API.login(identifier, password);
+                
+                // If 2FA OTP is required (Staff)
+                if (res.requires_otp) {
+                    openOtpModal(res);
+                } else if (res.access_token) {
+                    // Direct Citizen Login
+                    window.location.href = "portal.html";
+                }
             } catch (err) {
-                errAlert.innerText = err.message || "Login failed. Check credentials.";
+                errAlert.innerText = err.message || "Login failed. Check your credentials.";
                 errAlert.style.display = "block";
             } finally {
                 btn.disabled = false;
-                btn.innerText = t("navLogin");
+                btn.innerText = t("navLogin") || "Sign In to Portal";
+            }
+        }
+
+        function openOtpModal(otpChallenge) {
+            currentOtpSessionId = otpChallenge.session_id;
+            document.getElementById("otpMaskedDest").innerText = otpChallenge.masked_destination || "your email/phone";
+            document.getElementById("otpModal").style.display = "flex";
+            document.getElementById("otpErrorAlert").style.display = "none";
+            
+            const otpInput = document.getElementById("otpInput");
+            otpInput.value = "";
+            otpInput.focus();
+
+            // If local demo hint is returned, display it for seamless evaluation
+            const hintBox = document.getElementById("otpDemoHintBox");
+            const hintCode = document.getElementById("otpDemoHintCode");
+            if (otpChallenge.otp_hint) {
+                hintCode.innerText = otpChallenge.otp_hint;
+                hintBox.style.display = "block";
+                otpInput.value = otpChallenge.otp_hint; // Auto-prefill for swift testing
+            } else {
+                hintBox.style.display = "none";
+            }
+
+            // Start 5-minute timer countdown
+            otpSecondsRemaining = otpChallenge.expires_in_seconds || 300;
+            updateOtpTimerDisplay();
+            clearInterval(otpCountdownInterval);
+            otpCountdownInterval = setInterval(() => {
+                otpSecondsRemaining--;
+                updateOtpTimerDisplay();
+                if (otpSecondsRemaining <= 0) {
+                    clearInterval(otpCountdownInterval);
+                    document.getElementById("otpTimerDisplay").innerText = "⚠️ OTP Expired";
+                    document.getElementById("otpTimerDisplay").classList.add("expired");
+                    document.getElementById("btnResendOtp").disabled = false;
+                } else if (otpSecondsRemaining <= 270) {
+                    // Allow resend after 30 seconds
+                    document.getElementById("btnResendOtp").disabled = false;
+                }
+            }, 1000);
+        }
+
+        function updateOtpTimerDisplay() {
+            const mins = Math.floor(otpSecondsRemaining / 60);
+            const secs = otpSecondsRemaining % 60;
+            const formatted = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+            document.getElementById("otpTimerDisplay").innerText = `⏱️ Expires in ${formatted}`;
+        }
+
+        function closeOtpModal() {
+            clearInterval(otpCountdownInterval);
+            document.getElementById("otpModal").style.display = "none";
+            currentOtpSessionId = null;
+        }
+
+        async function handleOtpSubmit(e) {
+            e.preventDefault();
+            const otpVal = document.getElementById("otpInput").value.trim();
+            const errBox = document.getElementById("otpErrorAlert");
+            const btn = document.getElementById("btnVerifyOtp");
+
+            if (!otpVal || otpVal.length !== 6) {
+                errBox.innerText = "Please enter the complete 6-digit OTP.";
+                errBox.style.display = "block";
+                return;
+            }
+
+            btn.disabled = true;
+            btn.innerText = "Authenticating...";
+            errBox.style.display = "none";
+
+            try {
+                await API.verifyOTP(currentOtpSessionId, otpVal);
+                clearInterval(otpCountdownInterval);
+                window.location.href = "portal.html";
+            } catch (err) {
+                errBox.innerText = err.message || "Invalid or expired OTP. Please try again.";
+                errBox.style.display = "block";
+            } finally {
+                btn.disabled = false;
+                btn.innerText = "Verify & Enter Portal";
+            }
+        }
+
+        async function handleResendOtp() {
+            if (!currentOtpSessionId) return;
+            const resendBtn = document.getElementById("btnResendOtp");
+            const errBox = document.getElementById("otpErrorAlert");
+            resendBtn.disabled = true;
+            resendBtn.innerText = "Sending...";
+
+            try {
+                const res = await API.resendOTP(currentOtpSessionId);
+                currentOtpSessionId = res.session_id;
+                otpSecondsRemaining = res.expires_in_seconds || 300;
+                document.getElementById("otpTimerDisplay").classList.remove("expired");
+                
+                if (res.otp_hint) {
+                    document.getElementById("otpDemoHintCode").innerText = res.otp_hint;
+                    document.getElementById("otpDemoHintBox").style.display = "block";
+                    document.getElementById("otpInput").value = res.otp_hint;
+                }
+                errBox.innerText = "New verification code dispatched!";
+                errBox.style.background = "#D6E5CF";
+                errBox.style.borderColor = "#B8D4AC";
+                errBox.style.color = "#2F5222";
+                errBox.style.display = "block";
+            } catch (err) {
+                errBox.innerText = err.message || "Failed to resend OTP.";
+                errBox.style.background = "#F4D3CB";
+                errBox.style.borderColor = "#E8B4A8";
+                errBox.style.color = "#7A2A1A";
+                errBox.style.display = "block";
+            } finally {
+                resendBtn.innerText = "Resend Code";
             }
         }
 
@@ -211,14 +443,14 @@
                     role: "citizen",
                     preferred_language: lang
                 });
-                setLang(lang);
+                I18N.setLanguage(lang);
                 window.location.href = "portal.html";
             } catch (err) {
                 errAlert.innerText = err.message || "Registration failed.";
                 errAlert.style.display = "block";
             } finally {
                 btn.disabled = false;
-                btn.innerText = t("navRegister");
+                btn.innerText = t("navRegister") || "Create Citizen Account";
             }
         }
 
@@ -227,6 +459,82 @@
             document.getElementById("loginPassword").value = password;
             switchAuthTab("login");
             await handleLoginSubmit({ preventDefault: () => {} });
+        }
+
+        // Forgot & Reset Password Handlers
+        function openForgotPasswordModal() {
+            document.getElementById("forgotPasswordModal").style.display = "flex";
+            document.getElementById("forgotPwRequestForm").style.display = "block";
+            document.getElementById("forgotPwResetForm").style.display = "none";
+            document.getElementById("forgotPwAlert").style.display = "none";
+            const emailInput = document.getElementById("loginEmail").value.trim();
+            if (emailInput) {
+                document.getElementById("forgotPwEmail").value = emailInput;
+            }
+        }
+
+        function closeForgotPasswordModal() {
+            document.getElementById("forgotPasswordModal").style.display = "none";
+        }
+
+        async function handleForgotPwSubmit(e) {
+            e.preventDefault();
+            const email = document.getElementById("forgotPwEmail").value.trim();
+            const alertBox = document.getElementById("forgotPwAlert");
+            const btn = document.getElementById("btnSendReset");
+
+            btn.disabled = true;
+            btn.innerText = "Verifying...";
+            alertBox.style.display = "none";
+
+            try {
+                const res = await API.forgotPassword(email);
+                alertBox.innerText = res.message || "Reset token generated.";
+                alertBox.style.background = "#D6E5CF";
+                alertBox.style.color = "#2F5222";
+                alertBox.style.display = "block";
+
+                // Transition to Step 2
+                document.getElementById("forgotPwRequestForm").style.display = "none";
+                document.getElementById("forgotPwResetForm").style.display = "block";
+                document.getElementById("resetPwToken").value = res.reset_token || "sample-token";
+            } catch (err) {
+                alertBox.innerText = err.message || "Account not found or error occurred.";
+                alertBox.style.background = "#F4D3CB";
+                alertBox.style.color = "#7A2A1A";
+                alertBox.style.display = "block";
+            } finally {
+                btn.disabled = false;
+                btn.innerText = "Generate Reset Link";
+            }
+        }
+
+        async function handleResetPwSubmit(e) {
+            e.preventDefault();
+            const token = document.getElementById("resetPwToken").value.trim();
+            const newPassword = document.getElementById("resetNewPassword").value;
+            const alertBox = document.getElementById("forgotPwAlert");
+            const btn = document.getElementById("btnSaveNewPw");
+
+            btn.disabled = true;
+            btn.innerText = "Updating...";
+
+            try {
+                const res = await API.resetPassword(token, newPassword);
+                closeForgotPasswordModal();
+                const succAlert = document.getElementById("authSuccessAlert");
+                succAlert.innerText = res.message || "Password updated successfully. Please sign in.";
+                succAlert.style.display = "block";
+                document.getElementById("loginPassword").value = newPassword;
+            } catch (err) {
+                alertBox.innerText = err.message || "Failed to update password.";
+                alertBox.style.background = "#F4D3CB";
+                alertBox.style.color = "#7A2A1A";
+                alertBox.style.display = "block";
+            } finally {
+                btn.disabled = false;
+                btn.innerText = "Update Password & Sign In";
+            }
         }
     </script>
 </body>

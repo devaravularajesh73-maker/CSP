@@ -3,6 +3,9 @@
  * Neutral Elegance Theme
  */
 document.addEventListener("DOMContentLoaded", async () => {
+    if (typeof I18N !== "undefined" && I18N.renderLanguageSelector) {
+        I18N.renderLanguageSelector("indexLangSelectContainer");
+    }
     updateNavAuth();
     await loadPublicMetrics();
     await loadHotspots();

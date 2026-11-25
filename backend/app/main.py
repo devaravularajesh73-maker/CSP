@@ -14,6 +14,7 @@ from backend.app.api.complaint_routes import router as complaint_router
 from backend.app.api.ai_routes import router as ai_router
 from backend.app.api.admin_routes import router as admin_router
 from backend.app.api.public_routes import router as public_router
+from backend.app.api.notification_routes import router as notification_router
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -25,9 +26,9 @@ async def lifespan(app: FastAPI):
     print("[SYSTEM] Application shutting down.")
 
 app = FastAPI(
-    title="Agentic AI Community Complaint Management System",
+    title="CIVIX.AI — Agentic AI Community Complaint Management System",
     description="Intelligent municipal grievance registration, AI triage, automated dispatch, and transparent tracking.",
-    version="2.0.0",
+    version="2.1.0",
     lifespan=lifespan
 )
 
@@ -46,6 +47,7 @@ app.include_router(complaint_router)
 app.include_router(ai_router)
 app.include_router(admin_router)
 app.include_router(public_router)
+app.include_router(notification_router)
 
 # Mount Uploads directory
 os.makedirs(UPLOAD_DIR, exist_ok=True)
@@ -55,4 +57,3 @@ app.mount("/uploads", StaticFiles(directory=UPLOAD_DIR), name="uploads")
 frontend_dir = os.path.join(BASE_DIR.parent, "frontend")
 if os.path.exists(frontend_dir):
     app.mount("/", StaticFiles(directory=frontend_dir, html=True), name="frontend")
-

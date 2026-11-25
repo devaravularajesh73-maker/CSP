@@ -1,6 +1,7 @@
 /**
  * REST API Client
- * Wraps backend endpoints with token management and clean JSON promises.
+ * Wraps backend endpoints with token management, 2FA OTP handling,
+ * and clean JSON promises.
  */
 const API = {
     getToken() {
@@ -48,7 +49,7 @@ const API = {
 
         try {
             const res = await fetch(url, config);
-            if (res.status === 401 && !endpoint.includes("/auth/login")) {
+            if (res.status === 401 && !endpoint.includes("/auth/login") && !endpoint.includes("/auth/verify-otp")) {
                 this.clearToken();
                 if (window.location.pathname.includes("portal.html")) {
                     window.location.href = "login.html";
@@ -73,30 +74,71 @@ const API = {
             method: "POST",
             body: JSON.stringify(payload)
         });
-        this.setToken(res.access_token);
-        this.setUser(res.user);
+        if (res.access_token) {
+            this.setToken(res.access_token);
+            this.setUser(res.user);
+        }
         return res;
     },
 
-    async login(email, password) {
+    async login(identifier, password) {
         const res = await this.request("/api/auth/login", {
             method: "POST",
-            body: JSON.stringify({ email, password })
+            body: JSON.stringify({ email: identifier, username: identifier, password })
         });
-        this.setToken(res.access_token);
-        this.setUser(res.user);
+        // If Direct login (Citizen)
+        if (res.access_token) {
+            this.setToken(res.access_token);
+            this.setUser(res.user);
+        }
         return res;
+    },
+
+    async verifyOTP(sessionId, otp) {
+        const res = await this.request("/api/auth/verify-otp", {
+            method: "POST",
+            body: JSON.stringify({ session_id: sessionId, otp })
+        });
+        if (res.access_token) {
+            this.setToken(res.access_token);
+            this.setUser(res.user);
+        }
+        return res;
+    },
+
+    async resendOTP(sessionId) {
+        return this.request("/api/auth/resend-otp", {
+            method: "POST",
+            body: JSON.stringify({ session_id: sessionId })
+        });
+    },
+
+    async forgotPassword(email) {
+        return this.request("/api/auth/forgot-password", {
+            method: "POST",
+            body: JSON.stringify({ email })
+        });
+    },
+
+    async resetPassword(token, newPassword) {
+        return this.request("/api/auth/reset-password", {
+            method: "POST",
+            body: JSON.stringify({ token, new_password: newPassword })
+        });
+    },
+
+    async changeLanguage(language) {
+        return this.request("/api/auth/change-language", {
+            method: "POST",
+            body: JSON.stringify({ language })
+        });
     },
 
     async getMe() {
         return this.request("/api/auth/me");
     },
 
-    async getNotifications() {
-        return this.request("/api/auth/notifications");
-    },
-
-    // AI Inference
+    // AI & Chatbot Endpoints
     async classify(payload) {
         return this.request("/api/ai/classify", {
             method: "POST",
@@ -120,7 +162,24 @@ const API = {
         });
     },
 
-    // Complaints
+    async aiChat({ message, sessionId = null, language = "en", imageBase64 = null, preferredModel = "auto" }) {
+        return this.request("/api/ai/chat", {
+            method: "POST",
+            body: JSON.stringify({
+                message,
+                session_id: sessionId,
+                language,
+                image_base64: imageBase64,
+                preferred_model: preferredModel
+            })
+        });
+    },
+
+    async getAIModels() {
+        return this.request("/api/ai/models");
+    },
+
+    // Complaints Endpoints
     async createComplaint(payload) {
         return this.request("/api/complaints", {
             method: "POST",
@@ -135,6 +194,10 @@ const API = {
 
     async getComplaint(id) {
         return this.request(`/api/complaints/${id}`);
+    },
+
+    async getGrievanceReport(id) {
+        return this.request(`/api/complaints/${id}/report`);
     },
 
     async uploadComplaintImage(complaintId, file, imageType = "complaint_photo") {
@@ -158,10 +221,15 @@ const API = {
         });
     },
 
-    async updateComplaintStatus(complaintId, status, remarks = "") {
+    async updateComplaintStatus(complaintId, status, remarks = "", delayReason = null, resourceRequest = null) {
         return this.request(`/api/complaints/${complaintId}/status`, {
             method: "PATCH",
-            body: JSON.stringify({ status, remarks })
+            body: JSON.stringify({
+                status,
+                remarks,
+                delay_reason: delayReason,
+                resource_request: resourceRequest
+            })
         });
     },
 
@@ -179,6 +247,23 @@ const API = {
                 comments,
                 reopen_requested: reopenRequested
             })
+        });
+    },
+
+    // Real-Time Notifications
+    async getNotifications() {
+        return this.request("/api/notifications");
+    },
+
+    async markNotificationRead(id) {
+        return this.request(`/api/notifications/${id}/read`, {
+            method: "PATCH"
+        });
+    },
+
+    async markAllNotificationsRead() {
+        return this.request("/api/notifications/mark-all-read", {
+            method: "POST"
         });
     },
 
@@ -215,4 +300,3 @@ const API = {
         return this.request(`/api/public/track/${encodeURIComponent(uid)}`);
     }
 };
-

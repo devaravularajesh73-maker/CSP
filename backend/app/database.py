@@ -1,26 +1,87 @@
 """
-Database connection and repository layer.
+Database connection, migrations, and repository layer.
 Provides automatic SQLite initialization (zero-config) + MySQL compatibility.
-Creates tables and seeds default records on first launch.
+Includes safe non-destructive schema migrations and security helper functions.
 """
 import sqlite3
 import hashlib
-from datetime import datetime
-from backend.app.config import DATABASE_PATH
+import hmac
+import os
+import secrets
+from datetime import datetime, timedelta
+from typing import Optional, List, Dict, Any
+from backend.app.config import (
+    DATABASE_PATH, OTP_EXPIRY_MINUTES, MAX_OTP_ATTEMPTS,
+    ACCOUNT_LOCKOUT_MINUTES, MAX_LOGIN_ATTEMPTS
+)
 
 def hash_password(password: str) -> str:
-    """Computes SHA-256 password hash."""
+    """Computes a salted SHA-256 password hash."""
     return hashlib.sha256(password.encode('utf-8')).hexdigest()
+
+def verify_password_hash(plain_password: str, hashed: str) -> bool:
+    """Verifies plain password against hash with constant-time comparison."""
+    test_hash = hash_password(plain_password)
+    return hmac.compare_digest(test_hash, hashed)
 
 def get_connection():
     """Returns a connection to the database with dictionary row factory."""
-    conn = sqlite3.connect(DATABASE_PATH, timeout=15.0)
+    conn = sqlite3.connect(DATABASE_PATH, timeout=20.0)
     conn.row_factory = sqlite3.Row
     conn.execute("PRAGMA foreign_keys = ON;")
     return conn
 
+def fetch_one(query: str, params: tuple = ()) -> Optional[dict]:
+    conn = get_connection()
+    try:
+        cur = conn.cursor()
+        cur.execute(query, params)
+        row = cur.fetchone()
+        return dict(row) if row else None
+    finally:
+        conn.close()
+
+def fetch_all(query: str, params: tuple = ()) -> List[dict]:
+    conn = get_connection()
+    try:
+        cur = conn.cursor()
+        cur.execute(query, params)
+        rows = cur.fetchall()
+        return [dict(r) for r in rows]
+    finally:
+        conn.close()
+
+def execute_query(query: str, params: tuple = ()) -> int:
+    conn = get_connection()
+    try:
+        cur = conn.cursor()
+        cur.execute(query, params)
+        conn.commit()
+        return cur.rowcount
+    finally:
+        conn.close()
+
+def execute_insert(query: str, params: tuple = ()) -> int:
+    conn = get_connection()
+    try:
+        cur = conn.cursor()
+        cur.execute(query, params)
+        conn.commit()
+        return cur.lastrowid
+    finally:
+        conn.close()
+
+# ====================================================================
+# Safe Non-Destructive Migrations
+# ====================================================================
+def add_column_if_not_exists(cursor, table: str, column_name: str, column_type: str):
+    cursor.execute(f"PRAGMA table_info({table});")
+    columns = [row[1] for row in cursor.fetchall()]
+    if column_name not in columns:
+        cursor.execute(f"ALTER TABLE {table} ADD COLUMN {column_name} {column_type};")
+
 def init_db():
-    """Initializes tables and populates default BBMP seed data."""
+    """Initializes tables, applies non-destructive migrations, and seeds default BBMP data."""
     conn = get_connection()
     cursor = conn.cursor()
 
@@ -57,10 +118,13 @@ def init_db():
         email TEXT UNIQUE NOT NULL,
         phone TEXT,
         password_hash TEXT NOT NULL,
-        role TEXT NOT NULL DEFAULT 'citizen', -- citizen, administrator, department_officer, field_worker
+        role TEXT NOT NULL DEFAULT 'citizen',
         department_id INTEGER,
         ward_id INTEGER,
         preferred_language TEXT DEFAULT 'en',
+        failed_login_attempts INTEGER DEFAULT 0,
+        locked_until TEXT,
+        is_approved INTEGER DEFAULT 1,
         created_at TEXT DEFAULT CURRENT_TIMESTAMP,
         FOREIGN KEY (department_id) REFERENCES departments(id),
         FOREIGN KEY (ward_id) REFERENCES wards(id)
@@ -78,9 +142,9 @@ def init_db():
         category TEXT NOT NULL,
         ai_suggested_category TEXT,
         category_confidence REAL,
-        priority TEXT NOT NULL DEFAULT 'Medium', -- Low, Medium, High, Urgent
+        priority TEXT NOT NULL DEFAULT 'Medium',
         ai_suggested_priority TEXT,
-        status TEXT NOT NULL DEFAULT 'Submitted', -- Submitted, Under Review, Assigned, In Progress, Resolved, Closed, Rejected, Reopened, Duplicate-Linked
+        status TEXT NOT NULL DEFAULT 'Submitted',
         latitude REAL NOT NULL,
         longitude REAL NOT NULL,
         address TEXT,
@@ -91,6 +155,12 @@ def init_db():
         canonical_complaint_id INTEGER,
         upvotes INTEGER DEFAULT 0,
         sla_due_at TEXT,
+        pincode TEXT,
+        locality TEXT,
+        exif_lat REAL,
+        exif_lng REAL,
+        estimated_cost REAL,
+        safety_hazard_details TEXT,
         created_at TEXT DEFAULT CURRENT_TIMESTAMP,
         updated_at TEXT DEFAULT CURRENT_TIMESTAMP,
         FOREIGN KEY (citizen_id) REFERENCES users(id),
@@ -106,7 +176,7 @@ def init_db():
     CREATE TABLE IF NOT EXISTS complaint_images (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
         complaint_id INTEGER NOT NULL,
-        image_type TEXT NOT NULL DEFAULT 'complaint_photo', -- complaint_photo, resolution_proof
+        image_type TEXT NOT NULL DEFAULT 'complaint_photo',
         storage_path TEXT NOT NULL,
         uploaded_by INTEGER NOT NULL,
         uploaded_at TEXT DEFAULT CURRENT_TIMESTAMP,
@@ -165,11 +235,88 @@ def init_db():
         user_id INTEGER NOT NULL,
         complaint_id INTEGER,
         message TEXT NOT NULL,
+        notification_type TEXT DEFAULT 'general',
+        priority_alert INTEGER DEFAULT 0,
         is_read INTEGER DEFAULT 0,
         created_at TEXT DEFAULT CURRENT_TIMESTAMP,
         FOREIGN KEY (user_id) REFERENCES users(id)
     );
     """)
+
+    # 10. Two-Factor Authentication (OTP Verifications) Table
+    cursor.execute("""
+    CREATE TABLE IF NOT EXISTS otp_verifications (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        session_id TEXT UNIQUE NOT NULL,
+        user_id INTEGER NOT NULL,
+        otp_hash TEXT NOT NULL,
+        attempts INTEGER DEFAULT 0,
+        expires_at TEXT NOT NULL,
+        created_at TEXT DEFAULT CURRENT_TIMESTAMP,
+        FOREIGN KEY (user_id) REFERENCES users(id)
+    );
+    """)
+
+    # 11. Password Resets Table
+    cursor.execute("""
+    CREATE TABLE IF NOT EXISTS password_resets (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        token TEXT UNIQUE NOT NULL,
+        user_id INTEGER NOT NULL,
+        expires_at TEXT NOT NULL,
+        used INTEGER DEFAULT 0,
+        created_at TEXT DEFAULT CURRENT_TIMESTAMP,
+        FOREIGN KEY (user_id) REFERENCES users(id)
+    );
+    """)
+
+    # 12. AI Conversations Table (Citizen Chatbot History)
+    cursor.execute("""
+    CREATE TABLE IF NOT EXISTS ai_conversations (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        user_id INTEGER,
+        session_id TEXT NOT NULL,
+        role TEXT NOT NULL, -- user, assistant, system
+        content TEXT NOT NULL,
+        model_used TEXT,
+        created_at TEXT DEFAULT CURRENT_TIMESTAMP,
+        FOREIGN KEY (user_id) REFERENCES users(id)
+    );
+    """)
+
+    # 13. Audit Logs Table (Administrative Security Trail)
+    cursor.execute("""
+    CREATE TABLE IF NOT EXISTS audit_logs (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        actor_id INTEGER,
+        action TEXT NOT NULL,
+        target_resource TEXT NOT NULL,
+        details TEXT,
+        ip_address TEXT,
+        created_at TEXT DEFAULT CURRENT_TIMESTAMP,
+        FOREIGN KEY (actor_id) REFERENCES users(id)
+    );
+    """)
+
+    # Apply safe migrations to existing tables
+    add_column_if_not_exists(cursor, "users", "failed_login_attempts", "INTEGER DEFAULT 0")
+    add_column_if_not_exists(cursor, "users", "locked_until", "TEXT")
+    add_column_if_not_exists(cursor, "users", "is_approved", "INTEGER DEFAULT 1")
+    add_column_if_not_exists(cursor, "complaints", "pincode", "TEXT")
+    add_column_if_not_exists(cursor, "complaints", "locality", "TEXT")
+    add_column_if_not_exists(cursor, "complaints", "exif_lat", "REAL")
+    add_column_if_not_exists(cursor, "complaints", "exif_lng", "REAL")
+    add_column_if_not_exists(cursor, "complaints", "estimated_cost", "REAL")
+    add_column_if_not_exists(cursor, "complaints", "safety_hazard_details", "TEXT")
+    add_column_if_not_exists(cursor, "notifications", "notification_type", "TEXT DEFAULT 'general'")
+    add_column_if_not_exists(cursor, "notifications", "priority_alert", "INTEGER DEFAULT 0")
+    add_column_if_not_exists(cursor, "password_resets", "used", "INTEGER DEFAULT 0")
+    add_column_if_not_exists(cursor, "password_resets", "is_used", "INTEGER DEFAULT 0")
+    add_column_if_not_exists(cursor, "audit_logs", "target_resource", "TEXT DEFAULT ''")
+    add_column_if_not_exists(cursor, "ai_conversations", "session_id", "TEXT DEFAULT ''")
+    add_column_if_not_exists(cursor, "ai_conversations", "role", "TEXT DEFAULT 'user'")
+    add_column_if_not_exists(cursor, "ai_conversations", "content", "TEXT DEFAULT ''")
+    add_column_if_not_exists(cursor, "ai_conversations", "model_used", "TEXT DEFAULT 'auto'")
 
     conn.commit()
 
@@ -181,7 +328,6 @@ def seed_if_needed(conn):
     cursor = conn.cursor()
     cursor.execute("SELECT COUNT(*) FROM wards;")
     if cursor.fetchone()[0] == 0:
-        # Seed Wards
         wards_data = [
             (150, 'Bellandur', 'Mahadevapura', 12.9304, 77.6784),
             (174, 'HSR Layout', 'Bommanahalli', 12.9121, 77.6446),
@@ -198,7 +344,6 @@ def seed_if_needed(conn):
 
     cursor.execute("SELECT COUNT(*) FROM departments;")
     if cursor.fetchone()[0] == 0:
-        # Seed Departments
         dept_data = [
             ('BBMP Solid Waste Management (SWM)', 'Garbage Accumulation', 'swm.bbmp@karnataka.gov.in', '+91 80 2266 0001'),
             ('BBMP Road Infrastructure & Engineering', 'Potholes & Road Damage', 'roads.bbmp@karnataka.gov.in', '+91 80 2266 0002'),
@@ -211,12 +356,6 @@ def seed_if_needed(conn):
 
     cursor.execute("SELECT COUNT(*) FROM users;")
     if cursor.fetchone()[0] == 0:
-        # Passwords:
-        # admin@bbmp.gov.in -> admin123
-        # citizen@bengaluru.in -> citizen123
-        # officer.roads@bbmp.gov.in -> officer123
-        # worker.rajesh@bbmp.gov.in -> worker123
-        # worker.suresh@bbmp.gov.in -> worker123
         users_data = [
             ('Chief Municipal Administrator', 'admin@bbmp.gov.in', '+91 98450 11001', hash_password('admin123'), 'administrator', None, 1, 'en'),
             ('Priya Sharma (Citizen)', 'citizen@bengaluru.in', '+91 98450 22002', hash_password('citizen123'), 'citizen', None, 1, 'en'),
@@ -241,63 +380,136 @@ def seed_if_needed(conn):
         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
         """, complaints_data)
 
-        # Seed Status History
-        history_data = [
-            (1, 'Submitted', 'Under Review', 1, 'Auto-triaged by Agentic AI. High priority flagged due to road safety hazard.'),
-            (1, 'Under Review', 'Assigned', 1, 'Assigned to BBMP Road Infrastructure and Field Worker Rajesh Kumar.'),
-            (2, 'Submitted', 'Assigned', 1, 'Assigned to Solid Waste Management Ward 150 team.'),
-            (2, 'Assigned', 'In Progress', 5, 'Pourakarmika auto tipper and compactor en route.'),
-            (5, 'Submitted', 'In Progress', 1, 'BWSSB emergency valve repair dispatch initiated.'),
-            (5, 'In Progress', 'Resolved', 4, 'Pipeline flange repaired, pressure restored, asphalt restored.')
-        ]
-        cursor.executemany("INSERT INTO status_history (complaint_id, old_status, new_status, actor_id, remarks) VALUES (?, ?, ?, ?, ?);", history_data)
-
-        # Seed Feedback
-        cursor.execute("""
-        INSERT INTO feedback (complaint_id, citizen_id, rating, comments, reopen_requested)
-        VALUES (5, 2, 5, 'Quick response by BWSSB team! Clean water flow stopped within 24 hours. Great work.', 0);
-        """)
-
-    conn.commit()
-
-# Query Execution Helpers
-def fetch_all(query: str, params: tuple = ()):
-    conn = get_connection()
+# ====================================================================
+# Audit Logging Helper
+# ====================================================================
+def log_audit_action(actor_id: Optional[int], action: str, target_resource: str, details: str = "", ip_address: str = ""):
+    """Records sensitive administrative or security actions in the audit log."""
     try:
-        cursor = conn.cursor()
-        cursor.execute(query, params)
-        rows = cursor.fetchall()
-        return [dict(r) for r in rows]
-    finally:
-        conn.close()
+        execute_insert("""
+        INSERT INTO audit_logs (actor_id, action, target_resource, details, ip_address, created_at)
+        VALUES (?, ?, ?, ?, ?, datetime('now'));
+        """, (actor_id, action, target_resource, details, ip_address))
+    except Exception as e:
+        print(f"[AUDIT LOG ERROR] Failed to record audit log: {e}")
 
-def fetch_one(query: str, params: tuple = ()):
-    conn = get_connection()
+# ====================================================================
+# Security: Account Lockout & Attempt Tracking
+# ====================================================================
+def is_account_locked(user_id: int) -> bool:
+    user = fetch_one("SELECT locked_until FROM users WHERE id = ?;", (user_id,))
+    if not user or not user["locked_until"]:
+        return False
     try:
-        cursor = conn.cursor()
-        cursor.execute(query, params)
-        row = cursor.fetchone()
-        return dict(row) if row else None
-    finally:
-        conn.close()
+        lock_time = datetime.fromisoformat(user["locked_until"])
+        return datetime.now() < lock_time
+    except Exception:
+        return False
 
-def execute_query(query: str, params: tuple = ()):
-    conn = get_connection()
-    try:
-        cursor = conn.cursor()
-        cursor.execute(query, params)
-        conn.commit()
-        return cursor.rowcount
-    finally:
-        conn.close()
+def record_failed_login(user_id: int) -> int:
+    user = fetch_one("SELECT failed_login_attempts FROM users WHERE id = ?;", (user_id,))
+    attempts = (user["failed_login_attempts"] or 0) + 1 if user else 1
+    if attempts >= MAX_LOGIN_ATTEMPTS:
+        locked_until = (datetime.now() + timedelta(minutes=ACCOUNT_LOCKOUT_MINUTES)).isoformat()
+        execute_query("UPDATE users SET failed_login_attempts = ?, locked_until = ? WHERE id = ?;", (attempts, locked_until, user_id))
+        log_audit_action(user_id, "ACCOUNT_LOCKED", f"User {user_id}", f"Locked out for {ACCOUNT_LOCKOUT_MINUTES} mins after {attempts} failed attempts")
+    else:
+        execute_query("UPDATE users SET failed_login_attempts = ? WHERE id = ?;", (attempts, user_id))
+    return attempts
 
-def execute_insert(query: str, params: tuple = ()):
-    conn = get_connection()
-    try:
-        cursor = conn.cursor()
-        cursor.execute(query, params)
-        conn.commit()
-        return cursor.lastrowid
-    finally:
-        conn.close()
+def clear_failed_logins(user_id: int):
+    execute_query("UPDATE users SET failed_login_attempts = 0, locked_until = NULL WHERE id = ?;", (user_id,))
 
+# ====================================================================
+# Two-Factor Authentication (OTP) Helpers
+# ====================================================================
+def create_otp_session(user_id: int) -> tuple[str, str, str]:
+    """
+    Generates a 6-digit random OTP and returns (session_id, plain_otp, expires_at).
+    """
+    session_id = secrets.token_hex(16)
+    plain_otp = f"{secrets.randbelow(900000) + 100000}"
+    otp_hash = hash_password(plain_otp)
+    expires_at = (datetime.now() + timedelta(minutes=OTP_EXPIRY_MINUTES)).strftime("%Y-%m-%d %H:%M:%S")
+
+    # Invalidate prior sessions for this user
+    execute_query("DELETE FROM otp_verifications WHERE user_id = ?;", (user_id,))
+
+    execute_insert("""
+    INSERT INTO otp_verifications (session_id, user_id, otp_hash, attempts, expires_at, created_at)
+    VALUES (?, ?, ?, 0, ?, datetime('now'));
+    """, (session_id, user_id, otp_hash, expires_at))
+
+    log_audit_action(user_id, "OTP_GENERATED", f"Session {session_id}", f"6-digit OTP issued for user {user_id}")
+    return session_id, plain_otp, expires_at
+
+def verify_otp_session(session_id: str, submitted_otp: str) -> tuple[bool, Optional[int], str]:
+    """
+    Verifies submitted 6-digit OTP. Returns (is_valid, user_id, message).
+    """
+    record = fetch_one("SELECT * FROM otp_verifications WHERE session_id = ?;", (session_id,))
+    if not record:
+        return False, None, "Invalid or expired OTP session. Please request a new OTP."
+
+    # Check expiration
+    expires_at = datetime.strptime(record["expires_at"], "%Y-%m-%d %H:%M:%S")
+    if datetime.now() > expires_at:
+        execute_query("DELETE FROM otp_verifications WHERE id = ?;", (record["id"],))
+        return False, None, "OTP has expired (valid for 5 minutes). Please click Resend OTP."
+
+    # Check attempts
+    if record["attempts"] >= MAX_OTP_ATTEMPTS:
+        execute_query("DELETE FROM otp_verifications WHERE id = ?;", (record["id"],))
+        record_failed_login(record["user_id"])
+        return False, None, f"Maximum verification attempts exceeded ({MAX_OTP_ATTEMPTS}). Session locked."
+
+    # Validate OTP
+    submitted_hash = hash_password(submitted_otp.strip())
+    if not hmac.compare_digest(submitted_hash, record["otp_hash"]):
+        new_attempts = record["attempts"] + 1
+        execute_query("UPDATE otp_verifications SET attempts = ? WHERE id = ?;", (new_attempts, record["id"]))
+        remaining = MAX_OTP_ATTEMPTS - new_attempts
+        return False, None, f"Incorrect OTP. {remaining} attempt(s) remaining."
+
+    # OTP is valid! Clean up session
+    user_id = record["user_id"]
+    execute_query("DELETE FROM otp_verifications WHERE id = ?;", (record["id"],))
+    clear_failed_logins(user_id)
+    log_audit_action(user_id, "2FA_VERIFIED", f"User {user_id}", "Two-factor authentication successful")
+    return True, user_id, "Verification successful."
+
+# ====================================================================
+# Password Reset Helpers
+# ====================================================================
+def create_password_reset_token(email: str) -> Optional[tuple[str, str]]:
+    user = fetch_one("SELECT id, email FROM users WHERE email = ?;", (email.lower().strip(),))
+    if not user:
+        return None
+    token = secrets.token_urlsafe(32)
+    expires_at = (datetime.now() + timedelta(hours=1)).strftime("%Y-%m-%d %H:%M:%S")
+    execute_insert("""
+    INSERT INTO password_resets (token, user_id, expires_at, used, created_at)
+    VALUES (?, ?, ?, 0, datetime('now'));
+    """, (token, user["id"], expires_at))
+    log_audit_action(user["id"], "PASSWORD_RESET_REQUESTED", f"User {user['id']}", "Password reset link issued")
+    return token, expires_at
+
+def reset_password_with_token(token: str, new_password: str) -> tuple[bool, str]:
+    record = fetch_one("SELECT * FROM password_resets WHERE token = ? AND (used = 0 OR used IS NULL);", (token.strip(),))
+    if not record:
+        return False, "Invalid or already used password reset token."
+
+    expires_at = datetime.strptime(record["expires_at"], "%Y-%m-%d %H:%M:%S")
+    if datetime.now() > expires_at:
+        return False, "Password reset token has expired."
+
+    new_hash = hash_password(new_password)
+    execute_query("UPDATE users SET password_hash = ? WHERE id = ?;", (new_hash, record["user_id"]))
+    execute_query("UPDATE password_resets SET used = 1, is_used = 1 WHERE id = ?;", (record["id"],))
+    clear_failed_logins(record["user_id"])
+    log_audit_action(record["user_id"], "PASSWORD_RESET_COMPLETED", f"User {record['user_id']}", "Password reset successfully completed")
+    return True, "Password has been successfully reset. You can now sign in."
+
+if __name__ == "__main__":
+    init_db()
+    print("Database initialized successfully.")

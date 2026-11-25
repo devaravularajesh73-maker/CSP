@@ -6,7 +6,10 @@ import uuid
 import aiofiles
 from typing import Optional
 from fastapi import APIRouter, HTTPException, Depends, UploadFile, File, Form, Query
-from backend.app.models.schemas import ComplaintCreateRequest, ComplaintAssignRequest, ComplaintStatusUpdateRequest, FeedbackCreateRequest
+from backend.app.models.schemas import (
+    ComplaintCreateRequest, ComplaintAssignRequest, ComplaintStatusUpdateRequest,
+    FeedbackCreateRequest
+)
 from backend.app.auth import get_current_user, require_roles
 from backend.app.services.complaint_service import (
     create_complaint, get_complaint_by_id, list_complaints,
@@ -43,10 +46,51 @@ def get_complaints(
 
 @router.get("/{complaint_id}")
 def get_complaint(complaint_id: int, current_user: dict = Depends(get_current_user)):
-    complaint = get_complaint_by_id(complaint_id)
+    complaint = get_complaint_by_id(complaint_id, viewer_user=current_user)
     if not complaint:
         raise HTTPException(status_code=404, detail="Complaint not found.")
     return complaint
+
+@router.get("/{complaint_id}/report")
+def get_grievance_report(complaint_id: int, current_user: dict = Depends(get_current_user)):
+    """Generates official structured Grievance Report metadata for PDF export and verification."""
+    c = get_complaint_by_id(complaint_id, viewer_user=current_user)
+    if not c:
+        raise HTTPException(status_code=404, detail="Complaint not found.")
+
+    return {
+        "report_id": f"REP-{c['complaint_uid']}",
+        "grievance_id": c["complaint_uid"],
+        "complaint_uid": c["complaint_uid"],
+        "title": c["title"],
+        "category": c["category"],
+        "description": c["description"],
+        "priority": c["priority"],
+        "status": c["status"],
+        "department_name": c.get("department_name") or "BBMP Central Triage",
+        "department": c.get("department_name") or "BBMP Central Triage",
+        "assigned_worker": c.get("worker_name") or "In Triage Queue",
+        "ward_name": c.get("ward_name") or "Ward 150 (Bellandur)",
+        "ward_number": c.get("ward_number") or 150,
+        "zone": c.get("zone") or "Mahadevapura",
+        "latitude": c.get("latitude"),
+        "longitude": c.get("longitude"),
+        "address": c.get("address") or "",
+        "landmark": c.get("landmark") or "",
+        "citizen_name": c.get("citizen_name") or "Registered Resident",
+        "location": {
+            "address": c.get("address") or "",
+            "landmark": c.get("landmark") or "",
+            "latitude": c.get("latitude"),
+            "longitude": c.get("longitude")
+        },
+        "submitted_at": c["created_at"],
+        "sla_due_at": c.get("sla_due_at"),
+        "upvotes": c.get("upvotes", 1),
+        "images": c.get("images", []),
+        "timeline": c.get("history", []),
+        "feedback": c.get("feedback")
+    }
 
 @router.post("/{complaint_id}/images")
 async def upload_complaint_image(
@@ -105,7 +149,9 @@ def status_update_handler(
             complaint_id=complaint_id,
             new_status=req.status,
             actor_id=current_user["id"],
-            remarks=req.remarks or ""
+            remarks=req.remarks or "",
+            delay_reason=req.delay_reason,
+            resource_request=req.resource_request
         )
         return updated
     except ValueError as e:
@@ -136,4 +182,3 @@ def feedback_handler(
         return updated
     except ValueError as e:
         raise HTTPException(status_code=400, detail=str(e))
-
