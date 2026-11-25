@@ -162,15 +162,31 @@ const API = {
         });
     },
 
-    async aiChat({ message, sessionId = null, language = "en", imageBase64 = null, preferredModel = "auto" }) {
+    async aiChat(param, modelPref = "auto", imageBase64 = null, sessionId = null, language = null) {
+        let message = "";
+        let finalSessionId = sessionId;
+        let finalLanguage = language || ((typeof I18N !== "undefined" && I18N.getLanguage) ? I18N.getLanguage() : "en");
+        let finalImageBase64 = imageBase64;
+        let finalPreferredModel = modelPref;
+
+        if (typeof param === "object" && param !== null) {
+            message = param.message || "";
+            finalSessionId = param.sessionId || param.session_id || finalSessionId;
+            finalLanguage = param.language || finalLanguage;
+            finalImageBase64 = param.imageBase64 || param.image_base64 || finalImageBase64;
+            finalPreferredModel = param.preferredModel || param.preferred_model || finalPreferredModel;
+        } else {
+            message = typeof param === "string" ? param : "";
+        }
+
         return this.request("/api/ai/chat", {
             method: "POST",
             body: JSON.stringify({
-                message,
-                session_id: sessionId,
-                language,
-                image_base64: imageBase64,
-                preferred_model: preferredModel
+                message: message || "Analyze civic issue",
+                session_id: finalSessionId,
+                language: finalLanguage,
+                image_base64: finalImageBase64,
+                preferred_model: finalPreferredModel
             })
         });
     },

@@ -101,11 +101,13 @@ class DraftGrievanceReport(BaseModel):
     department_id: int
     ward_number: Optional[int] = None
     ward_name: Optional[str] = None
+    ward_id: Optional[int] = 1
     municipal_zone: Optional[str] = None
     latitude: Optional[float] = None
     longitude: Optional[float] = None
     address: Optional[str] = None
     landmark: Optional[str] = None
+    safety_hazard_details: Optional[str] = None
     safety_precautions: List[str] = []
     recommended_action: Optional[str] = None
     requires_confirmation: bool = True

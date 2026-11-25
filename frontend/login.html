@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,10 +8,14 @@
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Kannada:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Kannada:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
     <link rel="stylesheet" href="css/styles.css">
 </head>
-<body style="min-height:100vh; display:flex; flex-direction:column; background: linear-gradient(135deg, #FFFAF5 0%, #FFDBBB 100%);">
+
+<body
+    style="min-height:100vh; display:flex; flex-direction:column; background: linear-gradient(135deg, #FFFAF5 0%, #FFDBBB 100%);">
 
     <!-- Accessible Skip Link -->
     <a href="#auth-card" class="skip-link">Skip to sign in</a>
@@ -18,10 +23,14 @@
     <!-- Demo Role Switcher Bar -->
     <div class="demo-role-bar">
         <span>⚡ <strong>Quick Demo Access:</strong> Click any role to test immediately:</span>
-        <button class="demo-pill" onclick="fillAndLogin('admin@bbmp.gov.in', 'admin123')">👔 Administrator (2FA)</button>
-        <button class="demo-pill" onclick="fillAndLogin('citizen@bengaluru.in', 'citizen123')">🧑 Citizen (Direct)</button>
-        <button class="demo-pill" onclick="fillAndLogin('officer.roads@bbmp.gov.in', 'officer123')">📋 Officer (2FA)</button>
-        <button class="demo-pill" onclick="fillAndLogin('worker.rajesh@bbmp.gov.in', 'worker123')">🛠️ Field Worker (2FA)</button>
+        <button class="demo-pill" onclick="fillAndLogin('admin@bbmp.gov.in', 'admin123')">👔 Administrator
+            (2FA)</button>
+        <button class="demo-pill" onclick="fillAndLogin('citizen@bengaluru.in', 'citizen123')">🧑 Citizen
+            (Direct)</button>
+        <button class="demo-pill" onclick="fillAndLogin('officer.roads@bbmp.gov.in', 'officer123')">📋 Officer
+            (2FA)</button>
+        <button class="demo-pill" onclick="fillAndLogin('worker.rajesh@bbmp.gov.in', 'worker123')">🛠️ Field Worker
+            (2FA)</button>
     </div>
 
     <!-- Minimal Header -->
@@ -45,45 +54,57 @@
 
     <!-- Main Auth Card Container -->
     <main style="flex:1; display:flex; align-items:center; justify-content:center; padding:2rem 1.5rem;">
-        <div class="card" id="auth-card" style="width:100%; max-width:440px; box-shadow:var(--shadow-lg); padding:2rem; border-color:var(--color-sand);">
-            
+        <div class="card" id="auth-card"
+            style="width:100%; max-width:440px; box-shadow:var(--shadow-lg); padding:2rem; border-color:var(--color-sand);">
+
             <!-- Auth Tabs -->
             <div style="display:flex; border-bottom:2px solid var(--color-sand); margin-bottom:1.5rem;">
-                <button id="tabBtnLogin" class="btn" style="flex:1; border-radius:0; border-bottom:3px solid var(--color-espresso); color:var(--color-espresso); background:transparent; font-weight:700;" onclick="switchAuthTab('login')">
+                <button id="tabBtnLogin" class="btn"
+                    style="flex:1; border-radius:0; border-bottom:3px solid var(--color-espresso); color:var(--color-espresso); background:transparent; font-weight:700;"
+                    onclick="switchAuthTab('login')">
                     <span data-i18n="navLogin">Sign In</span>
                 </button>
-                <button id="tabBtnRegister" class="btn" style="flex:1; border-radius:0; border-bottom:3px solid transparent; color:var(--color-mocha); background:transparent; font-weight:600;" onclick="switchAuthTab('register')">
+                <button id="tabBtnRegister" class="btn"
+                    style="flex:1; border-radius:0; border-bottom:3px solid transparent; color:var(--color-mocha); background:transparent; font-weight:600;"
+                    onclick="switchAuthTab('register')">
                     <span data-i18n="navRegister">Citizen Register</span>
                 </button>
             </div>
 
             <!-- Error Banner -->
-            <div id="authErrorAlert" style="display:none; background:#F4D3CB; border:1px solid #E8B4A8; color:#7A2A1A; padding:0.65rem 0.85rem; border-radius:8px; font-size:0.85rem; margin-bottom:1rem;">
+            <div id="authErrorAlert"
+                style="display:none; background:#F4D3CB; border:1px solid #E8B4A8; color:#7A2A1A; padding:0.65rem 0.85rem; border-radius:8px; font-size:0.85rem; margin-bottom:1rem;">
             </div>
 
             <!-- Success Banner -->
-            <div id="authSuccessAlert" style="display:none; background:#D6E5CF; border:1px solid #B8D4AC; color:#2F5222; padding:0.65rem 0.85rem; border-radius:8px; font-size:0.85rem; margin-bottom:1rem;">
+            <div id="authSuccessAlert"
+                style="display:none; background:#D6E5CF; border:1px solid #B8D4AC; color:#2F5222; padding:0.65rem 0.85rem; border-radius:8px; font-size:0.85rem; margin-bottom:1rem;">
             </div>
 
             <!-- Login Form -->
             <form id="loginForm" onsubmit="handleLoginSubmit(event)">
                 <div class="form-group">
                     <label class="form-label" data-i18n="lblEmailOrPhone">Email Address or Mobile Number</label>
-                    <input type="text" id="loginEmail" class="form-control" placeholder="admin@bbmp.gov.in" required autocomplete="username">
+                    <input type="text" id="loginEmail" class="form-control" placeholder="admin@bbmp.gov.in" required
+                        autocomplete="username">
                 </div>
                 <div class="form-group">
                     <div style="display:flex; justify-content:space-between; align-items:center;">
                         <label class="form-label" data-i18n="lblPassword">Password</label>
-                        <a href="javascript:void(0)" onclick="togglePasswordVisibility('loginPassword', this)" style="font-size:0.78rem; color:var(--color-mocha); text-decoration:none;">Show</a>
+                        <a href="javascript:void(0)" onclick="togglePasswordVisibility('loginPassword', this)"
+                            style="font-size:0.78rem; color:var(--color-mocha); text-decoration:none;">Show</a>
                     </div>
-                    <input type="password" id="loginPassword" class="form-control" placeholder="••••••••" required autocomplete="current-password">
+                    <input type="password" id="loginPassword" class="form-control" placeholder="••••••••" required
+                        autocomplete="current-password">
                 </div>
 
                 <div style="display:flex; justify-content:flex-end; margin-bottom:1rem;">
-                    <button type="button" class="btn-link-action" onclick="openForgotPasswordModal()" data-i18n="lblForgotPw">Forgot Password?</button>
+                    <button type="button" class="btn-link-action" onclick="openForgotPasswordModal()"
+                        data-i18n="lblForgotPw">Forgot Password?</button>
                 </div>
 
-                <button type="submit" id="loginSubmitBtn" class="btn btn-primary" style="width:100%;" data-i18n="navLogin">
+                <button type="submit" id="loginSubmitBtn" class="btn btn-primary" style="width:100%;"
+                    data-i18n="navLogin">
                     Sign In to Portal
                 </button>
             </form>
@@ -92,22 +113,27 @@
             <form id="registerForm" style="display:none;" onsubmit="handleRegisterSubmit(event)">
                 <div class="form-group">
                     <label class="form-label" data-i18n="lblFullName">Full Name</label>
-                    <input type="text" id="regName" class="form-control" placeholder="Priya Sharma" required autocomplete="name">
+                    <input type="text" id="regName" class="form-control" placeholder="Priya Sharma" required
+                        autocomplete="name">
                 </div>
                 <div class="form-group">
                     <label class="form-label" data-i18n="lblEmail">Email Address</label>
-                    <input type="email" id="regEmail" class="form-control" placeholder="priya@example.com" required autocomplete="email">
+                    <input type="email" id="regEmail" class="form-control" placeholder="priya@example.com" required
+                        autocomplete="email">
                 </div>
                 <div class="form-group">
                     <label class="form-label" data-i18n="lblPhone">Phone Number</label>
-                    <input type="tel" id="regPhone" class="form-control" placeholder="+91 98450 12345" autocomplete="tel">
+                    <input type="tel" id="regPhone" class="form-control" placeholder="+91 98450 12345"
+                        autocomplete="tel">
                 </div>
                 <div class="form-group">
                     <div style="display:flex; justify-content:space-between; align-items:center;">
                         <label class="form-label" data-i18n="lblCreatePassword">Create Password</label>
-                        <a href="javascript:void(0)" onclick="togglePasswordVisibility('regPassword', this)" style="font-size:0.78rem; color:var(--color-mocha); text-decoration:none;">Show</a>
+                        <a href="javascript:void(0)" onclick="togglePasswordVisibility('regPassword', this)"
+                            style="font-size:0.78rem; color:var(--color-mocha); text-decoration:none;">Show</a>
                     </div>
-                    <input type="password" id="regPassword" class="form-control" placeholder="At least 6 characters" minlength="4" required autocomplete="new-password">
+                    <input type="password" id="regPassword" class="form-control" placeholder="At least 6 characters"
+                        minlength="4" required autocomplete="new-password">
                 </div>
                 <div class="form-group">
                     <label class="form-label" data-i18n="lblPreferredLang">Preferred Interface Language</label>
@@ -117,11 +143,13 @@
                 </div>
 
                 <!-- Privacy Note -->
-                <div style="font-size:0.78rem; color:var(--color-mocha); background:var(--color-bg); padding:8px 10px; border-radius:6px; margin-bottom:1rem; border:1px solid var(--color-sand);" data-i18n="privacyNote">
+                <div style="font-size:0.78rem; color:var(--color-mocha); background:var(--color-bg); padding:8px 10px; border-radius:6px; margin-bottom:1rem; border:1px solid var(--color-sand);"
+                    data-i18n="privacyNote">
                     🔒 Your phone number and private details are encrypted and never shown publicly.
                 </div>
 
-                <button type="submit" id="regSubmitBtn" class="btn btn-accent" style="width:100%;" data-i18n="navRegister">
+                <button type="submit" id="regSubmitBtn" class="btn btn-accent" style="width:100%;"
+                    data-i18n="navRegister">
                     Create Citizen Account
                 </button>
             </form>
@@ -137,34 +165,43 @@
     <div id="otpModal" class="modal-backdrop" style="display:none;">
         <div class="modal-card" style="max-width:420px; text-align:center;">
             <div style="font-size:2.5rem; margin-bottom:0.5rem;">🔐</div>
-            <h3 style="color:var(--color-espresso); font-size:1.25rem; margin-bottom:0.5rem;">Two-Factor Authentication</h3>
+            <h3 style="color:var(--color-espresso); font-size:1.25rem; margin-bottom:0.5rem;">Two-Factor Authentication
+            </h3>
             <p style="font-size:0.88rem; color:var(--color-text); margin-bottom:1rem;">
                 A 6-digit verification code has been sent to your registered account:<br>
                 <strong id="otpMaskedDest" style="color:var(--color-espresso);">...</strong>
             </p>
 
             <!-- Demo Hint Banner for Local / Evaluator Testing -->
-            <div id="otpDemoHintBox" style="display:none; background:var(--color-cream); border:1px solid var(--color-mocha); padding:0.45rem 0.75rem; border-radius:6px; font-size:0.82rem; margin-bottom:1rem; color:var(--color-espresso);">
-                <strong>🧪 Demo OTP Code:</strong> <span id="otpDemoHintCode" style="font-weight:700; letter-spacing:2px; font-family:monospace; font-size:1rem;"></span>
+            <div id="otpDemoHintBox"
+                style="display:none; background:var(--color-cream); border:1px solid var(--color-mocha); padding:0.45rem 0.75rem; border-radius:6px; font-size:0.82rem; margin-bottom:1rem; color:var(--color-espresso);">
+                <strong>🧪 Demo OTP Code:</strong> <span id="otpDemoHintCode"
+                    style="font-weight:700; letter-spacing:2px; font-family:monospace; font-size:1rem;"></span>
             </div>
 
-            <div id="otpErrorAlert" style="display:none; background:#F4D3CB; border:1px solid #E8B4A8; color:#7A2A1A; padding:0.5rem; border-radius:6px; font-size:0.82rem; margin-bottom:1rem;">
+            <div id="otpErrorAlert"
+                style="display:none; background:#F4D3CB; border:1px solid #E8B4A8; color:#7A2A1A; padding:0.5rem; border-radius:6px; font-size:0.82rem; margin-bottom:1rem;">
             </div>
 
             <form onsubmit="handleOtpSubmit(event)">
                 <div style="margin-bottom:1.25rem;">
-                    <input type="text" id="otpInput" class="otp-input-field" maxlength="6" pattern="\d{6}" placeholder="000000" required autocomplete="one-time-code" autofocus>
+                    <input type="text" id="otpInput" class="otp-input-field" maxlength="6" pattern="\d{6}"
+                        placeholder="000000" required autocomplete="one-time-code" autofocus>
                 </div>
 
                 <div class="otp-meta-info" style="margin-bottom:1.25rem;">
                     <span id="otpTimerDisplay" class="otp-timer">⏱️ Expires in 05:00</span>
-                    <button type="button" id="btnResendOtp" class="btn-link-action" onclick="handleResendOtp()" disabled>Resend Code</button>
+                    <button type="button" id="btnResendOtp" class="btn-link-action" onclick="handleResendOtp()"
+                        disabled>Resend Code</button>
                 </div>
 
-                <button type="submit" id="btnVerifyOtp" class="btn btn-primary" style="width:100%; margin-bottom:0.75rem;">
+                <button type="submit" id="btnVerifyOtp" class="btn btn-primary"
+                    style="width:100%; margin-bottom:0.75rem;">
                     Verify & Enter Portal
                 </button>
-                <button type="button" class="btn btn-secondary" style="width:100%; background:transparent; border-color:var(--color-sand);" onclick="closeOtpModal()">
+                <button type="button" class="btn btn-secondary"
+                    style="width:100%; background:transparent; border-color:var(--color-sand);"
+                    onclick="closeOtpModal()">
                     Cancel
                 </button>
             </form>
@@ -176,10 +213,13 @@
         <div class="modal-card" style="max-width:440px;">
             <div class="modal-header">
                 <h3 style="color:var(--color-espresso); font-size:1.15rem; margin:0;">Reset Account Password</h3>
-                <button type="button" class="btn-link-action" onclick="closeForgotPasswordModal()" style="font-size:1.2rem;">&times;</button>
+                <button type="button" class="btn-link-action" onclick="closeForgotPasswordModal()"
+                    style="font-size:1.2rem;">&times;</button>
             </div>
-            
-            <div id="forgotPwAlert" style="display:none; padding:0.6rem 0.8rem; border-radius:6px; font-size:0.85rem; margin-bottom:1rem;"></div>
+
+            <div id="forgotPwAlert"
+                style="display:none; padding:0.6rem 0.8rem; border-radius:6px; font-size:0.85rem; margin-bottom:1rem;">
+            </div>
 
             <!-- Step 1: Request Reset Token -->
             <form id="forgotPwRequestForm" onsubmit="handleForgotPwSubmit(event)">
@@ -188,7 +228,8 @@
                 </p>
                 <div class="form-group">
                     <label class="form-label">Registered Email</label>
-                    <input type="email" id="forgotPwEmail" class="form-control" placeholder="citizen@bengaluru.in" required>
+                    <input type="email" id="forgotPwEmail" class="form-control" placeholder="citizen@bengaluru.in"
+                        required>
                 </div>
                 <button type="submit" id="btnSendReset" class="btn btn-primary" style="width:100%;">
                     Generate Reset Link
@@ -199,11 +240,13 @@
             <form id="forgotPwResetForm" style="display:none;" onsubmit="handleResetPwSubmit(event)">
                 <div class="form-group">
                     <label class="form-label">Reset Token</label>
-                    <input type="text" id="resetPwToken" class="form-control" required readonly style="background:#F5F5F5;">
+                    <input type="text" id="resetPwToken" class="form-control" required readonly
+                        style="background:#F5F5F5;">
                 </div>
                 <div class="form-group">
                     <label class="form-label">New Password</label>
-                    <input type="password" id="resetNewPassword" class="form-control" placeholder="At least 6 characters" minlength="4" required>
+                    <input type="password" id="resetNewPassword" class="form-control"
+                        placeholder="At least 6 characters" minlength="4" required>
                 </div>
                 <button type="submit" id="btnSaveNewPw" class="btn btn-accent" style="width:100%;">
                     Update Password & Sign In
@@ -230,7 +273,7 @@
             // Populate languages into register dropdown
             const regLangSelect = document.getElementById("regLang");
             if (regLangSelect && typeof SUPPORTED_LANGUAGES !== "undefined") {
-                regLangSelect.innerHTML = SUPPORTED_LANGUAGES.map(l => 
+                regLangSelect.innerHTML = SUPPORTED_LANGUAGES.map(l =>
                     `<option value="${l.code}">${l.nativeName} (${l.name})</option>`
                 ).join("");
                 regLangSelect.value = getLang();
@@ -292,7 +335,7 @@
 
             try {
                 const res = await API.login(identifier, password);
-                
+
                 // If 2FA OTP is required (Staff)
                 if (res.requires_otp) {
                     openOtpModal(res);
@@ -314,7 +357,7 @@
             document.getElementById("otpMaskedDest").innerText = otpChallenge.masked_destination || "your email/phone";
             document.getElementById("otpModal").style.display = "flex";
             document.getElementById("otpErrorAlert").style.display = "none";
-            
+
             const otpInput = document.getElementById("otpInput");
             otpInput.value = "";
             otpInput.focus();
@@ -403,7 +446,7 @@
                 currentOtpSessionId = res.session_id;
                 otpSecondsRemaining = res.expires_in_seconds || 300;
                 document.getElementById("otpTimerDisplay").classList.remove("expired");
-                
+
                 if (res.otp_hint) {
                     document.getElementById("otpDemoHintCode").innerText = res.otp_hint;
                     document.getElementById("otpDemoHintBox").style.display = "block";
@@ -463,7 +506,7 @@
             document.getElementById("loginEmail").value = email;
             document.getElementById("loginPassword").value = password;
             switchAuthTab("login");
-            await handleLoginSubmit({ preventDefault: () => {} });
+            await handleLoginSubmit({ preventDefault: () => { } });
         }
 
         // Forgot & Reset Password Handlers
@@ -543,4 +586,5 @@
         }
     </script>
 </body>
+
 </html>

@@ -72,7 +72,11 @@ class AgenticAIEngine:
         Main multi-turn conversation handler with agent orchestration and model routing.
         """
         session_id = session_id or str(uuid.uuid4())
-        user_message_clean = user_message.strip()
+        user_message_clean = (user_message or "").strip()
+        if not user_message_clean and image_base64:
+            user_message_clean = "Please analyze this civic issue photograph."
+        elif not user_message_clean:
+            user_message_clean = "Namaskara CIVIX AI"
 
         # 1. Save user turn in conversation memory
         execute_insert("""
@@ -141,7 +145,7 @@ class AgenticAIEngine:
             except Exception as e:
                 print(f"[MODEL ROUTER] Gemini error: {e}. Falling back to Ollama / Local Engine.")
 
-        if not reply_text and preferred_model in ["ollama", "auto"]:
+        if not reply_text and preferred_model == "ollama":
             try:
                 ollama_reply = await self._call_ollama_api(system_prompt, user_message_clean)
                 if ollama_reply:
@@ -248,11 +252,13 @@ class AgenticAIEngine:
             "department_id": routing["department_id"],
             "ward_number": 150,
             "ward_name": "Bellandur",
+            "ward_id": 1,
             "municipal_zone": "Mahadevapura",
             "latitude": 12.9304,
             "longitude": 77.6784,
             "address": "Public Road, Bengaluru",
             "landmark": "Near prominent junction",
+            "safety_hazard_details": " ".join(safety) if safety else "Standard civic defect",
             "safety_precautions": safety,
             "recommended_action": f"Immediate dispatch of {routing['department_name']} field specialist for on-site repair.",
             "requires_confirmation": True
@@ -290,11 +296,13 @@ class AgenticAIEngine:
             "department_id": routing["department_id"],
             "ward_number": 150,
             "ward_name": "Bellandur",
+            "ward_id": 1,
             "municipal_zone": "Mahadevapura",
             "latitude": 12.9304,
             "longitude": 77.6784,
             "address": "Identified from image and GPS",
             "landmark": "Near reported location",
+            "safety_hazard_details": "Visual defect detected from uploaded photo evidence",
             "safety_precautions": ["Keep a safe distance until field crew arrives."],
             "recommended_action": f"Forwarded to {routing['department_name']} for immediate ground inspection.",
             "requires_confirmation": True
@@ -359,11 +367,11 @@ class AgenticAIEngine:
         url = f"{self.ollama_host}/api/generate"
         payload = {
             "model": self.ollama_model,
-            "prompt": f"{system_prompt}\n\nCitizen: {message}\nAssistant:",
+            "prompt": f"{system_prompt}\n\nCitizen: {message}\nAssistant (concise civic response):",
             "stream": False,
-            "options": {"temperature": 0.4, "num_predict": 400}
+            "options": {"temperature": 0.3, "num_predict": 80}
         }
-        async with httpx.AsyncClient(timeout=8.0) as client:
+        async with httpx.AsyncClient(timeout=25.0) as client:
             resp = await client.post(url, json=payload)
             if resp.status_code == 200:
                 return resp.json().get("response", "").strip()
@@ -372,6 +380,46 @@ class AgenticAIEngine:
     def _local_agentic_response(self, text: str, draft: Optional[Dict[str, Any]], language: str) -> Tuple[str, bool]:
         """High-precision local knowledge engine fallback."""
         clean = text.lower()
+
+        # Kannada language support
+        if language == "kn":
+            if draft:
+                reply = (
+                    f"ನಿಮ್ಮ ನಾಗರಿಕ ದೂರು ವಿಶ್ಲೇಷಿಸಲಾಗಿದೆ:\n\n"
+                    f"• **ದೂರು ವರ್ಗ**: {draft['category']}\n"
+                    f"• **ಆದ್ಯತೆ**: {draft['priority']} (SLA: {draft['sla_target_hours']} ಗಂಟೆಗಳು)\n"
+                    f"• **ಸಂಬಂಧಪಟ್ಟ ಬಿಬಿಎಂಪಿ ಇಲಾಖೆ**: {draft['concerned_department']}\n"
+                    f"• **ಕ್ರಮ**: {draft['recommended_action']}\n\n"
+                    f"ಕೆಳಗೆ ಅಧಿಕೃತ ದೂರು ವರದಿಯನ್ನು ರಚಿಸಲಾಗಿದೆ. ದಯವಿಟ್ಟು ಪರಿಶೀಲಿಸಿ ದೃಢೀಕರಿಸಿ."
+                )
+                return reply, False
+            if "ಕಸ" in clean or "waste" in clean or "garbage" in clean:
+                return "ಬಿಬಿಎಂಪಿ ಘನತ್ಯಾಜ್ಯ ನಿರ್ವಹಣಾ ವಿಭಾಗವು ಪ್ರತಿದಿನ ಮನೆ-ಮನೆಗೆ ತೆರಳಿ ಕಸ ಸಂಗ್ರಹಿಸುತ್ತದೆ. ಹಸಿ ಕಸವನ್ನು ಹಸಿರು ಬುಟ್ಟಿಯಲ್ಲಿ ಪ್ರತ್ಯೇಕಿಸಿ ನೀಡಬೇಕು. ಕಸದ ರಾಶಿಯನ್ನು ವರದಿ ಮಾಡಲು, ದಯವಿಟ್ಟು ಸ್ಥಳ ಅಥವಾ ಫೋಟೋ ನೀಡಿ.", False
+            if "ಗುಂಡಿ" in clean or "road" in clean or "pothole" in clean:
+                return "ಬಿಬಿಎಂಪಿ ರಸ್ತೆ ಮೂಲಸೌಕರ್ಯ ವಿಭಾಗವು ರಸ್ತೆ ಗುಂಡಿಗಳನ್ನು ದುರಸ್ತಿ ಮಾಡುತ್ತದೆ. ಅಪಾಯಕಾರಿ ದೊಡ್ಡ ಗುಂಡಿಗಳಿಗೆ ತುರ್ತು ೬ ಗಂಟೆಗಳ SLA ನಿಗದಿಪಡಿಸಲಾಗಿದೆ. ರಸ್ತೆಯ ಹೆಸರು ಮತ್ತು ಫೋಟೋ ಹಂಚಿಕೊಳ್ಳಿ.", False
+            if "ಬೀದಿ ದೀಪ" in clean or "ದೀಪ" in clean or "streetlight" in clean:
+                return "ಬೀದಿ ದೀಪ ನಿರ್ವಹಣೆಯನ್ನು ಬಿಬಿಎಂಪಿ-ಬೆಸ್ಕಾಂ ವಿದ್ಯುತ್ ಕೋಶ ನಿರ್ವಹಿಸುತ್ತದೆ. ಕೆಟ್ಟಿರುವ ಎಲ್‌ಇಡಿ ದೀಪಗಳಿಗೆ ೪೮ ಗಂಟೆಗಳ SLA ಇರುತ್ತದೆ. ತುಂಡಾದ ವಿದ್ಯುತ್ ತಂತಿಗಳಿಗೆ ೬ ಗಂಟೆಗಳಲ್ಲಿ ತುರ್ತು ಕ್ರಮ ಕೈಗೊಳ್ಳಲಾಗುತ್ತದೆ.", False
+            if "ಚರಂಡಿ" in clean or "ಸೋರಿಕೆ" in clean or "drainage" in clean or "water" in clean:
+                return "ಕುಡಿಯುವ ನೀರು ಪೈಪ್ ಸೋರಿಕೆ ಮತ್ತು ಒಳಚರಂಡಿ ಸಮಸ್ಯೆಗಳು ಬಿಡಬ್ಲ್ಯೂಎಸ್‌ಎಸ್‌ಬಿ (BWSSB) ವ್ಯಾಪ್ತಿಗೆ ಬರುತ್ತವೆ. ತುರ್ತು ತಂಡಗಳು ೨೪ ಗಂಟೆಗಳಲ್ಲಿ ಭೇಟಿ ನೀಡುತ್ತವೆ.", False
+            return "ನಮಸ್ಕಾರ! ನಾನು ನಿಮ್ಮ CIVIX.AI ನಾಗರಿಕ ಸಹಾಯಕ. ರಸ್ತೆ ಗುಂಡಿ, ಕಸ, ಬೀದಿ ದೀಪ ಅಥವಾ ಒಳಚರಂಡಿ ಸಮಸ್ಯೆಗಳ ಬಗ್ಗೆ ನನಗೆ ತಿಳಿಸಿ. ನಾನು ನಿಮಗೆ ಅಧಿಕೃತ ದೂರು ಸಿದ್ಧಪಡಿಸುತ್ತೇನೆ.", False
+
+        # Hindi language support
+        if language == "hi":
+            if draft:
+                reply = (
+                    f"आपकी नागरिक शिकायत का विश्लेषण किया गया है:\n\n"
+                    f"• **श्रेणी**: {draft['category']}\n"
+                    f"• **प्राथमिकता**: {draft['priority']} (SLA: {draft['sla_target_hours']} घंटे)\n"
+                    f"• **संबंधित विभाग**: {draft['concerned_department']}\n"
+                    f"• **अनुशंसित कार्रवाई**: {draft['recommended_action']}\n\n"
+                    f"नीचे एक संपूर्ण शिकायत रिपोर्ट तैयार की गई है। कृपया समीक्षा करें और पुष्टि करें।"
+                )
+                return reply, False
+            if "कचरा" in clean or "garbage" in clean:
+                return "बीबीएमपी ठोस अपशिष्ट प्रबंधन विभाग दैनिक रूप से कचरा संग्रह करता है। कचरा डंप की रिपोर्ट करने के लिए कृपया स्थान या फोटो प्रदान करें।", False
+            if "गड्ढा" in clean or "सड़क" in clean or "pothole" in clean:
+                return "बीबीएमपी सड़क अवसंरचना विभाग गड्ढों की मरम्मत करता है। खतरनाक गड्ढों के लिए 6 घंटे की आपातकालीन SLA तय की गई है।", False
+            return "नमस्ते! मैं आपका CIVIX.AI नागरिक सहायक हूँ। सड़क के गड्ढे, कचरा, स्ट्रीटलाइट या जल रिसाव जैसी समस्याओं की रिपोर्ट करने में मैं आपकी सहायता कर सकता हूँ।", False
 
         if draft:
             reply = (

@@ -101,6 +101,8 @@ async def ai_chat(req: AIChatRequest, current_user: Optional[dict] = Depends(get
 def get_ai_models_status():
     """Returns availability status of configured AI models (Gemini, Ollama, Local)."""
     return {
+        "gemini_configured": bool(GEMINI_API_KEY),
+        "ollama_configured": bool(OLLAMA_HOST),
         "gemini": {
             "configured": bool(GEMINI_API_KEY),
             "model": GEMINI_MODEL,

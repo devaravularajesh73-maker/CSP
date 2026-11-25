@@ -19,6 +19,7 @@ let speechRecognizer = null;
 let isRecordingVoice = false;
 let pendingChatImageBase64 = null;
 let wardMapInstance = null;
+let aiChatSessionId = localStorage.getItem("civix_ai_session_id") || null;
 
 document.addEventListener("DOMContentLoaded", async () => {
     currentUser = API.getUser();
@@ -1067,8 +1068,14 @@ function initAIChatbot() {
     // Model router selector check
     API.getAIModels().then(data => {
         const activeLabel = document.getElementById("aiActiveModelLabel");
-        if (activeLabel && data.gemini_configured) {
-            activeLabel.innerText = "Gemini + Ollama Online";
+        if (activeLabel) {
+            if (data.gemini?.configured || data.gemini_configured) {
+                activeLabel.innerText = "Gemini + Ollama Online";
+            } else if (data.ollama?.configured || data.ollama_configured) {
+                activeLabel.innerText = "Ollama Local Online";
+            } else {
+                activeLabel.innerText = "Civic Agent Online";
+            }
         }
     }).catch(() => { });
 
@@ -1159,6 +1166,20 @@ function handleChatKeyDown(e) {
     }
 }
 
+function handleModelChange(selectedModel) {
+    const activeLabel = document.getElementById("aiActiveModelLabel");
+    if (!activeLabel) return;
+    if (selectedModel === "gemini") {
+        activeLabel.innerText = "Google Gemini 1.5 Active";
+    } else if (selectedModel === "ollama") {
+        activeLabel.innerText = "Ollama Local Active";
+    } else if (selectedModel === "local") {
+        activeLabel.innerText = "Civic Agent Active";
+    } else {
+        activeLabel.innerText = "Auto Router Active";
+    }
+}
+
 function sendQuickPrompt(promptText) {
     const input = document.getElementById("aiChatInput");
     if (input) input.value = promptText;
@@ -1197,20 +1218,32 @@ async function sendAIChatMessage() {
     const imgPayload = pendingChatImageBase64;
     pendingChatImageBase64 = null; // Clear image
     const modelPref = document.getElementById("aiModelSelect")?.value || "auto";
+    const curLang = (typeof I18N !== "undefined" && I18N.getLanguage) ? I18N.getLanguage() : "en";
 
     try {
-        const res = await API.aiChat(message || "Please analyze this civic issue image.", modelPref, imgPayload);
+        const res = await API.aiChat({
+            message: message || "Please analyze this civic issue photograph.",
+            preferredModel: modelPref,
+            imageBase64: imgPayload,
+            sessionId: aiChatSessionId,
+            language: curLang
+        });
         document.getElementById("aiTypingIndicator")?.remove();
+
+        if (res && res.session_id) {
+            aiChatSessionId = res.session_id;
+            localStorage.setItem("civix_ai_session_id", aiChatSessionId);
+        }
 
         // Render AI Message
         renderAIChatResponse(res);
 
         // TTS voice read-aloud
-        if (isTtsEnabled && window.speechSynthesis && res.reply) {
+        const rawText = res.reply || res.reply_text || "";
+        if (isTtsEnabled && window.speechSynthesis && rawText) {
             window.speechSynthesis.cancel();
-            const utterance = new SpeechSynthesisUtterance(res.reply.replace(/[*_#`]/g, ''));
-            const curLang = (typeof I18N !== "undefined") ? I18N.getCurrentLanguage() : "kn";
-            utterance.lang = curLang === "kn" ? "kn-IN" : "en-IN";
+            const utterance = new SpeechSynthesisUtterance(rawText.replace(/[*_#`]/g, ''));
+            utterance.lang = curLang === "kn" ? "kn-IN" : (curLang === "hi" ? "hi-IN" : (curLang === "ta" ? "ta-IN" : "en-IN"));
             window.speechSynthesis.speak(utterance);
         }
     } catch (err) {
@@ -1227,7 +1260,7 @@ async function sendAIChatMessage() {
 
 function renderAIChatResponse(aiData) {
     const messagesContainer = document.getElementById("aiChatMessages");
-    let contentHtml = formatMarkdownText(aiData.reply);
+    let contentHtml = formatMarkdownText(aiData.reply || aiData.reply_text || "");
 
     // If draft grievance is suggested by AI
     if (aiData.draft_grievance) {
