@@ -11,7 +11,9 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Kannada:wght@400;500;600;700&display=swap" rel="stylesheet">
     <!-- Leaflet CSS -->
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-    <link rel="stylesheet" href="css/styles.css">
+    <link rel="icon" type="image/png" href="assets/project-emblem.png">
+    <link rel="stylesheet" href="css/styles.css?v=20261206i">
+    <link rel="stylesheet" href="css/premium-smartcity.css?v=20261206i">
 </head>
 
 <body>
@@ -32,7 +34,7 @@
     <header class="navbar">
         <div class="nav-container">
             <a href="index.html" class="brand">
-                <div class="brand-logo">CX</div>
+                <img src="assets/project-logo.png" alt="Community Complaint Management System" class="civix-project-logo-img">
                 <div class="brand-text">
                     <h1 data-i18n="appName">CIVIX.AI</h1>
                     <span data-i18n="tagline">Namma Ooru, Namma Javabdari — Report. Track. Resolve.</span>
@@ -124,7 +126,10 @@
                 <h3 data-i18n="navHotspots">Interactive Civic Hotspot Map</h3>
                 <p>Live geospatial clustering of open complaints across BBMP municipal wards (Leaflet & OpenStreetMap)</p>
             </div>
-            <div style="display:flex; gap:0.5rem; align-items:center;">
+            <div style="display:flex; gap:0.5rem; align-items:center; flex-wrap:wrap;">
+                <button type="button" class="btn btn-sm btn-primary" onclick="CivicMap.centerOnHotspotGps(true)">
+                    🎯 Track My Live GPS
+                </button>
                 <span style="font-size:0.8rem; color:#997E67; font-weight:600;">Legend:</span>
                 <span class="priority-pill priority-urgent">Urgent</span>
                 <span class="priority-pill priority-high">High</span>
@@ -133,8 +138,28 @@
             </div>
         </div>
 
+        <div id="hotspotLiveGpsCard" class="card" style="padding:0.65rem 1rem; margin-bottom:0.85rem; background:#FFFAF5; border:1px solid #CCBEB1; font-size:0.82rem; color:#2B1D12;">
+            📡 <strong>Current GPS Location:</strong> <span id="hotspotGpsStatus">Click "🎯 Track My Live GPS" or click anywhere on the map to extract your Ward &amp; Municipal Zone</span>
+        </div>
+
         <div class="card" style="padding:0.75rem;">
             <div id="hotspotMap"></div>
+        </div>
+
+        <!-- Public Dashboard: Donut Graph + Bar Graph paired with GPS Hotspot Map -->
+        <div class="civic-dashboard-visuals-2col" style="margin-top:1.25rem;">
+            <div class="card civic-visual-card">
+                <div class="civic-visual-header">
+                    <h4>🍩 Active Civic Status (Donut Graph)</h4>
+                </div>
+                <div id="publicStatusDonut" class="civic-chart-box"></div>
+            </div>
+            <div class="card civic-visual-card">
+                <div class="civic-visual-header">
+                    <h4>📊 Grievances by Ward (Bar Graph)</h4>
+                </div>
+                <div id="publicWardBar" class="civic-chart-box"></div>
+            </div>
         </div>
     </section>
 
@@ -148,11 +173,11 @@
         </div>
 
         <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap:1.5rem;">
-            <!-- Category Distribution Card -->
+            <!-- Category Distribution Card (Bar Graph) -->
             <div class="card">
-                <h4 style="font-size:1.1rem; margin-bottom:1rem; font-weight:700; color:#664930;">Grievances by Category</h4>
-                <div id="categoryProgressContainer" style="display:flex; flex-direction:column; gap:0.75rem;">
-                    <!-- Populated dynamically via landing.js -->
+                <h4 style="font-size:1.1rem; margin-bottom:1rem; font-weight:700; color:#664930;">📊 Grievances by Category (Bar Graph)</h4>
+                <div id="categoryProgressContainer">
+                    <!-- Populated with SVG Bar Graph via landing.js -->
                 </div>
             </div>
 
@@ -214,11 +239,14 @@
 
     <!-- Scripts -->
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-    <script src="js/config.js"></script>
-    <script src="js/i18n.js"></script>
-    <script src="js/api.js"></script>
-    <script src="js/map.js"></script>
-    <script src="js/landing.js"></script>
+    <script src="js/config.js?v=20261206i"></script>
+    <script src="js/i18n.js?v=20261206i"></script>
+    <script src="js/api.js?v=20261206i"></script>
+    <script src="js/charts.js?v=20261206i"></script>
+    <script src="js/map.js?v=20261206i"></script>
+    <script src="js/smartcity-ui.js?v=20261206i"></script>
+    <script src="js/floating-chatbot-character.js?v=20261206i"></script>
+    <script src="js/landing.js?v=20261206i"></script>
 </body>
 
 </html>

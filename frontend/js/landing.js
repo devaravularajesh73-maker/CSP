@@ -49,23 +49,26 @@ async function loadPublicMetrics() {
         if (activeEl) activeEl.innerText = data.active_complaints;
         if (rateEl) rateEl.innerText = `${data.resolution_rate_percent}% Completion Rate`;
 
-        // Render Category Progress
-        const catContainer = document.getElementById("categoryProgressContainer");
-        if (catContainer && data.category_distribution) {
-            catContainer.innerHTML = data.category_distribution.map(c => {
-                const pct = data.total_complaints > 0 ? Math.round((c.count / data.total_complaints) * 100) : 0;
-                return `
-                    <div>
-                        <div style="display:flex; justify-content:space-between; font-size:0.85rem; font-weight:600; margin-bottom:4px; color:var(--color-espresso);">
-                            <span>${c.category}</span>
-                            <span style="color:var(--color-mocha);">${c.count} (${pct}%)</span>
-                        </div>
-                        <div style="height:8px; background:var(--color-sand); border-radius:4px; overflow:hidden;">
-                            <div style="width:${pct}%; height:100%; background:var(--color-espresso); border-radius:4px;"></div>
-                        </div>
-                    </div>
-                `;
-            }).join("");
+        // Render Category Bar Graph & Ward Bar Graph & Active Donut Graph
+        if (typeof CivicCharts !== "undefined") {
+            const catItems = (data.category_distribution || []).map((c, idx) => ({
+                label: c.category,
+                value: c.count,
+                color: CivicCharts.PALETTE[idx % CivicCharts.PALETTE.length]
+            }));
+            CivicCharts.renderBar("categoryProgressContainer", catItems);
+
+            const wardItems = (data.ward_distribution || []).map((w, idx) => ({
+                label: w.ward_name || `Ward ${w.ward_number}`,
+                value: w.count,
+                color: CivicCharts.PALETTE[idx % CivicCharts.PALETTE.length]
+            }));
+            CivicCharts.renderBar("publicWardBar", wardItems);
+
+            CivicCharts.renderDonut("publicStatusDonut", [
+                { label: "Resolved", value: data.resolved_complaints || 0, color: "#2F5222" },
+                { label: "Active / Backlog", value: data.active_complaints || 0, color: "#EA580C" }
+            ], { centerLabel: "Total" });
         }
 
         // Render Ward Table

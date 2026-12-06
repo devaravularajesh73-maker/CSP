@@ -270,7 +270,7 @@ def init_db():
     );
     """)
 
-    # 12. AI Conversations Table (Citizen Chatbot History)
+    # 12. AI Conversations Table (Citizen Chatbot History & Multi-Turn Draft State)
     cursor.execute("""
     CREATE TABLE IF NOT EXISTS ai_conversations (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -279,6 +279,7 @@ def init_db():
         role TEXT NOT NULL, -- user, assistant, system
         content TEXT NOT NULL,
         model_used TEXT,
+        metadata_json TEXT,
         created_at TEXT DEFAULT CURRENT_TIMESTAMP,
         FOREIGN KEY (user_id) REFERENCES users(id)
     );
@@ -298,16 +299,75 @@ def init_db():
     );
     """)
 
+    # 14. Grievance Translations Table (Cached Dual-Language Grievance Content)
+    cursor.execute("""
+    CREATE TABLE IF NOT EXISTS grievance_translations (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        complaint_id INTEGER NOT NULL,
+        source_language TEXT NOT NULL,
+        target_language TEXT NOT NULL,
+        translated_title TEXT,
+        translated_description TEXT,
+        translated_report TEXT,
+        source_version INTEGER DEFAULT 1,
+        provider TEXT DEFAULT 'civix_translation_agent',
+        status TEXT DEFAULT 'completed',
+        created_at TEXT DEFAULT CURRENT_TIMESTAMP,
+        updated_at TEXT DEFAULT CURRENT_TIMESTAMP,
+        FOREIGN KEY (complaint_id) REFERENCES complaints(id)
+    );
+    """)
+
+    # 15. Communication Translations Table (Worker remarks, officer instructions, citizen feedback)
+    cursor.execute("""
+    CREATE TABLE IF NOT EXISTS communication_translations (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        complaint_id INTEGER NOT NULL,
+        entity_type TEXT NOT NULL,
+        source_language TEXT NOT NULL,
+        target_language TEXT NOT NULL,
+        source_text TEXT NOT NULL,
+        translated_text TEXT NOT NULL,
+        created_at TEXT DEFAULT CURRENT_TIMESTAMP,
+        FOREIGN KEY (complaint_id) REFERENCES complaints(id)
+    );
+    """)
+
     # Apply safe migrations to existing tables
     add_column_if_not_exists(cursor, "users", "failed_login_attempts", "INTEGER DEFAULT 0")
     add_column_if_not_exists(cursor, "users", "locked_until", "TEXT")
     add_column_if_not_exists(cursor, "users", "is_approved", "INTEGER DEFAULT 1")
+    add_column_if_not_exists(cursor, "users", "preferred_grievance_language", "TEXT DEFAULT 'en'")
+    add_column_if_not_exists(cursor, "users", "auto_translate", "INTEGER DEFAULT 1")
+    add_column_if_not_exists(cursor, "users", "preferred_voice_language", "TEXT DEFAULT 'en'")
+
     add_column_if_not_exists(cursor, "complaints", "pincode", "TEXT")
     add_column_if_not_exists(cursor, "complaints", "locality", "TEXT")
     add_column_if_not_exists(cursor, "complaints", "exif_lat", "REAL")
     add_column_if_not_exists(cursor, "complaints", "exif_lng", "REAL")
     add_column_if_not_exists(cursor, "complaints", "estimated_cost", "REAL")
     add_column_if_not_exists(cursor, "complaints", "safety_hazard_details", "TEXT")
+    add_column_if_not_exists(cursor, "complaints", "source_language", "TEXT DEFAULT 'en'")
+    add_column_if_not_exists(cursor, "complaints", "detected_language", "TEXT DEFAULT 'en'")
+    add_column_if_not_exists(cursor, "complaints", "reference_title_en", "TEXT DEFAULT ''")
+    add_column_if_not_exists(cursor, "complaints", "reference_description_en", "TEXT DEFAULT ''")
+    add_column_if_not_exists(cursor, "complaints", "worker_remarks", "TEXT DEFAULT ''")
+    add_column_if_not_exists(cursor, "complaints", "worker_remarks_language", "TEXT DEFAULT 'en'")
+    add_column_if_not_exists(cursor, "complaints", "officer_instructions", "TEXT DEFAULT ''")
+    add_column_if_not_exists(cursor, "complaints", "officer_instructions_language", "TEXT DEFAULT 'en'")
+    add_column_if_not_exists(cursor, "complaints", "citizen_feedback", "TEXT DEFAULT ''")
+    add_column_if_not_exists(cursor, "complaints", "citizen_feedback_language", "TEXT DEFAULT 'en'")
+    add_column_if_not_exists(cursor, "complaints", "location_accuracy", "REAL")
+    add_column_if_not_exists(cursor, "complaints", "location_timestamp", "TEXT")
+    add_column_if_not_exists(cursor, "complaints", "location_verified", "INTEGER DEFAULT 0")
+    add_column_if_not_exists(cursor, "complaints", "corporation_name", "TEXT")
+    add_column_if_not_exists(cursor, "complaints", "gba_ward_number", "INTEGER")
+    add_column_if_not_exists(cursor, "complaints", "municipal_zone", "TEXT")
+    add_column_if_not_exists(cursor, "complaints", "worker_arrived_at", "TEXT")
+    add_column_if_not_exists(cursor, "complaints", "worker_live_lat", "REAL")
+    add_column_if_not_exists(cursor, "complaints", "worker_live_lng", "REAL")
+    add_column_if_not_exists(cursor, "complaints", "worker_live_updated_at", "TEXT")
+
     add_column_if_not_exists(cursor, "notifications", "notification_type", "TEXT DEFAULT 'general'")
     add_column_if_not_exists(cursor, "notifications", "priority_alert", "INTEGER DEFAULT 0")
     add_column_if_not_exists(cursor, "password_resets", "used", "INTEGER DEFAULT 0")
@@ -317,6 +377,7 @@ def init_db():
     add_column_if_not_exists(cursor, "ai_conversations", "role", "TEXT DEFAULT 'user'")
     add_column_if_not_exists(cursor, "ai_conversations", "content", "TEXT DEFAULT ''")
     add_column_if_not_exists(cursor, "ai_conversations", "model_used", "TEXT DEFAULT 'auto'")
+    add_column_if_not_exists(cursor, "ai_conversations", "metadata_json", "TEXT")
 
     conn.commit()
 

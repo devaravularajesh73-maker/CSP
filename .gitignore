@@ -1,0 +1,21 @@
+# Python & Virtual Environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+
+# Environment Secrets
+.env
+.env.local
+
+# Logs & OS Artifacts
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# SQLite WAL/SHM temp files
+*.db-shm
+*.db-wal

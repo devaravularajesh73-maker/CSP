@@ -62,7 +62,7 @@ def register(req: UserRegisterRequest, request: Request):
         req.preferred_language or "en"
     ))
 
-    user = fetch_one("SELECT id, name, email, phone, role, department_id, ward_id, preferred_language FROM users WHERE id = ?;", (user_id,))
+    user = fetch_one("SELECT id, name, email, phone, role, department_id, ward_id, preferred_language, preferred_grievance_language, auto_translate, preferred_voice_language FROM users WHERE id = ?;", (user_id,))
     log_audit_action(user_id, "CITIZEN_REGISTERED", f"User {user_id}", f"Registered with email {clean_email}", request.client.host if request.client else "")
 
     token = create_access_token({"sub": user["id"], "role": user["role"]})
@@ -113,7 +113,10 @@ def login(req: UserLoginRequest, request: Request):
             "role": user["role"],
             "department_id": user["department_id"],
             "ward_id": user["ward_id"],
-            "preferred_language": user["preferred_language"] or "en"
+            "preferred_language": user.get("preferred_language") or "en",
+            "preferred_grievance_language": user.get("preferred_grievance_language") or user.get("preferred_language") or "en",
+            "auto_translate": bool(user.get("auto_translate", 1)),
+            "preferred_voice_language": user.get("preferred_voice_language") or user.get("preferred_language") or "en"
         }
         token = create_access_token({"sub": user["id"], "role": user["role"]})
         log_audit_action(user_id, "CITIZEN_LOGIN", f"User {user_id}", "Password login successful", client_ip)
@@ -142,7 +145,7 @@ def verify_otp(req: OTPVerifyRequest, request: Request):
     if not is_valid:
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail=message)
 
-    user = fetch_one("SELECT id, name, email, phone, role, department_id, ward_id, preferred_language FROM users WHERE id = ?;", (user_id,))
+    user = fetch_one("SELECT id, name, email, phone, role, department_id, ward_id, preferred_language, preferred_grievance_language, auto_translate, preferred_voice_language FROM users WHERE id = ?;", (user_id,))
     if not user:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="User account not found.")
 

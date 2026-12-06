@@ -1,0 +1,5172 @@
+{
+  "metadata": {
+    "sources": [
+      "https://bbmpeaasthi.karnataka.gov.in/frmWardListbyZone.aspx",
+      "https://nammaward.in/wardpulse/bengaluru-369-wards-list",
+      "https://bpac.in/wp-content/uploads/2022/11/List-of-zone-AC-wise-mapping-of-243-BBMP-wards.pdf"
+    ],
+    "total_bbmp_198_wards": 198,
+    "total_gba_369_wards": 369
+  },
+  "bbmp_198_wards": [
+    {
+      "ward_number": 1,
+      "ward_name": "Kempegowda Ward",
+      "eaasthi_zone_number": 3,
+      "eaasthi_zone_name": "Yelahanka",
+      "municipal_zone": "Yelahanka",
+      "latitude": 13.08,
+      "longitude": 77.575,
+      "ward_id": 9,
+      "assembly_constituency": "Yelahanka",
+      "gba_corporation": "Bengaluru North City Corporation",
+      "gba_ward_number": 1
+    },
+    {
+      "ward_number": 2,
+      "ward_name": "Chowdeshwari Ward",
+      "eaasthi_zone_number": 3,
+      "eaasthi_zone_name": "Yelahanka",
+      "municipal_zone": "Yelahanka",
+      "latitude": 13.08,
+      "longitude": 77.575,
+      "ward_id": 9,
+      "assembly_constituency": "Rajarajeshwarinagar",
+      "gba_corporation": "Bengaluru West City Corporation",
+      "gba_ward_number": 29
+    },
+    {
+      "ward_number": 3,
+      "ward_name": "Attur",
+      "eaasthi_zone_number": 3,
+      "eaasthi_zone_name": "Yelahanka",
+      "municipal_zone": "Yelahanka",
+      "latitude": 13.08,
+      "longitude": 77.575,
+      "ward_id": 9,
+      "assembly_constituency": "Yelahanka",
+      "gba_corporation": "Bengaluru North City Corporation",
+      "gba_ward_number": 7
+    },
+    {
+      "ward_number": 4,
+      "ward_name": "Yelahanka Satellite town",
+      "eaasthi_zone_number": 3,
+      "eaasthi_zone_name": "Yelahanka",
+      "municipal_zone": "Yelahanka",
+      "latitude": 13.08,
+      "longitude": 77.575,
+      "ward_id": 9,
+      "assembly_constituency": "Yelahanka",
+      "gba_corporation": "Bengaluru North City Corporation",
+      "gba_ward_number": 5
+    },
+    {
+      "ward_number": 5,
+      "ward_name": "Jakkur",
+      "eaasthi_zone_number": 1,
+      "eaasthi_zone_name": "Byatarayanapura",
+      "municipal_zone": "Yelahanka",
+      "latitude": 13.0358,
+      "longitude": 77.615,
+      "ward_id": 9,
+      "assembly_constituency": "Byatarayanapura",
+      "gba_corporation": "Bengaluru North City Corporation",
+      "gba_ward_number": 17
+    },
+    {
+      "ward_number": 6,
+      "ward_name": "Thanisandra",
+      "eaasthi_zone_number": 1,
+      "eaasthi_zone_name": "Byatarayanapura",
+      "municipal_zone": "Yelahanka",
+      "latitude": 13.0358,
+      "longitude": 77.615,
+      "ward_id": 9,
+      "assembly_constituency": "Byatarayanapura",
+      "gba_corporation": "Bengaluru North City Corporation",
+      "gba_ward_number": 19
+    },
+    {
+      "ward_number": 7,
+      "ward_name": "Byatarayanapura",
+      "eaasthi_zone_number": 1,
+      "eaasthi_zone_name": "Byatarayanapura",
+      "municipal_zone": "Yelahanka",
+      "latitude": 13.0617,
+      "longitude": 77.5937,
+      "ward_id": 9,
+      "assembly_constituency": "Byatarayanapura",
+      "gba_corporation": "Bengaluru North City Corporation",
+      "gba_ward_number": 15
+    },
+    {
+      "ward_number": 8,
+      "ward_name": "Kodigehalli",
+      "eaasthi_zone_number": 1,
+      "eaasthi_zone_name": "Byatarayanapura",
+      "municipal_zone": "Yelahanka",
+      "latitude": 13.0358,
+      "longitude": 77.615,
+      "ward_id": 9,
+      "assembly_constituency": "Byatarayanapura",
+      "gba_corporation": "Bengaluru North City Corporation",
+      "gba_ward_number": 13
+    },
+    {
+      "ward_number": 9,
+      "ward_name": "Vidyaranyapura",
+      "eaasthi_zone_number": 1,
+      "eaasthi_zone_name": "Byatarayanapura",
+      "municipal_zone": "Yelahanka",
+      "latitude": 13.0358,
+      "longitude": 77.615,
+      "ward_id": 9,
+      "assembly_constituency": "Byatarayanapura",
+      "gba_corporation": "Bengaluru North City Corporation",
+      "gba_ward_number": 10
+    },
+    {
+      "ward_number": 10,
+      "ward_name": "Doddabommasandra",
+      "eaasthi_zone_number": 1,
+      "eaasthi_zone_name": "Byatarayanapura",
+      "municipal_zone": "Yelahanka",
+      "latitude": 13.0358,
+      "longitude": 77.615,
+      "ward_id": 9,
+      "assembly_constituency": "Byatarayanapura",
+      "gba_corporation": "Bengaluru North City Corporation",
+      "gba_ward_number": 11
+    },
+    {
+      "ward_number": 11,
+      "ward_name": "Kuvempunagar",
+      "eaasthi_zone_number": 1,
+      "eaasthi_zone_name": "Byatarayanapura",
+      "municipal_zone": "Yelahanka",
+      "latitude": 13.0358,
+      "longitude": 77.615,
+      "ward_id": 9,
+      "assembly_constituency": "Byatarayanapura",
+      "gba_corporation": "Bengaluru North City Corporation",
+      "gba_ward_number": 9
+    },
+    {
+      "ward_number": 12,
+      "ward_name": "SHETTY HALLI",
+      "eaasthi_zone_number": 3,
+      "eaasthi_zone_name": "Yelahanka",
+      "municipal_zone": "Dasarahalli",
+      "latitude": 13.0425,
+      "longitude": 77.502,
+      "ward_id": 10,
+      "assembly_constituency": "Dasarahalli",
+      "gba_corporation": "Bengaluru North City Corporation",
+      "gba_ward_number": 67
+    },
+    {
+      "ward_number": 13,
+      "ward_name": "Mallasandra",
+      "eaasthi_zone_number": 3,
+      "eaasthi_zone_name": "Yelahanka",
+      "municipal_zone": "Dasarahalli",
+      "latitude": 13.0425,
+      "longitude": 77.502,
+      "ward_id": 10,
+      "assembly_constituency": "Dasarahalli",
+      "gba_corporation": "Bengaluru North City Corporation",
+      "gba_ward_number": 68
+    },
+    {
+      "ward_number": 14,
+      "ward_name": "Bagalagunte",
+      "eaasthi_zone_number": 3,
+      "eaasthi_zone_name": "Yelahanka",
+      "municipal_zone": "Dasarahalli",
+      "latitude": 13.0425,
+      "longitude": 77.502,
+      "ward_id": 10,
+      "assembly_constituency": "Dasarahalli",
+      "gba_corporation": "Bengaluru North City Corporation",
+      "gba_ward_number": 69
+    },
+    {
+      "ward_number": 15,
+      "ward_name": "T. Dasarahalli",
+      "eaasthi_zone_number": 3,
+      "eaasthi_zone_name": "Yelahanka",
+      "municipal_zone": "Dasarahalli",
+      "latitude": 13.0425,
+      "longitude": 77.502,
+      "ward_id": 10,
+      "assembly_constituency": "Dasarahalli",
+      "gba_corporation": "Bengaluru North City Corporation",
+      "gba_ward_number": 72
+    },
+    {
+      "ward_number": 16,
+      "ward_name": "Jalahalli",
+      "eaasthi_zone_number": 3,
+      "eaasthi_zone_name": "Yelahanka",
+      "municipal_zone": "Dasarahalli",
+      "latitude": 13.0425,
+      "longitude": 77.502,
+      "ward_id": 10,
+      "assembly_constituency": "Rajarajeshwarinagar",
+      "gba_corporation": "Bengaluru North City Corporation",
+      "gba_ward_number": 60
+    },
+    {
+      "ward_number": 17,
+      "ward_name": "J.P.Park",
+      "eaasthi_zone_number": 3,
+      "eaasthi_zone_name": "Yelahanka",
+      "municipal_zone": "Yelahanka",
+      "latitude": 13.08,
+      "longitude": 77.575,
+      "ward_id": 9,
+      "assembly_constituency": "Rajarajeshwarinagar",
+      "gba_corporation": "Bengaluru North City Corporation",
+      "gba_ward_number": 63
+    },
+    {
+      "ward_number": 18,
+      "ward_name": "Radhakrishna Temple Ward",
+      "eaasthi_zone_number": 3,
+      "eaasthi_zone_name": "Yelahanka",
+      "municipal_zone": "Yelahanka",
+      "latitude": 13.08,
+      "longitude": 77.575,
+      "ward_id": 9,
+      "assembly_constituency": "Yelahanka",
+      "gba_corporation": "Bengaluru Yelahanka / Central City Corporation (GBA Reference)",
+      "gba_ward_number": null
+    },
+    {
+      "ward_number": 19,
+      "ward_name": "Sanjaynagar",
+      "eaasthi_zone_number": 3,
+      "eaasthi_zone_name": "Yelahanka",
+      "municipal_zone": "Yelahanka",
+      "latitude": 13.08,
+      "longitude": 77.575,
+      "ward_id": 9,
+      "assembly_constituency": "Yelahanka",
+      "gba_corporation": "Bengaluru Yelahanka / Central City Corporation (GBA Reference)",
+      "gba_ward_number": null
+    },
+    {
+      "ward_number": 20,
+      "ward_name": "Ganganagar",
+      "eaasthi_zone_number": 3,
+      "eaasthi_zone_name": "Yelahanka",
+      "municipal_zone": "Yelahanka",
+      "latitude": 13.08,
+      "longitude": 77.575,
+      "ward_id": 9,
+      "assembly_constituency": "Ganganagar",
+      "gba_corporation": "Bengaluru North City Corporation",
+      "gba_ward_number": 55
+    },
+    {
+      "ward_number": 21,
+      "ward_name": "Hebbal",
+      "eaasthi_zone_number": 3,
+      "eaasthi_zone_name": "Yelahanka",
+      "municipal_zone": "Yelahanka",
+      "latitude": 13.0358,
+      "longitude": 77.597,
+      "ward_id": 9,
+      "assembly_constituency": "Ganganagar",
+      "gba_corporation": "Bengaluru North City Corporation",
+      "gba_ward_number": 56
+    },
+    {
+      "ward_number": 22,
+      "ward_name": "Vishwanatha Nagenahalli",
+      "eaasthi_zone_number": 3,
+      "eaasthi_zone_name": "Yelahanka",
+      "municipal_zone": "Yelahanka",
+      "latitude": 13.08,
+      "longitude": 77.575,
+      "ward_id": 9,
+      "assembly_constituency": "Ganganagar",
+      "gba_corporation": "Bengaluru North City Corporation",
+      "gba_ward_number": 52
+    },
+    {
+      "ward_number": 23,
+      "ward_name": "Nagavara",
+      "eaasthi_zone_number": 1,
+      "eaasthi_zone_name": "Byatarayanapura",
+      "municipal_zone": "East",
+      "latitude": 12.975,
+      "longitude": 77.63,
+      "ward_id": 4,
+      "assembly_constituency": "Sarvagnanagar",
+      "gba_corporation": "Bengaluru North City Corporation",
+      "gba_ward_number": 22
+    },
+    {
+      "ward_number": 24,
+      "ward_name": "HBR Layout",
+      "eaasthi_zone_number": 1,
+      "eaasthi_zone_name": "Byatarayanapura",
+      "municipal_zone": "East",
+      "latitude": 12.975,
+      "longitude": 77.63,
+      "ward_id": 4,
+      "assembly_constituency": "Sarvagnanagar",
+      "gba_corporation": "Bengaluru North City Corporation",
+      "gba_ward_number": 24
+    },
+    {
+      "ward_number": 25,
+      "ward_name": "Horamavu",
+      "eaasthi_zone_number": 8,
+      "eaasthi_zone_name": "K R Pura",
+      "municipal_zone": "Mahadevapura",
+      "latitude": 13.005,
+      "longitude": 77.695,
+      "ward_id": 5,
+      "assembly_constituency": "K.R. Pura",
+      "gba_corporation": "Bengaluru East City Corporation",
+      "gba_ward_number": 2
+    },
+    {
+      "ward_number": 26,
+      "ward_name": "Ramamurthynagar",
+      "eaasthi_zone_number": 8,
+      "eaasthi_zone_name": "K R Pura",
+      "municipal_zone": "Mahadevapura",
+      "latitude": 13.005,
+      "longitude": 77.695,
+      "ward_id": 5,
+      "assembly_constituency": "K.R. Pura",
+      "gba_corporation": "Bengaluru East City Corporation",
+      "gba_ward_number": 15
+    },
+    {
+      "ward_number": 27,
+      "ward_name": "Banasawadi",
+      "eaasthi_zone_number": 1,
+      "eaasthi_zone_name": "Byatarayanapura",
+      "municipal_zone": "East",
+      "latitude": 12.975,
+      "longitude": 77.63,
+      "ward_id": 4,
+      "assembly_constituency": "Sarvagnanagar",
+      "gba_corporation": "Bengaluru North City Corporation",
+      "gba_ward_number": 32
+    },
+    {
+      "ward_number": 28,
+      "ward_name": "Kammanahalli",
+      "eaasthi_zone_number": 1,
+      "eaasthi_zone_name": "Byatarayanapura",
+      "municipal_zone": "East",
+      "latitude": 12.975,
+      "longitude": 77.63,
+      "ward_id": 4,
+      "assembly_constituency": "Sarvagnanagar",
+      "gba_corporation": "Bengaluru North City Corporation",
+      "gba_ward_number": 35
+    },
+    {
+      "ward_number": 29,
+      "ward_name": "Kacharakanahalli",
+      "eaasthi_zone_number": 1,
+      "eaasthi_zone_name": "Byatarayanapura",
+      "municipal_zone": "East",
+      "latitude": 12.975,
+      "longitude": 77.63,
+      "ward_id": 4,
+      "assembly_constituency": "Sarvagnanagar",
+      "gba_corporation": "Bengaluru North City Corporation",
+      "gba_ward_number": 30
+    },
+    {
+      "ward_number": 30,
+      "ward_name": "Kadugondanahalli",
+      "eaasthi_zone_number": 1,
+      "eaasthi_zone_name": "Byatarayanapura",
+      "municipal_zone": "East",
+      "latitude": 12.975,
+      "longitude": 77.63,
+      "ward_id": 4,
+      "assembly_constituency": "Dasarahalli",
+      "gba_corporation": "Bengaluru North City Corporation",
+      "gba_ward_number": 66
+    },
+    {
+      "ward_number": 31,
+      "ward_name": "Kushalnagar",
+      "eaasthi_zone_number": 1,
+      "eaasthi_zone_name": "Byatarayanapura",
+      "municipal_zone": "East",
+      "latitude": 12.975,
+      "longitude": 77.63,
+      "ward_id": 4,
+      "assembly_constituency": "Pulakeshinagar",
+      "gba_corporation": "Bengaluru North City Corporation",
+      "gba_ward_number": 45
+    },
+    {
+      "ward_number": 32,
+      "ward_name": "Kavalbyrasandra",
+      "eaasthi_zone_number": 1,
+      "eaasthi_zone_name": "Byatarayanapura",
+      "municipal_zone": "East",
+      "latitude": 12.975,
+      "longitude": 77.63,
+      "ward_id": 4,
+      "assembly_constituency": "Pulakeshinagar",
+      "gba_corporation": "Bengaluru North City Corporation",
+      "gba_ward_number": 39
+    },
+    {
+      "ward_number": 33,
+      "ward_name": "Manorayanapalya",
+      "eaasthi_zone_number": 3,
+      "eaasthi_zone_name": "Yelahanka",
+      "municipal_zone": "Yelahanka",
+      "latitude": 13.08,
+      "longitude": 77.575,
+      "ward_id": 9,
+      "assembly_constituency": "Ganganagar",
+      "gba_corporation": "Bengaluru North City Corporation",
+      "gba_ward_number": 51
+    },
+    {
+      "ward_number": 34,
+      "ward_name": "Gangenahalli",
+      "eaasthi_zone_number": 3,
+      "eaasthi_zone_name": "Yelahanka",
+      "municipal_zone": "Yelahanka",
+      "latitude": 13.08,
+      "longitude": 77.575,
+      "ward_id": 9,
+      "assembly_constituency": "Ganganagar",
+      "gba_corporation": "Bengaluru North City Corporation",
+      "gba_ward_number": 54
+    },
+    {
+      "ward_number": 35,
+      "ward_name": "Aramane Nagar",
+      "eaasthi_zone_number": 7,
+      "eaasthi_zone_name": "Malleshwaram",
+      "municipal_zone": "West",
+      "latitude": 13.005,
+      "longitude": 77.555,
+      "ward_id": 6,
+      "assembly_constituency": "Malleshwaram",
+      "gba_corporation": "Bengaluru West City Corporation",
+      "gba_ward_number": 49
+    },
+    {
+      "ward_number": 36,
+      "ward_name": "Mathikere",
+      "eaasthi_zone_number": 7,
+      "eaasthi_zone_name": "Malleshwaram",
+      "municipal_zone": "West",
+      "latitude": 13.005,
+      "longitude": 77.555,
+      "ward_id": 6,
+      "assembly_constituency": "Malleshwaram",
+      "gba_corporation": "Bengaluru West City Corporation",
+      "gba_ward_number": 48
+    },
+    {
+      "ward_number": 37,
+      "ward_name": "Yeshwanthpur",
+      "eaasthi_zone_number": 3,
+      "eaasthi_zone_name": "Yelahanka",
+      "municipal_zone": "Yelahanka",
+      "latitude": 13.08,
+      "longitude": 77.575,
+      "ward_id": 9,
+      "assembly_constituency": "Rajarajeshwarinagar",
+      "gba_corporation": "Bengaluru North City Corporation",
+      "gba_ward_number": 64
+    },
+    {
+      "ward_number": 38,
+      "ward_name": "H.M.T",
+      "eaasthi_zone_number": 4,
+      "eaasthi_zone_name": "Rajarajeshwari Nagar",
+      "municipal_zone": "Dasarahalli",
+      "latitude": 13.0425,
+      "longitude": 77.502,
+      "ward_id": 10,
+      "assembly_constituency": "Rajarajeshwari Nagar",
+      "gba_corporation": "Bengaluru Dasarahalli / Central City Corporation (GBA Reference)",
+      "gba_ward_number": null
+    },
+    {
+      "ward_number": 39,
+      "ward_name": "Chokkasandra",
+      "eaasthi_zone_number": 4,
+      "eaasthi_zone_name": "Rajarajeshwari Nagar",
+      "municipal_zone": "Dasarahalli",
+      "latitude": 13.0425,
+      "longitude": 77.502,
+      "ward_id": 10,
+      "assembly_constituency": "Dasarahalli",
+      "gba_corporation": "Bengaluru West City Corporation",
+      "gba_ward_number": 2
+    },
+    {
+      "ward_number": 40,
+      "ward_name": "Doddabidarakallu",
+      "eaasthi_zone_number": 4,
+      "eaasthi_zone_name": "Rajarajeshwari Nagar",
+      "municipal_zone": "Dasarahalli",
+      "latitude": 13.0425,
+      "longitude": 77.502,
+      "ward_id": 10,
+      "assembly_constituency": "Yeshwanthapura",
+      "gba_corporation": "Bengaluru West City Corporation",
+      "gba_ward_number": 11
+    },
+    {
+      "ward_number": 41,
+      "ward_name": "Peenya Industrial Area",
+      "eaasthi_zone_number": 4,
+      "eaasthi_zone_name": "Rajarajeshwari Nagar",
+      "municipal_zone": "Dasarahalli",
+      "latitude": 13.0425,
+      "longitude": 77.502,
+      "ward_id": 10,
+      "assembly_constituency": "Rajarajeshwarinagar",
+      "gba_corporation": "Bengaluru Dasarahalli / Central City Corporation (GBA Reference)",
+      "gba_ward_number": null
+    },
+    {
+      "ward_number": 42,
+      "ward_name": "Lakshmidevinagar",
+      "eaasthi_zone_number": 4,
+      "eaasthi_zone_name": "Rajarajeshwari Nagar",
+      "municipal_zone": "Rajarajeshwari Nagar",
+      "latitude": 12.92,
+      "longitude": 77.518,
+      "ward_id": 8,
+      "assembly_constituency": "Rajarajeshwarinagar",
+      "gba_corporation": "Bengaluru West City Corporation",
+      "gba_ward_number": 33
+    },
+    {
+      "ward_number": 43,
+      "ward_name": "Nandini Layout",
+      "eaasthi_zone_number": 4,
+      "eaasthi_zone_name": "Rajarajeshwari Nagar",
+      "municipal_zone": "Rajarajeshwari Nagar",
+      "latitude": 12.92,
+      "longitude": 77.518,
+      "ward_id": 8,
+      "assembly_constituency": "Mahalakshmi Layout",
+      "gba_corporation": "Bengaluru West City Corporation",
+      "gba_ward_number": 38
+    },
+    {
+      "ward_number": 44,
+      "ward_name": "Marappana Palya",
+      "eaasthi_zone_number": 4,
+      "eaasthi_zone_name": "Rajarajeshwari Nagar",
+      "municipal_zone": "Rajarajeshwari Nagar",
+      "latitude": 12.92,
+      "longitude": 77.518,
+      "ward_id": 8,
+      "assembly_constituency": "Rajarajeshwari Nagar",
+      "gba_corporation": "Bengaluru Rajarajeshwari Nagar / Central City Corporation (GBA Reference)",
+      "gba_ward_number": null
+    },
+    {
+      "ward_number": 45,
+      "ward_name": "Malleshwaram",
+      "eaasthi_zone_number": 7,
+      "eaasthi_zone_name": "Malleshwaram",
+      "municipal_zone": "West",
+      "latitude": 13.005,
+      "longitude": 77.555,
+      "ward_id": 6,
+      "assembly_constituency": "Malleshwaram",
+      "gba_corporation": "Bengaluru West City Corporation",
+      "gba_ward_number": 53
+    },
+    {
+      "ward_number": 46,
+      "ward_name": "Jayachamarajendra Nagar",
+      "eaasthi_zone_number": 3,
+      "eaasthi_zone_name": "Yelahanka",
+      "municipal_zone": "East",
+      "latitude": 12.975,
+      "longitude": 77.63,
+      "ward_id": 4,
+      "assembly_constituency": "Ganganagar",
+      "gba_corporation": "Bengaluru North City Corporation",
+      "gba_ward_number": 49
+    },
+    {
+      "ward_number": 47,
+      "ward_name": "Devarajeevanahalli",
+      "eaasthi_zone_number": 1,
+      "eaasthi_zone_name": "Byatarayanapura",
+      "municipal_zone": "East",
+      "latitude": 12.975,
+      "longitude": 77.63,
+      "ward_id": 4,
+      "assembly_constituency": "Sarvagnanagar",
+      "gba_corporation": "Bengaluru East / Central City Corporation (GBA Reference)",
+      "gba_ward_number": null
+    },
+    {
+      "ward_number": 48,
+      "ward_name": "Muneshwaranagar",
+      "eaasthi_zone_number": 1,
+      "eaasthi_zone_name": "Byatarayanapura",
+      "municipal_zone": "East",
+      "latitude": 12.975,
+      "longitude": 77.63,
+      "ward_id": 4,
+      "assembly_constituency": "Chickpet",
+      "gba_corporation": "Bengaluru Central City Corporation",
+      "gba_ward_number": 36
+    },
+    {
+      "ward_number": 49,
+      "ward_name": "Lingarajapura",
+      "eaasthi_zone_number": 1,
+      "eaasthi_zone_name": "Byatarayanapura",
+      "municipal_zone": "East",
+      "latitude": 12.975,
+      "longitude": 77.63,
+      "ward_id": 4,
+      "assembly_constituency": "Sarvagnanagar",
+      "gba_corporation": "Bengaluru North City Corporation",
+      "gba_ward_number": 29
+    },
+    {
+      "ward_number": 50,
+      "ward_name": "Benniganahalli",
+      "eaasthi_zone_number": 9,
+      "eaasthi_zone_name": "C V Raman Nagar",
+      "municipal_zone": "East",
+      "latitude": 12.975,
+      "longitude": 77.63,
+      "ward_id": 4,
+      "assembly_constituency": "C V Raman Nagar",
+      "gba_corporation": "Bengaluru East / Central City Corporation (GBA Reference)",
+      "gba_ward_number": null
+    },
+    {
+      "ward_number": 51,
+      "ward_name": "Vijinapura",
+      "eaasthi_zone_number": 8,
+      "eaasthi_zone_name": "K R Pura",
+      "municipal_zone": "Mahadevapura",
+      "latitude": 13.005,
+      "longitude": 77.695,
+      "ward_id": 5,
+      "assembly_constituency": "K.R. Pura",
+      "gba_corporation": "Bengaluru East City Corporation",
+      "gba_ward_number": 17
+    },
+    {
+      "ward_number": 52,
+      "ward_name": "K.R.Puram",
+      "eaasthi_zone_number": 8,
+      "eaasthi_zone_name": "K R Pura",
+      "municipal_zone": "Mahadevapura",
+      "latitude": 13.007,
+      "longitude": 77.695,
+      "ward_id": 5,
+      "assembly_constituency": "K.R. Pura",
+      "gba_corporation": "Bengaluru Mahadevapura / Central City Corporation (GBA Reference)",
+      "gba_ward_number": null
+    },
+    {
+      "ward_number": 53,
+      "ward_name": "Basavanapura",
+      "eaasthi_zone_number": 8,
+      "eaasthi_zone_name": "K R Pura",
+      "municipal_zone": "Mahadevapura",
+      "latitude": 13.005,
+      "longitude": 77.695,
+      "ward_id": 5,
+      "assembly_constituency": "K.R. Pura",
+      "gba_corporation": "Bengaluru East City Corporation",
+      "gba_ward_number": 11
+    },
+    {
+      "ward_number": 54,
+      "ward_name": "Hoodi",
+      "eaasthi_zone_number": 2,
+      "eaasthi_zone_name": "Mahadevapura",
+      "municipal_zone": "Mahadevapura",
+      "latitude": 12.996,
+      "longitude": 77.713,
+      "ward_id": 5,
+      "assembly_constituency": "Mahadevapura",
+      "gba_corporation": "Bengaluru East City Corporation",
+      "gba_ward_number": 29
+    },
+    {
+      "ward_number": 55,
+      "ward_name": "Devasandra",
+      "eaasthi_zone_number": 8,
+      "eaasthi_zone_name": "K R Pura",
+      "municipal_zone": "Mahadevapura",
+      "latitude": 13.005,
+      "longitude": 77.695,
+      "ward_id": 5,
+      "assembly_constituency": "K.R. Pura",
+      "gba_corporation": "Bengaluru East City Corporation",
+      "gba_ward_number": 13
+    },
+    {
+      "ward_number": 56,
+      "ward_name": "A. Narayanapura",
+      "eaasthi_zone_number": 8,
+      "eaasthi_zone_name": "K R Pura",
+      "municipal_zone": "Mahadevapura",
+      "latitude": 13.005,
+      "longitude": 77.695,
+      "ward_id": 5,
+      "assembly_constituency": "K.R. Pura",
+      "gba_corporation": "Bengaluru East City Corporation",
+      "gba_ward_number": 20
+    },
+    {
+      "ward_number": 57,
+      "ward_name": "C.V. Ramannagar",
+      "eaasthi_zone_number": 9,
+      "eaasthi_zone_name": "C V Raman Nagar",
+      "municipal_zone": "East",
+      "latitude": 12.975,
+      "longitude": 77.63,
+      "ward_id": 4,
+      "assembly_constituency": "C V Raman Nagar",
+      "gba_corporation": "Bengaluru East / Central City Corporation (GBA Reference)",
+      "gba_ward_number": null
+    },
+    {
+      "ward_number": 58,
+      "ward_name": "Hosathippasandra",
+      "eaasthi_zone_number": 9,
+      "eaasthi_zone_name": "C V Raman Nagar",
+      "municipal_zone": "East",
+      "latitude": 12.975,
+      "longitude": 77.63,
+      "ward_id": 4,
+      "assembly_constituency": "C V Raman Nagar",
+      "gba_corporation": "Bengaluru East / Central City Corporation (GBA Reference)",
+      "gba_ward_number": null
+    },
+    {
+      "ward_number": 59,
+      "ward_name": "Maruthiseva Nagar",
+      "eaasthi_zone_number": 1,
+      "eaasthi_zone_name": "Byatarayanapura",
+      "municipal_zone": "East",
+      "latitude": 12.975,
+      "longitude": 77.63,
+      "ward_id": 4,
+      "assembly_constituency": "Sarvagnanagar",
+      "gba_corporation": "Bengaluru North City Corporation",
+      "gba_ward_number": 36
+    },
+    {
+      "ward_number": 60,
+      "ward_name": "Sagayapuram",
+      "eaasthi_zone_number": 1,
+      "eaasthi_zone_name": "Byatarayanapura",
+      "municipal_zone": "East",
+      "latitude": 12.975,
+      "longitude": 77.63,
+      "ward_id": 4,
+      "assembly_constituency": "Pulakeshinagar",
+      "gba_corporation": "Bengaluru North City Corporation",
+      "gba_ward_number": 46
+    },
+    {
+      "ward_number": 61,
+      "ward_name": "S.K. Garden",
+      "eaasthi_zone_number": 1,
+      "eaasthi_zone_name": "Byatarayanapura",
+      "municipal_zone": "East",
+      "latitude": 12.975,
+      "longitude": 77.63,
+      "ward_id": 4,
+      "assembly_constituency": "Pulakeshinagar",
+      "gba_corporation": "Bengaluru North City Corporation",
+      "gba_ward_number": 48
+    },
+    {
+      "ward_number": 62,
+      "ward_name": "Ramaswamy palya",
+      "eaasthi_zone_number": 10,
+      "eaasthi_zone_name": "Gandhinagar",
+      "municipal_zone": "East",
+      "latitude": 12.975,
+      "longitude": 77.63,
+      "ward_id": 4,
+      "assembly_constituency": "Shivajinagar",
+      "gba_corporation": "Bengaluru Central City Corporation",
+      "gba_ward_number": 1
+    },
+    {
+      "ward_number": 63,
+      "ward_name": "Jayamahal",
+      "eaasthi_zone_number": 10,
+      "eaasthi_zone_name": "Gandhinagar",
+      "municipal_zone": "East",
+      "latitude": 12.975,
+      "longitude": 77.63,
+      "ward_id": 4,
+      "assembly_constituency": "Shivajinagar",
+      "gba_corporation": "Bengaluru Central City Corporation",
+      "gba_ward_number": 2
+    },
+    {
+      "ward_number": 64,
+      "ward_name": "Rajmahal",
+      "eaasthi_zone_number": 7,
+      "eaasthi_zone_name": "Malleshwaram",
+      "municipal_zone": "West",
+      "latitude": 13.005,
+      "longitude": 77.555,
+      "ward_id": 6,
+      "assembly_constituency": "Malleshwaram",
+      "gba_corporation": "Bengaluru West City Corporation",
+      "gba_ward_number": 51
+    },
+    {
+      "ward_number": 65,
+      "ward_name": "Kadumalleshwara",
+      "eaasthi_zone_number": 7,
+      "eaasthi_zone_name": "Malleshwaram",
+      "municipal_zone": "West",
+      "latitude": 13.003,
+      "longitude": 77.57,
+      "ward_id": 6,
+      "assembly_constituency": "Malleshwaram",
+      "gba_corporation": "Bengaluru West / Central City Corporation (GBA Reference)",
+      "gba_ward_number": null
+    },
+    {
+      "ward_number": 66,
+      "ward_name": "Subramanyanagar",
+      "eaasthi_zone_number": 7,
+      "eaasthi_zone_name": "Malleshwaram",
+      "municipal_zone": "West",
+      "latitude": 13.005,
+      "longitude": 77.555,
+      "ward_id": 6,
+      "assembly_constituency": "Malleshwaram",
+      "gba_corporation": "Bengaluru West City Corporation",
+      "gba_ward_number": 55
+    },
+    {
+      "ward_number": 67,
+      "ward_name": "Nagapura",
+      "eaasthi_zone_number": 4,
+      "eaasthi_zone_name": "Rajarajeshwari Nagar",
+      "municipal_zone": "Rajarajeshwari Nagar",
+      "latitude": 12.92,
+      "longitude": 77.518,
+      "ward_id": 8,
+      "assembly_constituency": "Mahalakshmi Layout",
+      "gba_corporation": "Bengaluru West City Corporation",
+      "gba_ward_number": 41
+    },
+    {
+      "ward_number": 68,
+      "ward_name": "Mahalakshmipuram",
+      "eaasthi_zone_number": 4,
+      "eaasthi_zone_name": "Rajarajeshwari Nagar",
+      "municipal_zone": "Rajarajeshwari Nagar",
+      "latitude": 12.92,
+      "longitude": 77.518,
+      "ward_id": 8,
+      "assembly_constituency": "Mahalakshmi Layout",
+      "gba_corporation": "Bengaluru West City Corporation",
+      "gba_ward_number": 40
+    },
+    {
+      "ward_number": 69,
+      "ward_name": "Laggere",
+      "eaasthi_zone_number": 4,
+      "eaasthi_zone_name": "Rajarajeshwari Nagar",
+      "municipal_zone": "Rajarajeshwari Nagar",
+      "latitude": 12.92,
+      "longitude": 77.518,
+      "ward_id": 8,
+      "assembly_constituency": "Rajarajeshwarinagar",
+      "gba_corporation": "Bengaluru West City Corporation",
+      "gba_ward_number": 32
+    },
+    {
+      "ward_number": 70,
+      "ward_name": "Rajagopalanagar",
+      "eaasthi_zone_number": 4,
+      "eaasthi_zone_name": "Rajarajeshwari Nagar",
+      "municipal_zone": "Dasarahalli",
+      "latitude": 13.0425,
+      "longitude": 77.502,
+      "ward_id": 10,
+      "assembly_constituency": "Dasarahalli",
+      "gba_corporation": "Bengaluru West City Corporation",
+      "gba_ward_number": 7
+    },
+    {
+      "ward_number": 71,
+      "ward_name": "Hegganahalli",
+      "eaasthi_zone_number": 4,
+      "eaasthi_zone_name": "Rajarajeshwari Nagar",
+      "municipal_zone": "Rajarajeshwari Nagar",
+      "latitude": 12.92,
+      "longitude": 77.518,
+      "ward_id": 8,
+      "assembly_constituency": "Dasarahalli",
+      "gba_corporation": "Bengaluru West City Corporation",
+      "gba_ward_number": 8
+    },
+    {
+      "ward_number": 72,
+      "ward_name": "Herohalli",
+      "eaasthi_zone_number": 4,
+      "eaasthi_zone_name": "Rajarajeshwari Nagar",
+      "municipal_zone": "Rajarajeshwari Nagar",
+      "latitude": 12.92,
+      "longitude": 77.518,
+      "ward_id": 8,
+      "assembly_constituency": "Yeshwanthapura",
+      "gba_corporation": "Bengaluru West City Corporation",
+      "gba_ward_number": 14
+    },
+    {
+      "ward_number": 73,
+      "ward_name": "Kottigepalya",
+      "eaasthi_zone_number": 4,
+      "eaasthi_zone_name": "Rajarajeshwari Nagar",
+      "municipal_zone": "Rajarajeshwari Nagar",
+      "latitude": 12.92,
+      "longitude": 77.518,
+      "ward_id": 8,
+      "assembly_constituency": "Rajarajeshwarinagar",
+      "gba_corporation": "Bengaluru West City Corporation",
+      "gba_ward_number": 28
+    },
+    {
+      "ward_number": 74,
+      "ward_name": "Shakthiganapathi nagar",
+      "eaasthi_zone_number": 4,
+      "eaasthi_zone_name": "Rajarajeshwari Nagar",
+      "municipal_zone": "Rajarajeshwari Nagar",
+      "latitude": 12.92,
+      "longitude": 77.518,
+      "ward_id": 8,
+      "assembly_constituency": "Mahalakshmi Layout",
+      "gba_corporation": "Bengaluru West City Corporation",
+      "gba_ward_number": 45
+    },
+    {
+      "ward_number": 75,
+      "ward_name": "Shankaramata",
+      "eaasthi_zone_number": 4,
+      "eaasthi_zone_name": "Rajarajeshwari Nagar",
+      "municipal_zone": "Rajarajeshwari Nagar",
+      "latitude": 12.92,
+      "longitude": 77.518,
+      "ward_id": 8,
+      "assembly_constituency": "Rajarajeshwari Nagar",
+      "gba_corporation": "Bengaluru Rajarajeshwari Nagar / Central City Corporation (GBA Reference)",
+      "gba_ward_number": null
+    },
+    {
+      "ward_number": 76,
+      "ward_name": "Gayathrinagar",
+      "eaasthi_zone_number": 7,
+      "eaasthi_zone_name": "Malleshwaram",
+      "municipal_zone": "West",
+      "latitude": 13.005,
+      "longitude": 77.555,
+      "ward_id": 6,
+      "assembly_constituency": "Malleshwaram",
+      "gba_corporation": "Bengaluru West City Corporation",
+      "gba_ward_number": 56
+    },
+    {
+      "ward_number": 77,
+      "ward_name": "Dattathreya Temple",
+      "eaasthi_zone_number": 10,
+      "eaasthi_zone_name": "Gandhinagar",
+      "municipal_zone": "West",
+      "latitude": 12.972,
+      "longitude": 77.575,
+      "ward_id": 6,
+      "assembly_constituency": "Gandhinagar",
+      "gba_corporation": "Bengaluru West / Central City Corporation (GBA Reference)",
+      "gba_ward_number": null
+    },
+    {
+      "ward_number": 78,
+      "ward_name": "Pulikeshinagar",
+      "eaasthi_zone_number": 1,
+      "eaasthi_zone_name": "Byatarayanapura",
+      "municipal_zone": "East",
+      "latitude": 12.975,
+      "longitude": 77.63,
+      "ward_id": 4,
+      "assembly_constituency": "Pulakeshinagar",
+      "gba_corporation": "Bengaluru North City Corporation",
+      "gba_ward_number": 47
+    },
+    {
+      "ward_number": 79,
+      "ward_name": "Sarvagnanagar",
+      "eaasthi_zone_number": 9,
+      "eaasthi_zone_name": "C V Raman Nagar",
+      "municipal_zone": "East",
+      "latitude": 12.975,
+      "longitude": 77.63,
+      "ward_id": 4,
+      "assembly_constituency": "C V Raman Nagar",
+      "gba_corporation": "Bengaluru East / Central City Corporation (GBA Reference)",
+      "gba_ward_number": null
+    },
+    {
+      "ward_number": 80,
+      "ward_name": "Hoysalanagar",
+      "eaasthi_zone_number": 9,
+      "eaasthi_zone_name": "C V Raman Nagar",
+      "municipal_zone": "East",
+      "latitude": 12.976,
+      "longitude": 77.648,
+      "ward_id": 4,
+      "assembly_constituency": "C.V. Raman Nagar",
+      "gba_corporation": "Bengaluru East / Central City Corporation (GBA Reference)",
+      "gba_ward_number": null
+    },
+    {
+      "ward_number": 81,
+      "ward_name": "Vignananagar",
+      "eaasthi_zone_number": 8,
+      "eaasthi_zone_name": "K R Pura",
+      "municipal_zone": "Mahadevapura",
+      "latitude": 13.005,
+      "longitude": 77.695,
+      "ward_id": 5,
+      "assembly_constituency": "K.R. Pura",
+      "gba_corporation": "Bengaluru East City Corporation",
+      "gba_ward_number": 24
+    },
+    {
+      "ward_number": 82,
+      "ward_name": "Garudacharpalya",
+      "eaasthi_zone_number": 2,
+      "eaasthi_zone_name": "Mahadevapura",
+      "municipal_zone": "Mahadevapura",
+      "latitude": 12.992,
+      "longitude": 77.716,
+      "ward_id": 5,
+      "assembly_constituency": "Mahadevapura",
+      "gba_corporation": "Bengaluru East City Corporation",
+      "gba_ward_number": 35
+    },
+    {
+      "ward_number": 83,
+      "ward_name": "Kadugodi",
+      "eaasthi_zone_number": 2,
+      "eaasthi_zone_name": "Mahadevapura",
+      "municipal_zone": "Mahadevapura",
+      "latitude": 12.981,
+      "longitude": 77.736,
+      "ward_id": 3,
+      "assembly_constituency": "Mahadevapura",
+      "gba_corporation": "Bengaluru East City Corporation",
+      "gba_ward_number": 31
+    },
+    {
+      "ward_number": 84,
+      "ward_name": "Hagadooru",
+      "eaasthi_zone_number": 2,
+      "eaasthi_zone_name": "Mahadevapura",
+      "municipal_zone": "Mahadevapura",
+      "latitude": 12.9698,
+      "longitude": 77.75,
+      "ward_id": 3,
+      "assembly_constituency": "Mahadevapura",
+      "gba_corporation": "Bengaluru Mahadevapura / Central City Corporation (GBA Reference)",
+      "gba_ward_number": null
+    },
+    {
+      "ward_number": 85,
+      "ward_name": "Doddanekkundi",
+      "eaasthi_zone_number": 2,
+      "eaasthi_zone_name": "Mahadevapura",
+      "municipal_zone": "Mahadevapura",
+      "latitude": 12.9719,
+      "longitude": 77.6974,
+      "ward_id": 5,
+      "assembly_constituency": "Mahadevapura",
+      "gba_corporation": "Bengaluru East City Corporation",
+      "gba_ward_number": 43
+    },
+    {
+      "ward_number": 86,
+      "ward_name": "Marathalli",
+      "eaasthi_zone_number": 2,
+      "eaasthi_zone_name": "Mahadevapura",
+      "municipal_zone": "Mahadevapura",
+      "latitude": 12.96,
+      "longitude": 77.695,
+      "ward_id": 5,
+      "assembly_constituency": "Mahadevapura",
+      "gba_corporation": "Bengaluru East City Corporation",
+      "gba_ward_number": 45
+    },
+    {
+      "ward_number": 87,
+      "ward_name": "HAL Airport",
+      "eaasthi_zone_number": 8,
+      "eaasthi_zone_name": "K R Pura",
+      "municipal_zone": "Mahadevapura",
+      "latitude": 13.005,
+      "longitude": 77.695,
+      "ward_id": 5,
+      "assembly_constituency": "K R Pura",
+      "gba_corporation": "Bengaluru Mahadevapura / Central City Corporation (GBA Reference)",
+      "gba_ward_number": null
+    },
+    {
+      "ward_number": 88,
+      "ward_name": "Jeevanbhimanagar",
+      "eaasthi_zone_number": 9,
+      "eaasthi_zone_name": "C V Raman Nagar",
+      "municipal_zone": "East",
+      "latitude": 12.975,
+      "longitude": 77.63,
+      "ward_id": 4,
+      "assembly_constituency": "C.V. Raman Nagar",
+      "gba_corporation": "Bengaluru Central City Corporation",
+      "gba_ward_number": 19
+    },
+    {
+      "ward_number": 89,
+      "ward_name": "Jogupalya",
+      "eaasthi_zone_number": 9,
+      "eaasthi_zone_name": "C V Raman Nagar",
+      "municipal_zone": "East",
+      "latitude": 12.9785,
+      "longitude": 77.629,
+      "ward_id": 4,
+      "assembly_constituency": "Shanthinagar",
+      "gba_corporation": "Bengaluru Central City Corporation",
+      "gba_ward_number": 23
+    },
+    {
+      "ward_number": 90,
+      "ward_name": "Ulsoor",
+      "eaasthi_zone_number": 10,
+      "eaasthi_zone_name": "Gandhinagar",
+      "municipal_zone": "East",
+      "latitude": 12.975,
+      "longitude": 77.62,
+      "ward_id": 4,
+      "assembly_constituency": "Gandhinagar",
+      "gba_corporation": "Bengaluru East / Central City Corporation (GBA Reference)",
+      "gba_ward_number": null
+    },
+    {
+      "ward_number": 91,
+      "ward_name": "Bharathinagar",
+      "eaasthi_zone_number": 10,
+      "eaasthi_zone_name": "Gandhinagar",
+      "municipal_zone": "East",
+      "latitude": 12.975,
+      "longitude": 77.63,
+      "ward_id": 4,
+      "assembly_constituency": "Shivajinagar",
+      "gba_corporation": "Bengaluru Central City Corporation",
+      "gba_ward_number": 6
+    },
+    {
+      "ward_number": 92,
+      "ward_name": "Shivajinagar",
+      "eaasthi_zone_number": 10,
+      "eaasthi_zone_name": "Gandhinagar",
+      "municipal_zone": "East",
+      "latitude": 12.9855,
+      "longitude": 77.6057,
+      "ward_id": 4,
+      "assembly_constituency": "Shivajinagar",
+      "gba_corporation": "Bengaluru Central City Corporation",
+      "gba_ward_number": 5
+    },
+    {
+      "ward_number": 93,
+      "ward_name": "Vasanthnagar",
+      "eaasthi_zone_number": 10,
+      "eaasthi_zone_name": "Gandhinagar",
+      "municipal_zone": "East",
+      "latitude": 12.975,
+      "longitude": 77.63,
+      "ward_id": 4,
+      "assembly_constituency": "Shivajinagar",
+      "gba_corporation": "Bengaluru Central City Corporation",
+      "gba_ward_number": 3
+    },
+    {
+      "ward_number": 94,
+      "ward_name": "Gandhinagar",
+      "eaasthi_zone_number": 10,
+      "eaasthi_zone_name": "Gandhinagar",
+      "municipal_zone": "West",
+      "latitude": 12.978,
+      "longitude": 77.575,
+      "ward_id": 6,
+      "assembly_constituency": "Byatarayanapura",
+      "gba_corporation": "Bengaluru West / Central City Corporation (GBA Reference)",
+      "gba_ward_number": null
+    },
+    {
+      "ward_number": 95,
+      "ward_name": "Subhashnagar",
+      "eaasthi_zone_number": 10,
+      "eaasthi_zone_name": "Gandhinagar",
+      "municipal_zone": "West",
+      "latitude": 12.972,
+      "longitude": 77.575,
+      "ward_id": 6,
+      "assembly_constituency": "Gandhinagar",
+      "gba_corporation": "Bengaluru West / Central City Corporation (GBA Reference)",
+      "gba_ward_number": null
+    },
+    {
+      "ward_number": 96,
+      "ward_name": "Okalipuram",
+      "eaasthi_zone_number": 10,
+      "eaasthi_zone_name": "Gandhinagar",
+      "municipal_zone": "West",
+      "latitude": 12.972,
+      "longitude": 77.575,
+      "ward_id": 6,
+      "assembly_constituency": "Gandhinagara",
+      "gba_corporation": "Bengaluru Central City Corporation",
+      "gba_ward_number": 63
+    },
+    {
+      "ward_number": 97,
+      "ward_name": "Dayanandanagar",
+      "eaasthi_zone_number": 7,
+      "eaasthi_zone_name": "Malleshwaram",
+      "municipal_zone": "West",
+      "latitude": 13.005,
+      "longitude": 77.555,
+      "ward_id": 6,
+      "assembly_constituency": "Rajajinagar",
+      "gba_corporation": "Bengaluru West City Corporation",
+      "gba_ward_number": 58
+    },
+    {
+      "ward_number": 98,
+      "ward_name": "Prakashnagar",
+      "eaasthi_zone_number": 7,
+      "eaasthi_zone_name": "Malleshwaram",
+      "municipal_zone": "West",
+      "latitude": 13.005,
+      "longitude": 77.555,
+      "ward_id": 6,
+      "assembly_constituency": "Rajajinagar",
+      "gba_corporation": "Bengaluru West City Corporation",
+      "gba_ward_number": 60
+    },
+    {
+      "ward_number": 99,
+      "ward_name": "Rajajinagar",
+      "eaasthi_zone_number": 7,
+      "eaasthi_zone_name": "Malleshwaram",
+      "municipal_zone": "West",
+      "latitude": 13.005,
+      "longitude": 77.555,
+      "ward_id": 6,
+      "assembly_constituency": "Rajajinagar",
+      "gba_corporation": "Bengaluru West City Corporation",
+      "gba_ward_number": 63
+    },
+    {
+      "ward_number": 100,
+      "ward_name": "Basaveshwaranagar",
+      "eaasthi_zone_number": 7,
+      "eaasthi_zone_name": "Malleshwaram",
+      "municipal_zone": "West",
+      "latitude": 13.005,
+      "longitude": 77.555,
+      "ward_id": 6,
+      "assembly_constituency": "Rajajinagar",
+      "gba_corporation": "Bengaluru West City Corporation",
+      "gba_ward_number": 67
+    },
+    {
+      "ward_number": 101,
+      "ward_name": "Kamakshipalya",
+      "eaasthi_zone_number": 7,
+      "eaasthi_zone_name": "Malleshwaram",
+      "municipal_zone": "West",
+      "latitude": 13.005,
+      "longitude": 77.555,
+      "ward_id": 6,
+      "assembly_constituency": "Rajajinagar",
+      "gba_corporation": "Bengaluru West City Corporation",
+      "gba_ward_number": 68
+    },
+    {
+      "ward_number": 102,
+      "ward_name": "Vrushabhavathinagar",
+      "eaasthi_zone_number": 4,
+      "eaasthi_zone_name": "Rajarajeshwari Nagar",
+      "municipal_zone": "Rajarajeshwari Nagar",
+      "latitude": 12.92,
+      "longitude": 77.518,
+      "ward_id": 8,
+      "assembly_constituency": "Mahalakshmi Layout",
+      "gba_corporation": "Bengaluru West City Corporation",
+      "gba_ward_number": 47
+    },
+    {
+      "ward_number": 103,
+      "ward_name": "Kaveripura",
+      "eaasthi_zone_number": 7,
+      "eaasthi_zone_name": "Malleshwaram",
+      "municipal_zone": "West",
+      "latitude": 13.005,
+      "longitude": 77.555,
+      "ward_id": 6,
+      "assembly_constituency": "Govindrajnagar",
+      "gba_corporation": "Bengaluru West City Corporation",
+      "gba_ward_number": 72
+    },
+    {
+      "ward_number": 104,
+      "ward_name": "Govindrajnagara",
+      "eaasthi_zone_number": 7,
+      "eaasthi_zone_name": "Malleshwaram",
+      "municipal_zone": "West",
+      "latitude": 13.005,
+      "longitude": 77.555,
+      "ward_id": 6,
+      "assembly_constituency": "Bommanahalli",
+      "gba_corporation": "Bengaluru West / Central City Corporation (GBA Reference)",
+      "gba_ward_number": null
+    },
+    {
+      "ward_number": 105,
+      "ward_name": "Agrahara Dasarahalli",
+      "eaasthi_zone_number": 7,
+      "eaasthi_zone_name": "Malleshwaram",
+      "municipal_zone": "West",
+      "latitude": 13.005,
+      "longitude": 77.555,
+      "ward_id": 6,
+      "assembly_constituency": "Govindrajnagar",
+      "gba_corporation": "Bengaluru West City Corporation",
+      "gba_ward_number": 69
+    },
+    {
+      "ward_number": 106,
+      "ward_name": "Dr. Rajkumar Ward",
+      "eaasthi_zone_number": 7,
+      "eaasthi_zone_name": "Malleshwaram",
+      "municipal_zone": "West",
+      "latitude": 13.005,
+      "longitude": 77.555,
+      "ward_id": 6,
+      "assembly_constituency": "Govindrajnagar",
+      "gba_corporation": "Bengaluru West City Corporation",
+      "gba_ward_number": 70
+    },
+    {
+      "ward_number": 107,
+      "ward_name": "Shivanagar",
+      "eaasthi_zone_number": 7,
+      "eaasthi_zone_name": "Malleshwaram",
+      "municipal_zone": "West",
+      "latitude": 13.005,
+      "longitude": 77.555,
+      "ward_id": 6,
+      "assembly_constituency": "Rajajinagar",
+      "gba_corporation": "Bengaluru West City Corporation",
+      "gba_ward_number": 64
+    },
+    {
+      "ward_number": 108,
+      "ward_name": "Srirammandira ward",
+      "eaasthi_zone_number": 7,
+      "eaasthi_zone_name": "Malleshwaram",
+      "municipal_zone": "West",
+      "latitude": 13.005,
+      "longitude": 77.555,
+      "ward_id": 6,
+      "assembly_constituency": "Malleshwaram",
+      "gba_corporation": "Bengaluru West / Central City Corporation (GBA Reference)",
+      "gba_ward_number": null
+    },
+    {
+      "ward_number": 109,
+      "ward_name": "Chikpet",
+      "eaasthi_zone_number": 10,
+      "eaasthi_zone_name": "Gandhinagar",
+      "municipal_zone": "West",
+      "latitude": 12.972,
+      "longitude": 77.575,
+      "ward_id": 6,
+      "assembly_constituency": "Gandhinagara",
+      "gba_corporation": "Bengaluru Central City Corporation",
+      "gba_ward_number": 58
+    },
+    {
+      "ward_number": 110,
+      "ward_name": "Sampangiramnagar",
+      "eaasthi_zone_number": 10,
+      "eaasthi_zone_name": "Gandhinagar",
+      "municipal_zone": "East",
+      "latitude": 12.975,
+      "longitude": 77.63,
+      "ward_id": 4,
+      "assembly_constituency": "Shivajinagar",
+      "gba_corporation": "Bengaluru Central City Corporation",
+      "gba_ward_number": 4
+    },
+    {
+      "ward_number": 111,
+      "ward_name": "Shanthala Nagar",
+      "eaasthi_zone_number": 9,
+      "eaasthi_zone_name": "C V Raman Nagar",
+      "municipal_zone": "East",
+      "latitude": 12.9756,
+      "longitude": 77.6066,
+      "ward_id": 4,
+      "assembly_constituency": "Shanthinagar",
+      "gba_corporation": "Bengaluru Central City Corporation",
+      "gba_ward_number": 31
+    },
+    {
+      "ward_number": 112,
+      "ward_name": "Domlur",
+      "eaasthi_zone_number": 9,
+      "eaasthi_zone_name": "C V Raman Nagar",
+      "municipal_zone": "East",
+      "latitude": 12.9609,
+      "longitude": 77.6387,
+      "ward_id": 4,
+      "assembly_constituency": "Shanthinagar",
+      "gba_corporation": "Bengaluru Central City Corporation",
+      "gba_ward_number": 22
+    },
+    {
+      "ward_number": 113,
+      "ward_name": "Konena Agrahara",
+      "eaasthi_zone_number": 9,
+      "eaasthi_zone_name": "C V Raman Nagar",
+      "municipal_zone": "East",
+      "latitude": 12.955,
+      "longitude": 77.652,
+      "ward_id": 4,
+      "assembly_constituency": "C.V. Raman Nagar",
+      "gba_corporation": "Bengaluru Central City Corporation",
+      "gba_ward_number": 21
+    },
+    {
+      "ward_number": 114,
+      "ward_name": "Agaram",
+      "eaasthi_zone_number": 9,
+      "eaasthi_zone_name": "C V Raman Nagar",
+      "municipal_zone": "East",
+      "latitude": 12.975,
+      "longitude": 77.63,
+      "ward_id": 4,
+      "assembly_constituency": "Shanthinagar",
+      "gba_corporation": "Bengaluru Central City Corporation",
+      "gba_ward_number": 24
+    },
+    {
+      "ward_number": 115,
+      "ward_name": "Vannarpet",
+      "eaasthi_zone_number": 9,
+      "eaasthi_zone_name": "C V Raman Nagar",
+      "municipal_zone": "East",
+      "latitude": 12.975,
+      "longitude": 77.63,
+      "ward_id": 4,
+      "assembly_constituency": "Shanthinagar",
+      "gba_corporation": "Bengaluru Central City Corporation",
+      "gba_ward_number": 26
+    },
+    {
+      "ward_number": 116,
+      "ward_name": "Neelasandra",
+      "eaasthi_zone_number": 9,
+      "eaasthi_zone_name": "C V Raman Nagar",
+      "municipal_zone": "East",
+      "latitude": 12.975,
+      "longitude": 77.63,
+      "ward_id": 4,
+      "assembly_constituency": "Shanthinagar",
+      "gba_corporation": "Bengaluru Central City Corporation",
+      "gba_ward_number": 28
+    },
+    {
+      "ward_number": 117,
+      "ward_name": "Shanthinagar",
+      "eaasthi_zone_number": 9,
+      "eaasthi_zone_name": "C V Raman Nagar",
+      "municipal_zone": "East",
+      "latitude": 12.975,
+      "longitude": 77.63,
+      "ward_id": 4,
+      "assembly_constituency": "Shanthinagar",
+      "gba_corporation": "Bengaluru Central City Corporation",
+      "gba_ward_number": 31
+    },
+    {
+      "ward_number": 118,
+      "ward_name": "Sudham Nagara",
+      "eaasthi_zone_number": 10,
+      "eaasthi_zone_name": "Gandhinagar",
+      "municipal_zone": "West",
+      "latitude": 12.972,
+      "longitude": 77.575,
+      "ward_id": 6,
+      "assembly_constituency": "Bommanahalli",
+      "gba_corporation": "Bengaluru West / Central City Corporation (GBA Reference)",
+      "gba_ward_number": null
+    },
+    {
+      "ward_number": 119,
+      "ward_name": "Dharmaraya Swamy Temple Ward",
+      "eaasthi_zone_number": 10,
+      "eaasthi_zone_name": "Gandhinagar",
+      "municipal_zone": "West",
+      "latitude": 12.972,
+      "longitude": 77.575,
+      "ward_id": 6,
+      "assembly_constituency": "Chickpet",
+      "gba_corporation": "Bengaluru Central City Corporation",
+      "gba_ward_number": 33
+    },
+    {
+      "ward_number": 120,
+      "ward_name": "Cottonpet",
+      "eaasthi_zone_number": 10,
+      "eaasthi_zone_name": "Gandhinagar",
+      "municipal_zone": "West",
+      "latitude": 12.972,
+      "longitude": 77.575,
+      "ward_id": 6,
+      "assembly_constituency": "Gandhinagara",
+      "gba_corporation": "Bengaluru Central City Corporation",
+      "gba_ward_number": 57
+    },
+    {
+      "ward_number": 121,
+      "ward_name": "Binnypet",
+      "eaasthi_zone_number": 10,
+      "eaasthi_zone_name": "Gandhinagar",
+      "municipal_zone": "West",
+      "latitude": 12.972,
+      "longitude": 77.575,
+      "ward_id": 6,
+      "assembly_constituency": "Gandhinagara",
+      "gba_corporation": "Bengaluru Central City Corporation",
+      "gba_ward_number": 54
+    },
+    {
+      "ward_number": 122,
+      "ward_name": "Kempapura Agrahara",
+      "eaasthi_zone_number": 7,
+      "eaasthi_zone_name": "Malleshwaram",
+      "municipal_zone": "West",
+      "latitude": 13.005,
+      "longitude": 77.555,
+      "ward_id": 6,
+      "assembly_constituency": "Byatarayanapura",
+      "gba_corporation": "Bengaluru West / Central City Corporation (GBA Reference)",
+      "gba_ward_number": null
+    },
+    {
+      "ward_number": 123,
+      "ward_name": "Vijaynagar",
+      "eaasthi_zone_number": 7,
+      "eaasthi_zone_name": "Malleshwaram",
+      "municipal_zone": "West",
+      "latitude": 12.9718,
+      "longitude": 77.5372,
+      "ward_id": 6,
+      "assembly_constituency": "Malleshwaram",
+      "gba_corporation": "Bengaluru West / Central City Corporation (GBA Reference)",
+      "gba_ward_number": null
+    },
+    {
+      "ward_number": 124,
+      "ward_name": "Hosahalli",
+      "eaasthi_zone_number": 7,
+      "eaasthi_zone_name": "Malleshwaram",
+      "municipal_zone": "West",
+      "latitude": 13.005,
+      "longitude": 77.555,
+      "ward_id": 6,
+      "assembly_constituency": "Vijayanagar",
+      "gba_corporation": "Bengaluru West City Corporation",
+      "gba_ward_number": 84
+    },
+    {
+      "ward_number": 125,
+      "ward_name": "Marenahalli",
+      "eaasthi_zone_number": 7,
+      "eaasthi_zone_name": "Malleshwaram",
+      "municipal_zone": "West",
+      "latitude": 13.005,
+      "longitude": 77.555,
+      "ward_id": 6,
+      "assembly_constituency": "Govindrajnagar",
+      "gba_corporation": "Bengaluru West City Corporation",
+      "gba_ward_number": 75
+    },
+    {
+      "ward_number": 126,
+      "ward_name": "Maruthi Mandira Ward",
+      "eaasthi_zone_number": 7,
+      "eaasthi_zone_name": "Malleshwaram",
+      "municipal_zone": "West",
+      "latitude": 13.005,
+      "longitude": 77.555,
+      "ward_id": 6,
+      "assembly_constituency": "Govindrajnagar",
+      "gba_corporation": "Bengaluru West City Corporation",
+      "gba_ward_number": 77
+    },
+    {
+      "ward_number": 127,
+      "ward_name": "Moodalapalya",
+      "eaasthi_zone_number": 7,
+      "eaasthi_zone_name": "Malleshwaram",
+      "municipal_zone": "West",
+      "latitude": 13.005,
+      "longitude": 77.555,
+      "ward_id": 6,
+      "assembly_constituency": "Govindrajnagar",
+      "gba_corporation": "Bengaluru West City Corporation",
+      "gba_ward_number": 76
+    },
+    {
+      "ward_number": 128,
+      "ward_name": "Nagarabhavi",
+      "eaasthi_zone_number": 7,
+      "eaasthi_zone_name": "Malleshwaram",
+      "municipal_zone": "West",
+      "latitude": 13.005,
+      "longitude": 77.555,
+      "ward_id": 6,
+      "assembly_constituency": "Govindrajnagar",
+      "gba_corporation": "Bengaluru West City Corporation",
+      "gba_ward_number": 79
+    },
+    {
+      "ward_number": 129,
+      "ward_name": "Jnanabharathi ward",
+      "eaasthi_zone_number": 4,
+      "eaasthi_zone_name": "Rajarajeshwari Nagar",
+      "municipal_zone": "Rajarajeshwari Nagar",
+      "latitude": 12.92,
+      "longitude": 77.518,
+      "ward_id": 8,
+      "assembly_constituency": "Rajarajeshwarinagar",
+      "gba_corporation": "Bengaluru West City Corporation",
+      "gba_ward_number": 24
+    },
+    {
+      "ward_number": 130,
+      "ward_name": "Ullalu",
+      "eaasthi_zone_number": 4,
+      "eaasthi_zone_name": "Rajarajeshwari Nagar",
+      "municipal_zone": "Rajarajeshwari Nagar",
+      "latitude": 12.92,
+      "longitude": 77.518,
+      "ward_id": 8,
+      "assembly_constituency": "Yeshwanthapura",
+      "gba_corporation": "Bengaluru West City Corporation",
+      "gba_ward_number": 16
+    },
+    {
+      "ward_number": 131,
+      "ward_name": "Nayandanahalli",
+      "eaasthi_zone_number": 7,
+      "eaasthi_zone_name": "Malleshwaram",
+      "municipal_zone": "West",
+      "latitude": 13.005,
+      "longitude": 77.555,
+      "ward_id": 6,
+      "assembly_constituency": "Govindrajnagar",
+      "gba_corporation": "Bengaluru West City Corporation",
+      "gba_ward_number": 81
+    },
+    {
+      "ward_number": 132,
+      "ward_name": "Attiguppe",
+      "eaasthi_zone_number": 7,
+      "eaasthi_zone_name": "Malleshwaram",
+      "municipal_zone": "West",
+      "latitude": 13.005,
+      "longitude": 77.555,
+      "ward_id": 6,
+      "assembly_constituency": "Vijayanagar",
+      "gba_corporation": "Bengaluru West City Corporation",
+      "gba_ward_number": 82
+    },
+    {
+      "ward_number": 133,
+      "ward_name": "Hampinagar",
+      "eaasthi_zone_number": 7,
+      "eaasthi_zone_name": "Malleshwaram",
+      "municipal_zone": "West",
+      "latitude": 13.005,
+      "longitude": 77.555,
+      "ward_id": 6,
+      "assembly_constituency": "Vijayanagar",
+      "gba_corporation": "Bengaluru West City Corporation",
+      "gba_ward_number": 83
+    },
+    {
+      "ward_number": 134,
+      "ward_name": "Bapujinagar",
+      "eaasthi_zone_number": 7,
+      "eaasthi_zone_name": "Malleshwaram",
+      "municipal_zone": "West",
+      "latitude": 13.005,
+      "longitude": 77.555,
+      "ward_id": 6,
+      "assembly_constituency": "Vijayanagar",
+      "gba_corporation": "Bengaluru West City Corporation",
+      "gba_ward_number": 89
+    },
+    {
+      "ward_number": 135,
+      "ward_name": "Padarayanapura",
+      "eaasthi_zone_number": 10,
+      "eaasthi_zone_name": "Gandhinagar",
+      "municipal_zone": "West",
+      "latitude": 12.972,
+      "longitude": 77.575,
+      "ward_id": 6,
+      "assembly_constituency": "Chamrajapet",
+      "gba_corporation": "Bengaluru Central City Corporation",
+      "gba_ward_number": 52
+    },
+    {
+      "ward_number": 136,
+      "ward_name": "Jagareevanram Nagar",
+      "eaasthi_zone_number": 10,
+      "eaasthi_zone_name": "Gandhinagar",
+      "municipal_zone": "West",
+      "latitude": 12.972,
+      "longitude": 77.575,
+      "ward_id": 6,
+      "assembly_constituency": "Gandhinagar",
+      "gba_corporation": "Bengaluru West / Central City Corporation (GBA Reference)",
+      "gba_ward_number": null
+    },
+    {
+      "ward_number": 137,
+      "ward_name": "Rayapuram",
+      "eaasthi_zone_number": 10,
+      "eaasthi_zone_name": "Gandhinagar",
+      "municipal_zone": "West",
+      "latitude": 12.972,
+      "longitude": 77.575,
+      "ward_id": 6,
+      "assembly_constituency": "Chamrajapet",
+      "gba_corporation": "Bengaluru Central City Corporation",
+      "gba_ward_number": 53
+    },
+    {
+      "ward_number": 138,
+      "ward_name": "Chalavadipalya",
+      "eaasthi_zone_number": 10,
+      "eaasthi_zone_name": "Gandhinagar",
+      "municipal_zone": "West",
+      "latitude": 12.972,
+      "longitude": 77.575,
+      "ward_id": 6,
+      "assembly_constituency": "Chamrajapet",
+      "gba_corporation": "Bengaluru Central City Corporation",
+      "gba_ward_number": 46
+    },
+    {
+      "ward_number": 139,
+      "ward_name": "K.R. Market",
+      "eaasthi_zone_number": 10,
+      "eaasthi_zone_name": "Gandhinagar",
+      "municipal_zone": "West",
+      "latitude": 12.972,
+      "longitude": 77.575,
+      "ward_id": 6,
+      "assembly_constituency": "Chamrajapet",
+      "gba_corporation": "Bengaluru Central City Corporation",
+      "gba_ward_number": 45
+    },
+    {
+      "ward_number": 140,
+      "ward_name": "Chamrajpet",
+      "eaasthi_zone_number": 10,
+      "eaasthi_zone_name": "Gandhinagar",
+      "municipal_zone": "West",
+      "latitude": 12.972,
+      "longitude": 77.575,
+      "ward_id": 6,
+      "assembly_constituency": "Chamrajapet",
+      "gba_corporation": "Bengaluru Central City Corporation",
+      "gba_ward_number": 44
+    },
+    {
+      "ward_number": 141,
+      "ward_name": "Azadnagar",
+      "eaasthi_zone_number": 10,
+      "eaasthi_zone_name": "Gandhinagar",
+      "municipal_zone": "West",
+      "latitude": 12.972,
+      "longitude": 77.575,
+      "ward_id": 6,
+      "assembly_constituency": "Chamrajapet",
+      "gba_corporation": "Bengaluru Central City Corporation",
+      "gba_ward_number": 48
+    },
+    {
+      "ward_number": 142,
+      "ward_name": "Sunkenahalli",
+      "eaasthi_zone_number": 10,
+      "eaasthi_zone_name": "Gandhinagar",
+      "municipal_zone": "South",
+      "latitude": 12.925,
+      "longitude": 77.585,
+      "ward_id": 7,
+      "assembly_constituency": "Chickpet",
+      "gba_corporation": "Bengaluru Central City Corporation",
+      "gba_ward_number": 42
+    },
+    {
+      "ward_number": 143,
+      "ward_name": "Vishveshwarapuram",
+      "eaasthi_zone_number": 10,
+      "eaasthi_zone_name": "Gandhinagar",
+      "municipal_zone": "South",
+      "latitude": 12.925,
+      "longitude": 77.585,
+      "ward_id": 7,
+      "assembly_constituency": "Gandhinagar",
+      "gba_corporation": "Bengaluru South / Central City Corporation (GBA Reference)",
+      "gba_ward_number": null
+    },
+    {
+      "ward_number": 144,
+      "ward_name": "Siddapura",
+      "eaasthi_zone_number": 10,
+      "eaasthi_zone_name": "Gandhinagar",
+      "municipal_zone": "South",
+      "latitude": 12.925,
+      "longitude": 77.585,
+      "ward_id": 7,
+      "assembly_constituency": "Gandhinagar",
+      "gba_corporation": "Bengaluru South / Central City Corporation (GBA Reference)",
+      "gba_ward_number": null
+    },
+    {
+      "ward_number": 145,
+      "ward_name": "Hombegowdanagar",
+      "eaasthi_zone_number": 10,
+      "eaasthi_zone_name": "Gandhinagar",
+      "municipal_zone": "South",
+      "latitude": 12.925,
+      "longitude": 77.585,
+      "ward_id": 7,
+      "assembly_constituency": "Chickpet",
+      "gba_corporation": "Bengaluru Central City Corporation",
+      "gba_ward_number": 35
+    },
+    {
+      "ward_number": 146,
+      "ward_name": "Lakkasandra",
+      "eaasthi_zone_number": 5,
+      "eaasthi_zone_name": "Bommanahalli",
+      "municipal_zone": "South",
+      "latitude": 12.925,
+      "longitude": 77.585,
+      "ward_id": 7,
+      "assembly_constituency": "B.T.M Layout",
+      "gba_corporation": "Bengaluru South City Corporation",
+      "gba_ward_number": 23
+    },
+    {
+      "ward_number": 147,
+      "ward_name": "Adugodi",
+      "eaasthi_zone_number": 5,
+      "eaasthi_zone_name": "Bommanahalli",
+      "municipal_zone": "South",
+      "latitude": 12.925,
+      "longitude": 77.585,
+      "ward_id": 7,
+      "assembly_constituency": "Mahadevapura",
+      "gba_corporation": "Bengaluru East City Corporation",
+      "gba_ward_number": 31
+    },
+    {
+      "ward_number": 148,
+      "ward_name": "Ejipura",
+      "eaasthi_zone_number": 5,
+      "eaasthi_zone_name": "Bommanahalli",
+      "municipal_zone": "South",
+      "latitude": 12.925,
+      "longitude": 77.585,
+      "ward_id": 7,
+      "assembly_constituency": "B.T.M Layout",
+      "gba_corporation": "Bengaluru South City Corporation",
+      "gba_ward_number": 26
+    },
+    {
+      "ward_number": 149,
+      "ward_name": "Varthur",
+      "eaasthi_zone_number": 2,
+      "eaasthi_zone_name": "Mahadevapura",
+      "municipal_zone": "Mahadevapura",
+      "latitude": 12.9406,
+      "longitude": 77.747,
+      "ward_id": 3,
+      "assembly_constituency": "Mahadevapura",
+      "gba_corporation": "Bengaluru East City Corporation",
+      "gba_ward_number": 40
+    },
+    {
+      "ward_number": 150,
+      "ward_name": "Bellandur",
+      "eaasthi_zone_number": 2,
+      "eaasthi_zone_name": "Mahadevapura",
+      "municipal_zone": "Mahadevapura",
+      "latitude": 12.9304,
+      "longitude": 77.6784,
+      "ward_id": 1,
+      "assembly_constituency": "Mahadevapura",
+      "gba_corporation": "Bengaluru East City Corporation",
+      "gba_ward_number": 47
+    },
+    {
+      "ward_number": 151,
+      "ward_name": "Koramangala",
+      "eaasthi_zone_number": 5,
+      "eaasthi_zone_name": "Bommanahalli",
+      "municipal_zone": "South",
+      "latitude": 12.9352,
+      "longitude": 77.6245,
+      "ward_id": 7,
+      "assembly_constituency": "Bommanahalli",
+      "gba_corporation": "Bengaluru South / Central City Corporation (GBA Reference)",
+      "gba_ward_number": null
+    },
+    {
+      "ward_number": 152,
+      "ward_name": "Sudduguntepalya",
+      "eaasthi_zone_number": 5,
+      "eaasthi_zone_name": "Bommanahalli",
+      "municipal_zone": "South",
+      "latitude": 12.925,
+      "longitude": 77.585,
+      "ward_id": 7,
+      "assembly_constituency": "Bommanahalli",
+      "gba_corporation": "Bengaluru South / Central City Corporation (GBA Reference)",
+      "gba_ward_number": null
+    },
+    {
+      "ward_number": 153,
+      "ward_name": "Jayanagar",
+      "eaasthi_zone_number": 10,
+      "eaasthi_zone_name": "Gandhinagar",
+      "municipal_zone": "South",
+      "latitude": 12.925,
+      "longitude": 77.585,
+      "ward_id": 7,
+      "assembly_constituency": "Sarvagnanagar",
+      "gba_corporation": "Bengaluru North City Corporation",
+      "gba_ward_number": 31
+    },
+    {
+      "ward_number": 154,
+      "ward_name": "Basavanagudi",
+      "eaasthi_zone_number": 7,
+      "eaasthi_zone_name": "Malleshwaram",
+      "municipal_zone": "South",
+      "latitude": 12.942,
+      "longitude": 77.5738,
+      "ward_id": 7,
+      "assembly_constituency": "Malleshwaram",
+      "gba_corporation": "Bengaluru South / Central City Corporation (GBA Reference)",
+      "gba_ward_number": null
+    },
+    {
+      "ward_number": 155,
+      "ward_name": "Hanumanthanagar",
+      "eaasthi_zone_number": 7,
+      "eaasthi_zone_name": "Malleshwaram",
+      "municipal_zone": "South",
+      "latitude": 12.925,
+      "longitude": 77.585,
+      "ward_id": 7,
+      "assembly_constituency": "Basavanagudi",
+      "gba_corporation": "Bengaluru West City Corporation",
+      "gba_ward_number": 102
+    },
+    {
+      "ward_number": 156,
+      "ward_name": "Srinagar",
+      "eaasthi_zone_number": 7,
+      "eaasthi_zone_name": "Malleshwaram",
+      "municipal_zone": "South",
+      "latitude": 12.925,
+      "longitude": 77.585,
+      "ward_id": 7,
+      "assembly_constituency": "Basavanagudi",
+      "gba_corporation": "Bengaluru West City Corporation",
+      "gba_ward_number": 100
+    },
+    {
+      "ward_number": 157,
+      "ward_name": "Gali Anjaneya swamy Temple Ward",
+      "eaasthi_zone_number": 7,
+      "eaasthi_zone_name": "Malleshwaram",
+      "municipal_zone": "South",
+      "latitude": 12.925,
+      "longitude": 77.585,
+      "ward_id": 7,
+      "assembly_constituency": "Vijayanagar",
+      "gba_corporation": "Bengaluru West City Corporation",
+      "gba_ward_number": 91
+    },
+    {
+      "ward_number": 158,
+      "ward_name": "Deepanjali Nagar",
+      "eaasthi_zone_number": 7,
+      "eaasthi_zone_name": "Malleshwaram",
+      "municipal_zone": "West",
+      "latitude": 13.005,
+      "longitude": 77.555,
+      "ward_id": 6,
+      "assembly_constituency": "Vijayanagar",
+      "gba_corporation": "Bengaluru West City Corporation",
+      "gba_ward_number": 94
+    },
+    {
+      "ward_number": 159,
+      "ward_name": "Kengeri",
+      "eaasthi_zone_number": 4,
+      "eaasthi_zone_name": "Rajarajeshwari Nagar",
+      "municipal_zone": "Rajarajeshwari Nagar",
+      "latitude": 12.92,
+      "longitude": 77.518,
+      "ward_id": 8,
+      "assembly_constituency": "Yeshwanthapura",
+      "gba_corporation": "Bengaluru West City Corporation",
+      "gba_ward_number": 19
+    },
+    {
+      "ward_number": 160,
+      "ward_name": "Rajarajeshwarinagar",
+      "eaasthi_zone_number": 4,
+      "eaasthi_zone_name": "Rajarajeshwari Nagar",
+      "municipal_zone": "Rajarajeshwari Nagar",
+      "latitude": 12.9982,
+      "longitude": 77.553,
+      "ward_id": 6,
+      "assembly_constituency": "Rajarajeshwarinagar",
+      "gba_corporation": "Bengaluru West City Corporation",
+      "gba_ward_number": 23
+    },
+    {
+      "ward_number": 161,
+      "ward_name": "Hosakerehalli",
+      "eaasthi_zone_number": 4,
+      "eaasthi_zone_name": "Rajarajeshwari Nagar",
+      "municipal_zone": "Rajarajeshwari Nagar",
+      "latitude": 12.92,
+      "longitude": 77.518,
+      "ward_id": 8,
+      "assembly_constituency": "Padmanabanagar",
+      "gba_corporation": "Bengaluru West City Corporation",
+      "gba_ward_number": 112
+    },
+    {
+      "ward_number": 162,
+      "ward_name": "Girinagar",
+      "eaasthi_zone_number": 7,
+      "eaasthi_zone_name": "Malleshwaram",
+      "municipal_zone": "South",
+      "latitude": 12.9255,
+      "longitude": 77.5468,
+      "ward_id": 8,
+      "assembly_constituency": "Malleshwaram",
+      "gba_corporation": "Bengaluru South / Central City Corporation (GBA Reference)",
+      "gba_ward_number": null
+    },
+    {
+      "ward_number": 163,
+      "ward_name": "Katriguppe",
+      "eaasthi_zone_number": 7,
+      "eaasthi_zone_name": "Malleshwaram",
+      "municipal_zone": "South",
+      "latitude": 12.925,
+      "longitude": 77.585,
+      "ward_id": 7,
+      "assembly_constituency": "Basavanagudi",
+      "gba_corporation": "Bengaluru West City Corporation",
+      "gba_ward_number": 96
+    },
+    {
+      "ward_number": 164,
+      "ward_name": "Vidyapeetha Ward",
+      "eaasthi_zone_number": 7,
+      "eaasthi_zone_name": "Malleshwaram",
+      "municipal_zone": "South",
+      "latitude": 12.925,
+      "longitude": 77.585,
+      "ward_id": 7,
+      "assembly_constituency": "Malleshwaram",
+      "gba_corporation": "Bengaluru South / Central City Corporation (GBA Reference)",
+      "gba_ward_number": null
+    },
+    {
+      "ward_number": 165,
+      "ward_name": "Ganeshmandira Ward",
+      "eaasthi_zone_number": 7,
+      "eaasthi_zone_name": "Malleshwaram",
+      "municipal_zone": "South",
+      "latitude": 12.925,
+      "longitude": 77.585,
+      "ward_id": 7,
+      "assembly_constituency": "Padmanabanagar",
+      "gba_corporation": "Bengaluru West City Corporation",
+      "gba_ward_number": 108
+    },
+    {
+      "ward_number": 166,
+      "ward_name": "Karisandra",
+      "eaasthi_zone_number": 7,
+      "eaasthi_zone_name": "Malleshwaram",
+      "municipal_zone": "South",
+      "latitude": 12.925,
+      "longitude": 77.585,
+      "ward_id": 7,
+      "assembly_constituency": "Malleshwaram",
+      "gba_corporation": "Bengaluru South / Central City Corporation (GBA Reference)",
+      "gba_ward_number": null
+    },
+    {
+      "ward_number": 167,
+      "ward_name": "Yadiyuru",
+      "eaasthi_zone_number": 7,
+      "eaasthi_zone_name": "Malleshwaram",
+      "municipal_zone": "South",
+      "latitude": 12.925,
+      "longitude": 77.585,
+      "ward_id": 7,
+      "assembly_constituency": "Padmanabanagar",
+      "gba_corporation": "Bengaluru West City Corporation",
+      "gba_ward_number": 105
+    },
+    {
+      "ward_number": 168,
+      "ward_name": "Pattabhiramnagar",
+      "eaasthi_zone_number": 6,
+      "eaasthi_zone_name": "Jayanagar",
+      "municipal_zone": "South",
+      "latitude": 12.925,
+      "longitude": 77.585,
+      "ward_id": 7,
+      "assembly_constituency": "Jayanagar",
+      "gba_corporation": "Bengaluru South City Corporation",
+      "gba_ward_number": 12
+    },
+    {
+      "ward_number": 169,
+      "ward_name": "Byrasandra",
+      "eaasthi_zone_number": 6,
+      "eaasthi_zone_name": "Jayanagar",
+      "municipal_zone": "South",
+      "latitude": 12.925,
+      "longitude": 77.585,
+      "ward_id": 7,
+      "assembly_constituency": "Jayanagar",
+      "gba_corporation": "Bengaluru South City Corporation",
+      "gba_ward_number": 7
+    },
+    {
+      "ward_number": 170,
+      "ward_name": "Jayanagar East",
+      "eaasthi_zone_number": 6,
+      "eaasthi_zone_name": "Jayanagar",
+      "municipal_zone": "South",
+      "latitude": 12.925,
+      "longitude": 77.585,
+      "ward_id": 7,
+      "assembly_constituency": "Jayanagar",
+      "gba_corporation": "Bengaluru South City Corporation",
+      "gba_ward_number": 11
+    },
+    {
+      "ward_number": 171,
+      "ward_name": "Gurappanapalya",
+      "eaasthi_zone_number": 6,
+      "eaasthi_zone_name": "Jayanagar",
+      "municipal_zone": "South",
+      "latitude": 12.925,
+      "longitude": 77.585,
+      "ward_id": 7,
+      "assembly_constituency": "Jayanagar",
+      "gba_corporation": "Bengaluru South / Central City Corporation (GBA Reference)",
+      "gba_ward_number": null
+    },
+    {
+      "ward_number": 172,
+      "ward_name": "Madiwala",
+      "eaasthi_zone_number": 5,
+      "eaasthi_zone_name": "Bommanahalli",
+      "municipal_zone": "South",
+      "latitude": 12.925,
+      "longitude": 77.585,
+      "ward_id": 7,
+      "assembly_constituency": "B.T.M Layout",
+      "gba_corporation": "Bengaluru South City Corporation",
+      "gba_ward_number": 20
+    },
+    {
+      "ward_number": 173,
+      "ward_name": "Jakkasandra",
+      "eaasthi_zone_number": 5,
+      "eaasthi_zone_name": "Bommanahalli",
+      "municipal_zone": "South",
+      "latitude": 12.925,
+      "longitude": 77.585,
+      "ward_id": 7,
+      "assembly_constituency": "B.T.M Layout",
+      "gba_corporation": "Bengaluru South City Corporation",
+      "gba_ward_number": 30
+    },
+    {
+      "ward_number": 174,
+      "ward_name": "HSR Layout",
+      "eaasthi_zone_number": 5,
+      "eaasthi_zone_name": "Bommanahalli",
+      "municipal_zone": "Bommanahalli",
+      "latitude": 12.9121,
+      "longitude": 77.6446,
+      "ward_id": 2,
+      "assembly_constituency": "Bommanahalli",
+      "gba_corporation": "Bengaluru South City Corporation",
+      "gba_ward_number": 72
+    },
+    {
+      "ward_number": 175,
+      "ward_name": "Bommanahalli",
+      "eaasthi_zone_number": 5,
+      "eaasthi_zone_name": "Bommanahalli",
+      "municipal_zone": "Bommanahalli",
+      "latitude": 12.9,
+      "longitude": 77.63,
+      "ward_id": 2,
+      "assembly_constituency": "Bommanahalli",
+      "gba_corporation": "Bengaluru South City Corporation",
+      "gba_ward_number": 63
+    },
+    {
+      "ward_number": 176,
+      "ward_name": "BTM Layout",
+      "eaasthi_zone_number": 5,
+      "eaasthi_zone_name": "Bommanahalli",
+      "municipal_zone": "South",
+      "latitude": 12.9166,
+      "longitude": 77.6101,
+      "ward_id": 7,
+      "assembly_constituency": "Bommanahalli",
+      "gba_corporation": "Bengaluru South / Central City Corporation (GBA Reference)",
+      "gba_ward_number": null
+    },
+    {
+      "ward_number": 177,
+      "ward_name": "J.P.Nagar",
+      "eaasthi_zone_number": 6,
+      "eaasthi_zone_name": "Jayanagar",
+      "municipal_zone": "South",
+      "latitude": 12.9063,
+      "longitude": 77.5857,
+      "ward_id": 7,
+      "assembly_constituency": "Jayanagar",
+      "gba_corporation": "Bengaluru South City Corporation",
+      "gba_ward_number": 14
+    },
+    {
+      "ward_number": 178,
+      "ward_name": "Sarakki",
+      "eaasthi_zone_number": 6,
+      "eaasthi_zone_name": "Jayanagar",
+      "municipal_zone": "South",
+      "latitude": 12.925,
+      "longitude": 77.585,
+      "ward_id": 7,
+      "assembly_constituency": "Jayanagar",
+      "gba_corporation": "Bengaluru South City Corporation",
+      "gba_ward_number": 16
+    },
+    {
+      "ward_number": 179,
+      "ward_name": "Shakambarinagar",
+      "eaasthi_zone_number": 6,
+      "eaasthi_zone_name": "Jayanagar",
+      "municipal_zone": "South",
+      "latitude": 12.925,
+      "longitude": 77.585,
+      "ward_id": 7,
+      "assembly_constituency": "Jayanagar",
+      "gba_corporation": "Bengaluru South City Corporation",
+      "gba_ward_number": 15
+    },
+    {
+      "ward_number": 180,
+      "ward_name": "Banashankari Temple Ward",
+      "eaasthi_zone_number": 6,
+      "eaasthi_zone_name": "Jayanagar",
+      "municipal_zone": "South",
+      "latitude": 12.925,
+      "longitude": 77.585,
+      "ward_id": 7,
+      "assembly_constituency": "Padmanabanagar",
+      "gba_corporation": "Bengaluru South City Corporation",
+      "gba_ward_number": 4
+    },
+    {
+      "ward_number": 181,
+      "ward_name": "Kumaraswamylayout",
+      "eaasthi_zone_number": 6,
+      "eaasthi_zone_name": "Jayanagar",
+      "municipal_zone": "South",
+      "latitude": 12.925,
+      "longitude": 77.585,
+      "ward_id": 7,
+      "assembly_constituency": "Padmanabanagar",
+      "gba_corporation": "Bengaluru South City Corporation",
+      "gba_ward_number": 3
+    },
+    {
+      "ward_number": 182,
+      "ward_name": "Padmanabhanagar",
+      "eaasthi_zone_number": 6,
+      "eaasthi_zone_name": "Jayanagar",
+      "municipal_zone": "South",
+      "latitude": 12.925,
+      "longitude": 77.585,
+      "ward_id": 7,
+      "assembly_constituency": "Padmanabanagar",
+      "gba_corporation": "Bengaluru South City Corporation",
+      "gba_ward_number": 1
+    },
+    {
+      "ward_number": 183,
+      "ward_name": "Chikkallasandra",
+      "eaasthi_zone_number": 4,
+      "eaasthi_zone_name": "Rajarajeshwari Nagar",
+      "municipal_zone": "Rajarajeshwari Nagar",
+      "latitude": 12.92,
+      "longitude": 77.518,
+      "ward_id": 8,
+      "assembly_constituency": "Padmanabanagar",
+      "gba_corporation": "Bengaluru West City Corporation",
+      "gba_ward_number": 110
+    },
+    {
+      "ward_number": 184,
+      "ward_name": "Uttarahalli",
+      "eaasthi_zone_number": 6,
+      "eaasthi_zone_name": "Jayanagar",
+      "municipal_zone": "South",
+      "latitude": 12.922,
+      "longitude": 77.585,
+      "ward_id": 7,
+      "assembly_constituency": "Bangalore South",
+      "gba_corporation": "Bengaluru South City Corporation",
+      "gba_ward_number": 49
+    },
+    {
+      "ward_number": 185,
+      "ward_name": "Yelachenahalli",
+      "eaasthi_zone_number": 6,
+      "eaasthi_zone_name": "Jayanagar",
+      "municipal_zone": "South",
+      "latitude": 12.922,
+      "longitude": 77.585,
+      "ward_id": 7,
+      "assembly_constituency": "Bangalore South",
+      "gba_corporation": "Bengaluru South City Corporation",
+      "gba_ward_number": 46
+    },
+    {
+      "ward_number": 186,
+      "ward_name": "Jaraganahalli",
+      "eaasthi_zone_number": 5,
+      "eaasthi_zone_name": "Bommanahalli",
+      "municipal_zone": "Bommanahalli",
+      "latitude": 12.9,
+      "longitude": 77.63,
+      "ward_id": 2,
+      "assembly_constituency": "Bommanahalli",
+      "gba_corporation": "Bengaluru South City Corporation",
+      "gba_ward_number": 53
+    },
+    {
+      "ward_number": 187,
+      "ward_name": "Puttenahalli",
+      "eaasthi_zone_number": 5,
+      "eaasthi_zone_name": "Bommanahalli",
+      "municipal_zone": "Bommanahalli",
+      "latitude": 12.9,
+      "longitude": 77.63,
+      "ward_id": 2,
+      "assembly_constituency": "Bommanahalli",
+      "gba_corporation": "Bengaluru South City Corporation",
+      "gba_ward_number": 55
+    },
+    {
+      "ward_number": 188,
+      "ward_name": "Bilekahalli",
+      "eaasthi_zone_number": 5,
+      "eaasthi_zone_name": "Bommanahalli",
+      "municipal_zone": "Bommanahalli",
+      "latitude": 12.9,
+      "longitude": 77.63,
+      "ward_id": 2,
+      "assembly_constituency": "Bommanahalli",
+      "gba_corporation": "Bengaluru South City Corporation",
+      "gba_ward_number": 60
+    },
+    {
+      "ward_number": 189,
+      "ward_name": "Hongasandra",
+      "eaasthi_zone_number": 5,
+      "eaasthi_zone_name": "Bommanahalli",
+      "municipal_zone": "Bommanahalli",
+      "latitude": 12.9,
+      "longitude": 77.63,
+      "ward_id": 2,
+      "assembly_constituency": "Bommanahalli",
+      "gba_corporation": "Bengaluru South City Corporation",
+      "gba_ward_number": 64
+    },
+    {
+      "ward_number": 190,
+      "ward_name": "Mangammanapalya",
+      "eaasthi_zone_number": 5,
+      "eaasthi_zone_name": "Bommanahalli",
+      "municipal_zone": "Bommanahalli",
+      "latitude": 12.9,
+      "longitude": 77.63,
+      "ward_id": 2,
+      "assembly_constituency": "Bommanahalli",
+      "gba_corporation": "Bengaluru South City Corporation",
+      "gba_ward_number": 68
+    },
+    {
+      "ward_number": 191,
+      "ward_name": "Singasandra",
+      "eaasthi_zone_number": 6,
+      "eaasthi_zone_name": "Jayanagar",
+      "municipal_zone": "South",
+      "latitude": 12.922,
+      "longitude": 77.585,
+      "ward_id": 7,
+      "assembly_constituency": "Bommanahalli",
+      "gba_corporation": "Bengaluru South City Corporation",
+      "gba_ward_number": 66
+    },
+    {
+      "ward_number": 192,
+      "ward_name": "Begur",
+      "eaasthi_zone_number": 6,
+      "eaasthi_zone_name": "Jayanagar",
+      "municipal_zone": "South",
+      "latitude": 12.8795,
+      "longitude": 77.6255,
+      "ward_id": 2,
+      "assembly_constituency": "Bangalore South",
+      "gba_corporation": "Bengaluru South City Corporation",
+      "gba_ward_number": 36
+    },
+    {
+      "ward_number": 193,
+      "ward_name": "Arakere",
+      "eaasthi_zone_number": 5,
+      "eaasthi_zone_name": "Bommanahalli",
+      "municipal_zone": "Bommanahalli",
+      "latitude": 12.9,
+      "longitude": 77.63,
+      "ward_id": 2,
+      "assembly_constituency": "Bommanahalli",
+      "gba_corporation": "Bengaluru South City Corporation",
+      "gba_ward_number": 58
+    },
+    {
+      "ward_number": 194,
+      "ward_name": "Gottigere",
+      "eaasthi_zone_number": 6,
+      "eaasthi_zone_name": "Jayanagar",
+      "municipal_zone": "South",
+      "latitude": 12.922,
+      "longitude": 77.585,
+      "ward_id": 7,
+      "assembly_constituency": "Bangalore South",
+      "gba_corporation": "Bengaluru South City Corporation",
+      "gba_ward_number": 39
+    },
+    {
+      "ward_number": 195,
+      "ward_name": "Konanakunte",
+      "eaasthi_zone_number": 6,
+      "eaasthi_zone_name": "Jayanagar",
+      "municipal_zone": "South",
+      "latitude": 12.922,
+      "longitude": 77.585,
+      "ward_id": 7,
+      "assembly_constituency": "Bangalore South",
+      "gba_corporation": "Bengaluru South City Corporation",
+      "gba_ward_number": 45
+    },
+    {
+      "ward_number": 196,
+      "ward_name": "Anjanapura",
+      "eaasthi_zone_number": 6,
+      "eaasthi_zone_name": "Jayanagar",
+      "municipal_zone": "South",
+      "latitude": 12.922,
+      "longitude": 77.585,
+      "ward_id": 7,
+      "assembly_constituency": "Bangalore South",
+      "gba_corporation": "Bengaluru South City Corporation",
+      "gba_ward_number": 40
+    },
+    {
+      "ward_number": 197,
+      "ward_name": "Vasanthapura",
+      "eaasthi_zone_number": 6,
+      "eaasthi_zone_name": "Jayanagar",
+      "municipal_zone": "South",
+      "latitude": 12.922,
+      "longitude": 77.585,
+      "ward_id": 7,
+      "assembly_constituency": "Bangalore South",
+      "gba_corporation": "Bengaluru South City Corporation",
+      "gba_ward_number": 48
+    },
+    {
+      "ward_number": 198,
+      "ward_name": "Hemmigepura",
+      "eaasthi_zone_number": 4,
+      "eaasthi_zone_name": "Rajarajeshwari Nagar",
+      "municipal_zone": "Rajarajeshwari Nagar",
+      "latitude": 12.8942,
+      "longitude": 77.5186,
+      "ward_id": 8,
+      "assembly_constituency": "Yeshwanthapura",
+      "gba_corporation": "Bengaluru West City Corporation",
+      "gba_ward_number": 20
+    }
+  ],
+  "gba_369_wards": [
+    {
+      "sl_no": 1,
+      "ward_name": "Kudlu",
+      "corp_ward_number": 32,
+      "assembly_constituency": "Anekal",
+      "city_corporation": "Bengaluru South City Corporation"
+    },
+    {
+      "sl_no": 2,
+      "ward_name": "Naganathapura",
+      "corp_ward_number": 33,
+      "assembly_constituency": "Bangalore South",
+      "city_corporation": "Bengaluru South City Corporation"
+    },
+    {
+      "sl_no": 3,
+      "ward_name": "Chikkathoguru",
+      "corp_ward_number": 34,
+      "assembly_constituency": "Bangalore South",
+      "city_corporation": "Bengaluru South City Corporation"
+    },
+    {
+      "sl_no": 4,
+      "ward_name": "Vishwapriya Nagara",
+      "corp_ward_number": 35,
+      "assembly_constituency": "Bangalore South",
+      "city_corporation": "Bengaluru South City Corporation"
+    },
+    {
+      "sl_no": 5,
+      "ward_name": "Beguru",
+      "corp_ward_number": 36,
+      "assembly_constituency": "Bangalore South",
+      "city_corporation": "Bengaluru South City Corporation"
+    },
+    {
+      "sl_no": 6,
+      "ward_name": "Yelenahalli",
+      "corp_ward_number": 37,
+      "assembly_constituency": "Bangalore South",
+      "city_corporation": "Bengaluru South City Corporation"
+    },
+    {
+      "sl_no": 7,
+      "ward_name": "Doddakammana Halli",
+      "corp_ward_number": 38,
+      "assembly_constituency": "Bangalore South",
+      "city_corporation": "Bengaluru South City Corporation"
+    },
+    {
+      "sl_no": 8,
+      "ward_name": "Gottigere",
+      "corp_ward_number": 39,
+      "assembly_constituency": "Bangalore South",
+      "city_corporation": "Bengaluru South City Corporation"
+    },
+    {
+      "sl_no": 9,
+      "ward_name": "Anjanapura",
+      "corp_ward_number": 40,
+      "assembly_constituency": "Bangalore South",
+      "city_corporation": "Bengaluru South City Corporation"
+    },
+    {
+      "sl_no": 10,
+      "ward_name": "Kothanur",
+      "corp_ward_number": 41,
+      "assembly_constituency": "Bangalore South",
+      "city_corporation": "Bengaluru South City Corporation"
+    },
+    {
+      "sl_no": 11,
+      "ward_name": "RBI Layout",
+      "corp_ward_number": 42,
+      "assembly_constituency": "Bangalore South",
+      "city_corporation": "Bengaluru South City Corporation"
+    },
+    {
+      "sl_no": 12,
+      "ward_name": "Bilekahalli",
+      "corp_ward_number": 43,
+      "assembly_constituency": "Bangalore South",
+      "city_corporation": "Bengaluru South City Corporation"
+    },
+    {
+      "sl_no": 13,
+      "ward_name": "Harinagar",
+      "corp_ward_number": 44,
+      "assembly_constituency": "Bangalore South",
+      "city_corporation": "Bengaluru South City Corporation"
+    },
+    {
+      "sl_no": 14,
+      "ward_name": "Konanakunte",
+      "corp_ward_number": 45,
+      "assembly_constituency": "Bangalore South",
+      "city_corporation": "Bengaluru South City Corporation"
+    },
+    {
+      "sl_no": 15,
+      "ward_name": "Yelachenahalli",
+      "corp_ward_number": 46,
+      "assembly_constituency": "Bangalore South",
+      "city_corporation": "Bengaluru South City Corporation"
+    },
+    {
+      "sl_no": 16,
+      "ward_name": "Chandranagara",
+      "corp_ward_number": 47,
+      "assembly_constituency": "Bangalore South",
+      "city_corporation": "Bengaluru South City Corporation"
+    },
+    {
+      "sl_no": 17,
+      "ward_name": "Vasanthapura",
+      "corp_ward_number": 48,
+      "assembly_constituency": "Bangalore South",
+      "city_corporation": "Bengaluru South City Corporation"
+    },
+    {
+      "sl_no": 18,
+      "ward_name": "Uttarahalli",
+      "corp_ward_number": 49,
+      "assembly_constituency": "Bangalore South",
+      "city_corporation": "Bengaluru South City Corporation"
+    },
+    {
+      "sl_no": 19,
+      "ward_name": "Sarvabhouma Nagar",
+      "corp_ward_number": 50,
+      "assembly_constituency": "Bangalore South",
+      "city_corporation": "Bengaluru South City Corporation"
+    },
+    {
+      "sl_no": 20,
+      "ward_name": "Subramanyapura",
+      "corp_ward_number": 51,
+      "assembly_constituency": "Bangalore South",
+      "city_corporation": "Bengaluru South City Corporation"
+    },
+    {
+      "sl_no": 21,
+      "ward_name": "Srinagar",
+      "corp_ward_number": 100,
+      "assembly_constituency": "Basavanagudi",
+      "city_corporation": "Bengaluru West City Corporation"
+    },
+    {
+      "sl_no": 22,
+      "ward_name": "Kempambudhi Ward",
+      "corp_ward_number": 101,
+      "assembly_constituency": "Basavanagudi",
+      "city_corporation": "Bengaluru West City Corporation"
+    },
+    {
+      "sl_no": 23,
+      "ward_name": "Hanumanthnagar",
+      "corp_ward_number": 102,
+      "assembly_constituency": "Basavanagudi",
+      "city_corporation": "Bengaluru West City Corporation"
+    },
+    {
+      "sl_no": 24,
+      "ward_name": "N R Colony",
+      "corp_ward_number": 103,
+      "assembly_constituency": "Basavanagudi",
+      "city_corporation": "Bengaluru West City Corporation"
+    },
+    {
+      "sl_no": 25,
+      "ward_name": "Thyagarajnagar",
+      "corp_ward_number": 104,
+      "assembly_constituency": "Basavanagudi",
+      "city_corporation": "Bengaluru West City Corporation"
+    },
+    {
+      "sl_no": 26,
+      "ward_name": "Swamy Vivekananda Ward",
+      "corp_ward_number": 95,
+      "assembly_constituency": "Basavanagudi",
+      "city_corporation": "Bengaluru West City Corporation"
+    },
+    {
+      "sl_no": 27,
+      "ward_name": "Kathriguppe",
+      "corp_ward_number": 96,
+      "assembly_constituency": "Basavanagudi",
+      "city_corporation": "Bengaluru West City Corporation"
+    },
+    {
+      "sl_no": 28,
+      "ward_name": "Srinivasa Nagara",
+      "corp_ward_number": 97,
+      "assembly_constituency": "Basavanagudi",
+      "city_corporation": "Bengaluru West City Corporation"
+    },
+    {
+      "sl_no": 29,
+      "ward_name": "Ashoka Nagara",
+      "corp_ward_number": 98,
+      "assembly_constituency": "Basavanagudi",
+      "city_corporation": "Bengaluru West City Corporation"
+    },
+    {
+      "sl_no": 30,
+      "ward_name": "T R Shamnna Nagar",
+      "corp_ward_number": 99,
+      "assembly_constituency": "Basavanagudi",
+      "city_corporation": "Bengaluru West City Corporation"
+    },
+    {
+      "sl_no": 31,
+      "ward_name": "Jaraganahalli",
+      "corp_ward_number": 53,
+      "assembly_constituency": "Bommanahalli",
+      "city_corporation": "Bengaluru South City Corporation"
+    },
+    {
+      "sl_no": 32,
+      "ward_name": "Koramangala Hanumantha South",
+      "corp_ward_number": 54,
+      "assembly_constituency": "Bommanahalli",
+      "city_corporation": "Bengaluru South City Corporation"
+    },
+    {
+      "sl_no": 33,
+      "ward_name": "Puttenahalli",
+      "corp_ward_number": 55,
+      "assembly_constituency": "Bommanahalli",
+      "city_corporation": "Bengaluru South City Corporation"
+    },
+    {
+      "sl_no": 34,
+      "ward_name": "Doresanipalya",
+      "corp_ward_number": 56,
+      "assembly_constituency": "Bommanahalli",
+      "city_corporation": "Bengaluru South City Corporation"
+    },
+    {
+      "sl_no": 35,
+      "ward_name": "Hulimavu",
+      "corp_ward_number": 57,
+      "assembly_constituency": "Bommanahalli",
+      "city_corporation": "Bengaluru South City Corporation"
+    },
+    {
+      "sl_no": 36,
+      "ward_name": "Arakere",
+      "corp_ward_number": 58,
+      "assembly_constituency": "Bommanahalli",
+      "city_corporation": "Bengaluru South City Corporation"
+    },
+    {
+      "sl_no": 37,
+      "ward_name": "Vijaya Bank Layout",
+      "corp_ward_number": 59,
+      "assembly_constituency": "Bommanahalli",
+      "city_corporation": "Bengaluru South City Corporation"
+    },
+    {
+      "sl_no": 38,
+      "ward_name": "Bilekahalli",
+      "corp_ward_number": 60,
+      "assembly_constituency": "Bommanahalli",
+      "city_corporation": "Bengaluru South City Corporation"
+    },
+    {
+      "sl_no": 39,
+      "ward_name": "Kodichikkanahalli",
+      "corp_ward_number": 61,
+      "assembly_constituency": "Bommanahalli",
+      "city_corporation": "Bengaluru South City Corporation"
+    },
+    {
+      "sl_no": 40,
+      "ward_name": "Devarachikkanahalli",
+      "corp_ward_number": 62,
+      "assembly_constituency": "Bommanahalli",
+      "city_corporation": "Bengaluru South City Corporation"
+    },
+    {
+      "sl_no": 41,
+      "ward_name": "Bommanahalli",
+      "corp_ward_number": 63,
+      "assembly_constituency": "Bommanahalli",
+      "city_corporation": "Bengaluru South City Corporation"
+    },
+    {
+      "sl_no": 42,
+      "ward_name": "Hongasandra",
+      "corp_ward_number": 64,
+      "assembly_constituency": "Bommanahalli",
+      "city_corporation": "Bengaluru South City Corporation"
+    },
+    {
+      "sl_no": 43,
+      "ward_name": "Garebhavi Palya",
+      "corp_ward_number": 65,
+      "assembly_constituency": "Bommanahalli",
+      "city_corporation": "Bengaluru South City Corporation"
+    },
+    {
+      "sl_no": 44,
+      "ward_name": "Singasandra",
+      "corp_ward_number": 66,
+      "assembly_constituency": "Bommanahalli",
+      "city_corporation": "Bengaluru South City Corporation"
+    },
+    {
+      "sl_no": 45,
+      "ward_name": "Bandepalya",
+      "corp_ward_number": 67,
+      "assembly_constituency": "Bommanahalli",
+      "city_corporation": "Bengaluru South City Corporation"
+    },
+    {
+      "sl_no": 46,
+      "ward_name": "Mangammanapalya",
+      "corp_ward_number": 68,
+      "assembly_constituency": "Bommanahalli",
+      "city_corporation": "Bengaluru South City Corporation"
+    },
+    {
+      "sl_no": 47,
+      "ward_name": "Hosapalya",
+      "corp_ward_number": 69,
+      "assembly_constituency": "Bommanahalli",
+      "city_corporation": "Bengaluru South City Corporation"
+    },
+    {
+      "sl_no": 48,
+      "ward_name": "Iblur",
+      "corp_ward_number": 70,
+      "assembly_constituency": "Bommanahalli",
+      "city_corporation": "Bengaluru South City Corporation"
+    },
+    {
+      "sl_no": 49,
+      "ward_name": "Agara",
+      "corp_ward_number": 71,
+      "assembly_constituency": "Bommanahalli",
+      "city_corporation": "Bengaluru South City Corporation"
+    },
+    {
+      "sl_no": 50,
+      "ward_name": "HSR Layout",
+      "corp_ward_number": 72,
+      "assembly_constituency": "Bommanahalli",
+      "city_corporation": "Bengaluru South City Corporation"
+    },
+    {
+      "sl_no": 51,
+      "ward_name": "N S Palya",
+      "corp_ward_number": 17,
+      "assembly_constituency": "B.T.M Layout",
+      "city_corporation": "Bengaluru South City Corporation"
+    },
+    {
+      "sl_no": 52,
+      "ward_name": "Viswamanava Kuvempu Ward",
+      "corp_ward_number": 18,
+      "assembly_constituency": "B.T.M Layout",
+      "city_corporation": "Bengaluru South City Corporation"
+    },
+    {
+      "sl_no": 53,
+      "ward_name": "New Tavarekere",
+      "corp_ward_number": 19,
+      "assembly_constituency": "B.T.M Layout",
+      "city_corporation": "Bengaluru South City Corporation"
+    },
+    {
+      "sl_no": 54,
+      "ward_name": "Madiwala",
+      "corp_ward_number": 20,
+      "assembly_constituency": "B.T.M Layout",
+      "city_corporation": "Bengaluru South City Corporation"
+    },
+    {
+      "sl_no": 55,
+      "ward_name": "Chikka Adugodi",
+      "corp_ward_number": 21,
+      "assembly_constituency": "B.T.M Layout",
+      "city_corporation": "Bengaluru South City Corporation"
+    },
+    {
+      "sl_no": 56,
+      "ward_name": "S G Palya",
+      "corp_ward_number": 22,
+      "assembly_constituency": "B.T.M Layout",
+      "city_corporation": "Bengaluru South City Corporation"
+    },
+    {
+      "sl_no": 57,
+      "ward_name": "Lakkasandra",
+      "corp_ward_number": 23,
+      "assembly_constituency": "B.T.M Layout",
+      "city_corporation": "Bengaluru South City Corporation"
+    },
+    {
+      "sl_no": 58,
+      "ward_name": "A Adugodi",
+      "corp_ward_number": 24,
+      "assembly_constituency": "B.T.M Layout",
+      "city_corporation": "Bengaluru South City Corporation"
+    },
+    {
+      "sl_no": 59,
+      "ward_name": "National Games Village",
+      "corp_ward_number": 25,
+      "assembly_constituency": "B.T.M Layout",
+      "city_corporation": "Bengaluru South City Corporation"
+    },
+    {
+      "sl_no": 60,
+      "ward_name": "Ejipura",
+      "corp_ward_number": 26,
+      "assembly_constituency": "B.T.M Layout",
+      "city_corporation": "Bengaluru South City Corporation"
+    },
+    {
+      "sl_no": 61,
+      "ward_name": "Sri Lakshmi Devi Ward",
+      "corp_ward_number": 27,
+      "assembly_constituency": "B.T.M Layout",
+      "city_corporation": "Bengaluru South City Corporation"
+    },
+    {
+      "sl_no": 62,
+      "ward_name": "Koramangala East",
+      "corp_ward_number": 28,
+      "assembly_constituency": "B.T.M Layout",
+      "city_corporation": "Bengaluru South City Corporation"
+    },
+    {
+      "sl_no": 63,
+      "ward_name": "Koramangala West",
+      "corp_ward_number": 29,
+      "assembly_constituency": "B.T.M Layout",
+      "city_corporation": "Bengaluru South City Corporation"
+    },
+    {
+      "sl_no": 64,
+      "ward_name": "Jakkasandra",
+      "corp_ward_number": 30,
+      "assembly_constituency": "B.T.M Layout",
+      "city_corporation": "Bengaluru South City Corporation"
+    },
+    {
+      "sl_no": 65,
+      "ward_name": "Singapura",
+      "corp_ward_number": 8,
+      "assembly_constituency": "Byatarayanapura",
+      "city_corporation": "Bengaluru North City Corporation"
+    },
+    {
+      "sl_no": 66,
+      "ward_name": "Kuvempunagara",
+      "corp_ward_number": 9,
+      "assembly_constituency": "Byatarayanapura",
+      "city_corporation": "Bengaluru North City Corporation"
+    },
+    {
+      "sl_no": 67,
+      "ward_name": "Vidyaranyapura",
+      "corp_ward_number": 10,
+      "assembly_constituency": "Byatarayanapura",
+      "city_corporation": "Bengaluru North City Corporation"
+    },
+    {
+      "sl_no": 68,
+      "ward_name": "Doddabommasandra",
+      "corp_ward_number": 11,
+      "assembly_constituency": "Byatarayanapura",
+      "city_corporation": "Bengaluru North City Corporation"
+    },
+    {
+      "sl_no": 69,
+      "ward_name": "Thindlu",
+      "corp_ward_number": 12,
+      "assembly_constituency": "Byatarayanapura",
+      "city_corporation": "Bengaluru North City Corporation"
+    },
+    {
+      "sl_no": 70,
+      "ward_name": "Kodigehalli",
+      "corp_ward_number": 13,
+      "assembly_constituency": "Byatarayanapura",
+      "city_corporation": "Bengaluru North City Corporation"
+    },
+    {
+      "sl_no": 71,
+      "ward_name": "Rajiv Gandhi Nagar",
+      "corp_ward_number": 14,
+      "assembly_constituency": "Byatarayanapura",
+      "city_corporation": "Bengaluru North City Corporation"
+    },
+    {
+      "sl_no": 72,
+      "ward_name": "Byatarayanapura",
+      "corp_ward_number": 15,
+      "assembly_constituency": "Byatarayanapura",
+      "city_corporation": "Bengaluru North City Corporation"
+    },
+    {
+      "sl_no": 73,
+      "ward_name": "Amruthahalli",
+      "corp_ward_number": 16,
+      "assembly_constituency": "Byatarayanapura",
+      "city_corporation": "Bengaluru North City Corporation"
+    },
+    {
+      "sl_no": 74,
+      "ward_name": "Jakkur",
+      "corp_ward_number": 17,
+      "assembly_constituency": "Byatarayanapura",
+      "city_corporation": "Bengaluru North City Corporation"
+    },
+    {
+      "sl_no": 75,
+      "ward_name": "Kempapura",
+      "corp_ward_number": 18,
+      "assembly_constituency": "Byatarayanapura",
+      "city_corporation": "Bengaluru North City Corporation"
+    },
+    {
+      "sl_no": 76,
+      "ward_name": "Thanisandra",
+      "corp_ward_number": 19,
+      "assembly_constituency": "Byatarayanapura",
+      "city_corporation": "Bengaluru North City Corporation"
+    },
+    {
+      "sl_no": 77,
+      "ward_name": "Sampigehalli",
+      "corp_ward_number": 20,
+      "assembly_constituency": "Byatarayanapura",
+      "city_corporation": "Bengaluru North City Corporation"
+    },
+    {
+      "sl_no": 78,
+      "ward_name": "Kogilu",
+      "corp_ward_number": 21,
+      "assembly_constituency": "Byatarayanapura",
+      "city_corporation": "Bengaluru North City Corporation"
+    },
+    {
+      "sl_no": 79,
+      "ward_name": "Chamarajpet",
+      "corp_ward_number": 44,
+      "assembly_constituency": "Chamrajapet",
+      "city_corporation": "Bengaluru Central City Corporation"
+    },
+    {
+      "sl_no": 80,
+      "ward_name": "K.R Market",
+      "corp_ward_number": 45,
+      "assembly_constituency": "Chamrajapet",
+      "city_corporation": "Bengaluru Central City Corporation"
+    },
+    {
+      "sl_no": 81,
+      "ward_name": "Cheluvadi Palya",
+      "corp_ward_number": 46,
+      "assembly_constituency": "Chamrajapet",
+      "city_corporation": "Bengaluru Central City Corporation"
+    },
+    {
+      "sl_no": 82,
+      "ward_name": "IPD Salappa Ward",
+      "corp_ward_number": 47,
+      "assembly_constituency": "Chamrajapet",
+      "city_corporation": "Bengaluru Central City Corporation"
+    },
+    {
+      "sl_no": 83,
+      "ward_name": "Azad Nagar",
+      "corp_ward_number": 48,
+      "assembly_constituency": "Chamrajapet",
+      "city_corporation": "Bengaluru Central City Corporation"
+    },
+    {
+      "sl_no": 84,
+      "ward_name": "Kasturbha Nagar",
+      "corp_ward_number": 49,
+      "assembly_constituency": "Chamrajapet",
+      "city_corporation": "Bengaluru Central City Corporation"
+    },
+    {
+      "sl_no": 85,
+      "ward_name": "JJR Nagara",
+      "corp_ward_number": 50,
+      "assembly_constituency": "Chamrajapet",
+      "city_corporation": "Bengaluru Central City Corporation"
+    },
+    {
+      "sl_no": 86,
+      "ward_name": "Old Guddadahalli",
+      "corp_ward_number": 51,
+      "assembly_constituency": "Chamrajapet",
+      "city_corporation": "Bengaluru Central City Corporation"
+    },
+    {
+      "sl_no": 87,
+      "ward_name": "Padarayanapura",
+      "corp_ward_number": 52,
+      "assembly_constituency": "Chamrajapet",
+      "city_corporation": "Bengaluru Central City Corporation"
+    },
+    {
+      "sl_no": 88,
+      "ward_name": "Rayapuram",
+      "corp_ward_number": 53,
+      "assembly_constituency": "Chamrajapet",
+      "city_corporation": "Bengaluru Central City Corporation"
+    },
+    {
+      "sl_no": 89,
+      "ward_name": "Silver Jubilee Park Ward",
+      "corp_ward_number": 32,
+      "assembly_constituency": "Chickpet",
+      "city_corporation": "Bengaluru Central City Corporation"
+    },
+    {
+      "sl_no": 90,
+      "ward_name": "Dharmaraya Swamy Temple Ward",
+      "corp_ward_number": 33,
+      "assembly_constituency": "Chickpet",
+      "city_corporation": "Bengaluru Central City Corporation"
+    },
+    {
+      "sl_no": 91,
+      "ward_name": "D.V Gundappa Ward",
+      "corp_ward_number": 34,
+      "assembly_constituency": "Chickpet",
+      "city_corporation": "Bengaluru Central City Corporation"
+    },
+    {
+      "sl_no": 92,
+      "ward_name": "Hombegowda Nagara",
+      "corp_ward_number": 35,
+      "assembly_constituency": "Chickpet",
+      "city_corporation": "Bengaluru Central City Corporation"
+    },
+    {
+      "sl_no": 93,
+      "ward_name": "Someshwara Nagara",
+      "corp_ward_number": 36,
+      "assembly_constituency": "Chickpet",
+      "city_corporation": "Bengaluru Central City Corporation"
+    },
+    {
+      "sl_no": 94,
+      "ward_name": "BHEL Ward",
+      "corp_ward_number": 37,
+      "assembly_constituency": "Chickpet",
+      "city_corporation": "Bengaluru Central City Corporation"
+    },
+    {
+      "sl_no": 95,
+      "ward_name": "Kanakanapalya",
+      "corp_ward_number": 38,
+      "assembly_constituency": "Chickpet",
+      "city_corporation": "Bengaluru Central City Corporation"
+    },
+    {
+      "sl_no": 96,
+      "ward_name": "Venkat Reddy Nagara",
+      "corp_ward_number": 39,
+      "assembly_constituency": "Chickpet",
+      "city_corporation": "Bengaluru Central City Corporation"
+    },
+    {
+      "sl_no": 97,
+      "ward_name": "Ashoka Pillar",
+      "corp_ward_number": 40,
+      "assembly_constituency": "Chickpet",
+      "city_corporation": "Bengaluru Central City Corporation"
+    },
+    {
+      "sl_no": 98,
+      "ward_name": "V.V Puram",
+      "corp_ward_number": 41,
+      "assembly_constituency": "Chickpet",
+      "city_corporation": "Bengaluru Central City Corporation"
+    },
+    {
+      "sl_no": 99,
+      "ward_name": "Sunkenahalli",
+      "corp_ward_number": 42,
+      "assembly_constituency": "Chickpet",
+      "city_corporation": "Bengaluru Central City Corporation"
+    },
+    {
+      "sl_no": 100,
+      "ward_name": "Devaraj Urs Ward",
+      "corp_ward_number": 43,
+      "assembly_constituency": "Chickpet",
+      "city_corporation": "Bengaluru Central City Corporation"
+    },
+    {
+      "sl_no": 101,
+      "ward_name": "Hoysala Nagara Central",
+      "corp_ward_number": 9,
+      "assembly_constituency": "C.V. Raman Nagar",
+      "city_corporation": "Bengaluru Central City Corporation"
+    },
+    {
+      "sl_no": 102,
+      "ward_name": "Cox Town",
+      "corp_ward_number": 10,
+      "assembly_constituency": "C.V. Raman Nagar",
+      "city_corporation": "Bengaluru Central City Corporation"
+    },
+    {
+      "sl_no": 103,
+      "ward_name": "Old Baiyappanahalli",
+      "corp_ward_number": 11,
+      "assembly_constituency": "C.V. Raman Nagar",
+      "city_corporation": "Bengaluru Central City Corporation"
+    },
+    {
+      "sl_no": 104,
+      "ward_name": "Kasturi Nagar",
+      "corp_ward_number": 12,
+      "assembly_constituency": "C.V. Raman Nagar",
+      "city_corporation": "Bengaluru Central City Corporation"
+    },
+    {
+      "sl_no": 105,
+      "ward_name": "Krishnaiyanapalya",
+      "corp_ward_number": 13,
+      "assembly_constituency": "C.V. Raman Nagar",
+      "city_corporation": "Bengaluru Central City Corporation"
+    },
+    {
+      "sl_no": 106,
+      "ward_name": "Nagavarapalya",
+      "corp_ward_number": 14,
+      "assembly_constituency": "C.V. Raman Nagar",
+      "city_corporation": "Bengaluru Central City Corporation"
+    },
+    {
+      "sl_no": 107,
+      "ward_name": "Indiranagar",
+      "corp_ward_number": 15,
+      "assembly_constituency": "C.V. Raman Nagar",
+      "city_corporation": "Bengaluru Central City Corporation"
+    },
+    {
+      "sl_no": 108,
+      "ward_name": "New Thippasandra",
+      "corp_ward_number": 16,
+      "assembly_constituency": "C.V. Raman Nagar",
+      "city_corporation": "Bengaluru Central City Corporation"
+    },
+    {
+      "sl_no": 109,
+      "ward_name": "Kaggadasapura",
+      "corp_ward_number": 17,
+      "assembly_constituency": "C.V. Raman Nagar",
+      "city_corporation": "Bengaluru Central City Corporation"
+    },
+    {
+      "sl_no": 110,
+      "ward_name": "G.M Palya",
+      "corp_ward_number": 18,
+      "assembly_constituency": "C.V. Raman Nagar",
+      "city_corporation": "Bengaluru Central City Corporation"
+    },
+    {
+      "sl_no": 111,
+      "ward_name": "Jeevan Bhimanagar",
+      "corp_ward_number": 19,
+      "assembly_constituency": "C.V. Raman Nagar",
+      "city_corporation": "Bengaluru Central City Corporation"
+    },
+    {
+      "sl_no": 112,
+      "ward_name": "Kodihalli",
+      "corp_ward_number": 20,
+      "assembly_constituency": "C.V. Raman Nagar",
+      "city_corporation": "Bengaluru Central City Corporation"
+    },
+    {
+      "sl_no": 113,
+      "ward_name": "Konena Agrahara",
+      "corp_ward_number": 21,
+      "assembly_constituency": "C.V. Raman Nagar",
+      "city_corporation": "Bengaluru Central City Corporation"
+    },
+    {
+      "sl_no": 114,
+      "ward_name": "Nagasandra",
+      "corp_ward_number": 1,
+      "assembly_constituency": "Dasarahalli",
+      "city_corporation": "Bengaluru West City Corporation"
+    },
+    {
+      "sl_no": 115,
+      "ward_name": "Chokkasandra",
+      "corp_ward_number": 2,
+      "assembly_constituency": "Dasarahalli",
+      "city_corporation": "Bengaluru West City Corporation"
+    },
+    {
+      "sl_no": 116,
+      "ward_name": "Nelagadarahalli",
+      "corp_ward_number": 3,
+      "assembly_constituency": "Dasarahalli",
+      "city_corporation": "Bengaluru West City Corporation"
+    },
+    {
+      "sl_no": 117,
+      "ward_name": "Parvathi Nagar",
+      "corp_ward_number": 4,
+      "assembly_constituency": "Dasarahalli",
+      "city_corporation": "Bengaluru West City Corporation"
+    },
+    {
+      "sl_no": 118,
+      "ward_name": "Rajeshwarinagar",
+      "corp_ward_number": 5,
+      "assembly_constituency": "Dasarahalli",
+      "city_corporation": "Bengaluru West City Corporation"
+    },
+    {
+      "sl_no": 119,
+      "ward_name": "Shivapura",
+      "corp_ward_number": 6,
+      "assembly_constituency": "Dasarahalli",
+      "city_corporation": "Bengaluru West City Corporation"
+    },
+    {
+      "sl_no": 120,
+      "ward_name": "Rajagopala Nagara",
+      "corp_ward_number": 7,
+      "assembly_constituency": "Dasarahalli",
+      "city_corporation": "Bengaluru West City Corporation"
+    },
+    {
+      "sl_no": 121,
+      "ward_name": "Heggana Halli",
+      "corp_ward_number": 8,
+      "assembly_constituency": "Dasarahalli",
+      "city_corporation": "Bengaluru West City Corporation"
+    },
+    {
+      "sl_no": 122,
+      "ward_name": "Srigandhanagar",
+      "corp_ward_number": 9,
+      "assembly_constituency": "Dasarahalli",
+      "city_corporation": "Bengaluru West City Corporation"
+    },
+    {
+      "sl_no": 123,
+      "ward_name": "Sunkadakatte",
+      "corp_ward_number": 10,
+      "assembly_constituency": "Dasarahalli",
+      "city_corporation": "Bengaluru West City Corporation"
+    },
+    {
+      "sl_no": 124,
+      "ward_name": "Abbigere",
+      "corp_ward_number": 65,
+      "assembly_constituency": "Dasarahalli",
+      "city_corporation": "Bengaluru North City Corporation"
+    },
+    {
+      "sl_no": 125,
+      "ward_name": "Kammagondanahalli",
+      "corp_ward_number": 66,
+      "assembly_constituency": "Dasarahalli",
+      "city_corporation": "Bengaluru North City Corporation"
+    },
+    {
+      "sl_no": 126,
+      "ward_name": "Shettihalli",
+      "corp_ward_number": 67,
+      "assembly_constituency": "Dasarahalli",
+      "city_corporation": "Bengaluru North City Corporation"
+    },
+    {
+      "sl_no": 127,
+      "ward_name": "Mallasandra",
+      "corp_ward_number": 68,
+      "assembly_constituency": "Dasarahalli",
+      "city_corporation": "Bengaluru North City Corporation"
+    },
+    {
+      "sl_no": 128,
+      "ward_name": "Bagalagunte",
+      "corp_ward_number": 69,
+      "assembly_constituency": "Dasarahalli",
+      "city_corporation": "Bengaluru North City Corporation"
+    },
+    {
+      "sl_no": 129,
+      "ward_name": "Manjunatha Nagar",
+      "corp_ward_number": 70,
+      "assembly_constituency": "Dasarahalli",
+      "city_corporation": "Bengaluru North City Corporation"
+    },
+    {
+      "sl_no": 130,
+      "ward_name": "Neela Maheshwaramma Temple Ward",
+      "corp_ward_number": 71,
+      "assembly_constituency": "Dasarahalli",
+      "city_corporation": "Bengaluru North City Corporation"
+    },
+    {
+      "sl_no": 131,
+      "ward_name": "Dasarahalli",
+      "corp_ward_number": 72,
+      "assembly_constituency": "Dasarahalli",
+      "city_corporation": "Bengaluru North City Corporation"
+    },
+    {
+      "sl_no": 132,
+      "ward_name": "Binnypete",
+      "corp_ward_number": 54,
+      "assembly_constituency": "Gandhinagara",
+      "city_corporation": "Bengaluru Central City Corporation"
+    },
+    {
+      "sl_no": 133,
+      "ward_name": "Bhuvaneshwari Nagar",
+      "corp_ward_number": 55,
+      "assembly_constituency": "Gandhinagara",
+      "city_corporation": "Bengaluru Central City Corporation"
+    },
+    {
+      "sl_no": 134,
+      "ward_name": "Gopalpura",
+      "corp_ward_number": 56,
+      "assembly_constituency": "Gandhinagara",
+      "city_corporation": "Bengaluru Central City Corporation"
+    },
+    {
+      "sl_no": 135,
+      "ward_name": "Cottonpete",
+      "corp_ward_number": 57,
+      "assembly_constituency": "Gandhinagara",
+      "city_corporation": "Bengaluru Central City Corporation"
+    },
+    {
+      "sl_no": 136,
+      "ward_name": "Chickpete",
+      "corp_ward_number": 58,
+      "assembly_constituency": "Gandhinagara",
+      "city_corporation": "Bengaluru Central City Corporation"
+    },
+    {
+      "sl_no": 137,
+      "ward_name": "Nehru Nagar",
+      "corp_ward_number": 59,
+      "assembly_constituency": "Gandhinagara",
+      "city_corporation": "Bengaluru Central City Corporation"
+    },
+    {
+      "sl_no": 138,
+      "ward_name": "Seshadripuram",
+      "corp_ward_number": 60,
+      "assembly_constituency": "Gandhinagara",
+      "city_corporation": "Bengaluru Central City Corporation"
+    },
+    {
+      "sl_no": 139,
+      "ward_name": "Dattatreya Ward",
+      "corp_ward_number": 61,
+      "assembly_constituency": "Gandhinagara",
+      "city_corporation": "Bengaluru Central City Corporation"
+    },
+    {
+      "sl_no": 140,
+      "ward_name": "Swatantra Palya Ward",
+      "corp_ward_number": 62,
+      "assembly_constituency": "Gandhinagara",
+      "city_corporation": "Bengaluru Central City Corporation"
+    },
+    {
+      "sl_no": 141,
+      "ward_name": "Okalipuram",
+      "corp_ward_number": 63,
+      "assembly_constituency": "Gandhinagara",
+      "city_corporation": "Bengaluru Central City Corporation"
+    },
+    {
+      "sl_no": 142,
+      "ward_name": "Agrahara Dasarahalli",
+      "corp_ward_number": 69,
+      "assembly_constituency": "Govindrajnagar",
+      "city_corporation": "Bengaluru West City Corporation"
+    },
+    {
+      "sl_no": 143,
+      "ward_name": "Dr Rajkumar Ward",
+      "corp_ward_number": 70,
+      "assembly_constituency": "Govindrajnagar",
+      "city_corporation": "Bengaluru West City Corporation"
+    },
+    {
+      "sl_no": 144,
+      "ward_name": "Thimmenahalli",
+      "corp_ward_number": 71,
+      "assembly_constituency": "Govindrajnagar",
+      "city_corporation": "Bengaluru West City Corporation"
+    },
+    {
+      "sl_no": 145,
+      "ward_name": "Kaveripura",
+      "corp_ward_number": 72,
+      "assembly_constituency": "Govindrajnagar",
+      "city_corporation": "Bengaluru West City Corporation"
+    },
+    {
+      "sl_no": 146,
+      "ward_name": "Dr Vishnuvardhan Ward",
+      "corp_ward_number": 73,
+      "assembly_constituency": "Govindrajnagar",
+      "city_corporation": "Bengaluru West City Corporation"
+    },
+    {
+      "sl_no": 147,
+      "ward_name": "Pattegar Palya",
+      "corp_ward_number": 74,
+      "assembly_constituency": "Govindrajnagar",
+      "city_corporation": "Bengaluru West City Corporation"
+    },
+    {
+      "sl_no": 148,
+      "ward_name": "Marenahalli West",
+      "corp_ward_number": 75,
+      "assembly_constituency": "Govindrajnagar",
+      "city_corporation": "Bengaluru West City Corporation"
+    },
+    {
+      "sl_no": 149,
+      "ward_name": "Moodalapalya",
+      "corp_ward_number": 76,
+      "assembly_constituency": "Govindrajnagar",
+      "city_corporation": "Bengaluru West City Corporation"
+    },
+    {
+      "sl_no": 150,
+      "ward_name": "Maruthi Mandira Ward",
+      "corp_ward_number": 77,
+      "assembly_constituency": "Govindrajnagar",
+      "city_corporation": "Bengaluru West City Corporation"
+    },
+    {
+      "sl_no": 151,
+      "ward_name": "Anubhava Nagara",
+      "corp_ward_number": 78,
+      "assembly_constituency": "Govindrajnagar",
+      "city_corporation": "Bengaluru West City Corporation"
+    },
+    {
+      "sl_no": 152,
+      "ward_name": "Nagarbhavi",
+      "corp_ward_number": 79,
+      "assembly_constituency": "Govindrajnagar",
+      "city_corporation": "Bengaluru West City Corporation"
+    },
+    {
+      "sl_no": 153,
+      "ward_name": "Chandra Layout",
+      "corp_ward_number": 80,
+      "assembly_constituency": "Govindrajnagar",
+      "city_corporation": "Bengaluru West City Corporation"
+    },
+    {
+      "sl_no": 154,
+      "ward_name": "Nayanda Halli",
+      "corp_ward_number": 81,
+      "assembly_constituency": "Govindrajnagar",
+      "city_corporation": "Bengaluru West City Corporation"
+    },
+    {
+      "sl_no": 155,
+      "ward_name": "Jaya Chamarajendra Nagara",
+      "corp_ward_number": 49,
+      "assembly_constituency": "Ganganagar",
+      "city_corporation": "Bengaluru North City Corporation"
+    },
+    {
+      "sl_no": 156,
+      "ward_name": "Dinnur",
+      "corp_ward_number": 50,
+      "assembly_constituency": "Ganganagar",
+      "city_corporation": "Bengaluru North City Corporation"
+    },
+    {
+      "sl_no": 157,
+      "ward_name": "Manorayanapalya",
+      "corp_ward_number": 51,
+      "assembly_constituency": "Ganganagar",
+      "city_corporation": "Bengaluru North City Corporation"
+    },
+    {
+      "sl_no": 158,
+      "ward_name": "Vishwanatha Nagenahalli",
+      "corp_ward_number": 52,
+      "assembly_constituency": "Ganganagar",
+      "city_corporation": "Bengaluru North City Corporation"
+    },
+    {
+      "sl_no": 159,
+      "ward_name": "R T Nagar",
+      "corp_ward_number": 53,
+      "assembly_constituency": "Ganganagar",
+      "city_corporation": "Bengaluru North City Corporation"
+    },
+    {
+      "sl_no": 160,
+      "ward_name": "Gangenahalli",
+      "corp_ward_number": 54,
+      "assembly_constituency": "Ganganagar",
+      "city_corporation": "Bengaluru North City Corporation"
+    },
+    {
+      "sl_no": 161,
+      "ward_name": "Ganganagar",
+      "corp_ward_number": 55,
+      "assembly_constituency": "Ganganagar",
+      "city_corporation": "Bengaluru North City Corporation"
+    },
+    {
+      "sl_no": 162,
+      "ward_name": "Hebbal",
+      "corp_ward_number": 56,
+      "assembly_constituency": "Ganganagar",
+      "city_corporation": "Bengaluru North City Corporation"
+    },
+    {
+      "sl_no": 163,
+      "ward_name": "Bhoopasandra",
+      "corp_ward_number": 57,
+      "assembly_constituency": "Ganganagar",
+      "city_corporation": "Bengaluru North City Corporation"
+    },
+    {
+      "sl_no": 164,
+      "ward_name": "Nagashettyhalli",
+      "corp_ward_number": 58,
+      "assembly_constituency": "Ganganagar",
+      "city_corporation": "Bengaluru North City Corporation"
+    },
+    {
+      "sl_no": 165,
+      "ward_name": "Geddalahalli",
+      "corp_ward_number": 59,
+      "assembly_constituency": "Ganganagar",
+      "city_corporation": "Bengaluru North City Corporation"
+    },
+    {
+      "sl_no": 166,
+      "ward_name": "Byrasandra",
+      "corp_ward_number": 7,
+      "assembly_constituency": "Jayanagar",
+      "city_corporation": "Bengaluru South City Corporation"
+    },
+    {
+      "sl_no": 167,
+      "ward_name": "Tilak Nagara",
+      "corp_ward_number": 8,
+      "assembly_constituency": "Jayanagar",
+      "city_corporation": "Bengaluru South City Corporation"
+    },
+    {
+      "sl_no": 168,
+      "ward_name": "N.A.L Layout",
+      "corp_ward_number": 9,
+      "assembly_constituency": "Jayanagar",
+      "city_corporation": "Bengaluru South City Corporation"
+    },
+    {
+      "sl_no": 169,
+      "ward_name": "Abdul Kalam Nagar",
+      "corp_ward_number": 10,
+      "assembly_constituency": "Jayanagar",
+      "city_corporation": "Bengaluru South City Corporation"
+    },
+    {
+      "sl_no": 170,
+      "ward_name": "Jayanagar East",
+      "corp_ward_number": 11,
+      "assembly_constituency": "Jayanagar",
+      "city_corporation": "Bengaluru South City Corporation"
+    },
+    {
+      "sl_no": 171,
+      "ward_name": "Pattabhirama Nagara",
+      "corp_ward_number": 12,
+      "assembly_constituency": "Jayanagar",
+      "city_corporation": "Bengaluru South City Corporation"
+    },
+    {
+      "sl_no": 172,
+      "ward_name": "Marenahalli South",
+      "corp_ward_number": 13,
+      "assembly_constituency": "Jayanagar",
+      "city_corporation": "Bengaluru South City Corporation"
+    },
+    {
+      "sl_no": 173,
+      "ward_name": "J.P Nagar",
+      "corp_ward_number": 14,
+      "assembly_constituency": "Jayanagar",
+      "city_corporation": "Bengaluru South City Corporation"
+    },
+    {
+      "sl_no": 174,
+      "ward_name": "Shakambarinagara",
+      "corp_ward_number": 15,
+      "assembly_constituency": "Jayanagar",
+      "city_corporation": "Bengaluru South City Corporation"
+    },
+    {
+      "sl_no": 175,
+      "ward_name": "Sarakki",
+      "corp_ward_number": 16,
+      "assembly_constituency": "Jayanagar",
+      "city_corporation": "Bengaluru South City Corporation"
+    },
+    {
+      "sl_no": 176,
+      "ward_name": "K Narayanapura",
+      "corp_ward_number": 1,
+      "assembly_constituency": "K.R. Pura",
+      "city_corporation": "Bengaluru East City Corporation"
+    },
+    {
+      "sl_no": 177,
+      "ward_name": "Horamavu",
+      "corp_ward_number": 2,
+      "assembly_constituency": "K.R. Pura",
+      "city_corporation": "Bengaluru East City Corporation"
+    },
+    {
+      "sl_no": 178,
+      "ward_name": "Chellakere",
+      "corp_ward_number": 3,
+      "assembly_constituency": "K.R. Pura",
+      "city_corporation": "Bengaluru East City Corporation"
+    },
+    {
+      "sl_no": 179,
+      "ward_name": "Babusab Palya",
+      "corp_ward_number": 4,
+      "assembly_constituency": "K.R. Pura",
+      "city_corporation": "Bengaluru East City Corporation"
+    },
+    {
+      "sl_no": 180,
+      "ward_name": "Hoysala Nagara East",
+      "corp_ward_number": 5,
+      "assembly_constituency": "K.R. Pura",
+      "city_corporation": "Bengaluru East City Corporation"
+    },
+    {
+      "sl_no": 181,
+      "ward_name": "Kalkere",
+      "corp_ward_number": 6,
+      "assembly_constituency": "K.R. Pura",
+      "city_corporation": "Bengaluru East City Corporation"
+    },
+    {
+      "sl_no": 182,
+      "ward_name": "K Chennasandra",
+      "corp_ward_number": 7,
+      "assembly_constituency": "K.R. Pura",
+      "city_corporation": "Bengaluru East City Corporation"
+    },
+    {
+      "sl_no": 183,
+      "ward_name": "T C Palya",
+      "corp_ward_number": 8,
+      "assembly_constituency": "K.R. Pura",
+      "city_corporation": "Bengaluru East City Corporation"
+    },
+    {
+      "sl_no": 184,
+      "ward_name": "Bhattarhalli",
+      "corp_ward_number": 9,
+      "assembly_constituency": "K.R. Pura",
+      "city_corporation": "Bengaluru East City Corporation"
+    },
+    {
+      "sl_no": 185,
+      "ward_name": "Medahalli",
+      "corp_ward_number": 10,
+      "assembly_constituency": "K.R. Pura",
+      "city_corporation": "Bengaluru East City Corporation"
+    },
+    {
+      "sl_no": 186,
+      "ward_name": "Basavanapura",
+      "corp_ward_number": 11,
+      "assembly_constituency": "K.R. Pura",
+      "city_corporation": "Bengaluru East City Corporation"
+    },
+    {
+      "sl_no": 187,
+      "ward_name": "Chikka Devasandra",
+      "corp_ward_number": 12,
+      "assembly_constituency": "K.R. Pura",
+      "city_corporation": "Bengaluru East City Corporation"
+    },
+    {
+      "sl_no": 188,
+      "ward_name": "Devasandra",
+      "corp_ward_number": 13,
+      "assembly_constituency": "K.R. Pura",
+      "city_corporation": "Bengaluru East City Corporation"
+    },
+    {
+      "sl_no": 189,
+      "ward_name": "K R Pura",
+      "corp_ward_number": 14,
+      "assembly_constituency": "K.R. Pura",
+      "city_corporation": "Bengaluru East City Corporation"
+    },
+    {
+      "sl_no": 190,
+      "ward_name": "Ramamurthy Nagara",
+      "corp_ward_number": 15,
+      "assembly_constituency": "K.R. Pura",
+      "city_corporation": "Bengaluru East City Corporation"
+    },
+    {
+      "sl_no": 191,
+      "ward_name": "Kotthur",
+      "corp_ward_number": 16,
+      "assembly_constituency": "K.R. Pura",
+      "city_corporation": "Bengaluru East City Corporation"
+    },
+    {
+      "sl_no": 192,
+      "ward_name": "Vijinapura",
+      "corp_ward_number": 17,
+      "assembly_constituency": "K.R. Pura",
+      "city_corporation": "Bengaluru East City Corporation"
+    },
+    {
+      "sl_no": 193,
+      "ward_name": "Dooravani Nagar",
+      "corp_ward_number": 18,
+      "assembly_constituency": "K.R. Pura",
+      "city_corporation": "Bengaluru East City Corporation"
+    },
+    {
+      "sl_no": 194,
+      "ward_name": "K.S. Nissar Ahmed Ward",
+      "corp_ward_number": 19,
+      "assembly_constituency": "K.R. Pura",
+      "city_corporation": "Bengaluru East City Corporation"
+    },
+    {
+      "sl_no": 195,
+      "ward_name": "A Narayanapura",
+      "corp_ward_number": 20,
+      "assembly_constituency": "K.R. Pura",
+      "city_corporation": "Bengaluru East City Corporation"
+    },
+    {
+      "sl_no": 196,
+      "ward_name": "Uday Nagar",
+      "corp_ward_number": 21,
+      "assembly_constituency": "K.R. Pura",
+      "city_corporation": "Bengaluru East City Corporation"
+    },
+    {
+      "sl_no": 197,
+      "ward_name": "Mahadevapura",
+      "corp_ward_number": 22,
+      "assembly_constituency": "K.R. Pura",
+      "city_corporation": "Bengaluru East City Corporation"
+    },
+    {
+      "sl_no": 198,
+      "ward_name": "Sangama Ward",
+      "corp_ward_number": 23,
+      "assembly_constituency": "K.R. Pura",
+      "city_corporation": "Bengaluru East City Corporation"
+    },
+    {
+      "sl_no": 199,
+      "ward_name": "Vignan Nagar",
+      "corp_ward_number": 24,
+      "assembly_constituency": "K.R. Pura",
+      "city_corporation": "Bengaluru East City Corporation"
+    },
+    {
+      "sl_no": 200,
+      "ward_name": "L B Shastri Nagar",
+      "corp_ward_number": 25,
+      "assembly_constituency": "K.R. Pura",
+      "city_corporation": "Bengaluru East City Corporation"
+    },
+    {
+      "sl_no": 201,
+      "ward_name": "Jagadish Nagar",
+      "corp_ward_number": 26,
+      "assembly_constituency": "K.R. Pura",
+      "city_corporation": "Bengaluru East City Corporation"
+    },
+    {
+      "sl_no": 202,
+      "ward_name": "Vibhuthipura",
+      "corp_ward_number": 27,
+      "assembly_constituency": "K.R. Pura",
+      "city_corporation": "Bengaluru East City Corporation"
+    },
+    {
+      "sl_no": 203,
+      "ward_name": "Byrathi",
+      "corp_ward_number": 28,
+      "assembly_constituency": "Mahadevapura",
+      "city_corporation": "Bengaluru East City Corporation"
+    },
+    {
+      "sl_no": 204,
+      "ward_name": "Hoodi",
+      "corp_ward_number": 29,
+      "assembly_constituency": "Mahadevapura",
+      "city_corporation": "Bengaluru East City Corporation"
+    },
+    {
+      "sl_no": 205,
+      "ward_name": "Belathur",
+      "corp_ward_number": 30,
+      "assembly_constituency": "Mahadevapura",
+      "city_corporation": "Bengaluru East City Corporation"
+    },
+    {
+      "sl_no": 206,
+      "ward_name": "Kadugodi",
+      "corp_ward_number": 31,
+      "assembly_constituency": "Mahadevapura",
+      "city_corporation": "Bengaluru East City Corporation"
+    },
+    {
+      "sl_no": 207,
+      "ward_name": "Channasandra",
+      "corp_ward_number": 32,
+      "assembly_constituency": "Mahadevapura",
+      "city_corporation": "Bengaluru East City Corporation"
+    },
+    {
+      "sl_no": 208,
+      "ward_name": "S.M Krishna Ward",
+      "corp_ward_number": 33,
+      "assembly_constituency": "Mahadevapura",
+      "city_corporation": "Bengaluru East City Corporation"
+    },
+    {
+      "sl_no": 209,
+      "ward_name": "Kaveri Nagara",
+      "corp_ward_number": 34,
+      "assembly_constituency": "Mahadevapura",
+      "city_corporation": "Bengaluru East City Corporation"
+    },
+    {
+      "sl_no": 210,
+      "ward_name": "Garudachar Palya",
+      "corp_ward_number": 35,
+      "assembly_constituency": "Mahadevapura",
+      "city_corporation": "Bengaluru East City Corporation"
+    },
+    {
+      "sl_no": 211,
+      "ward_name": "Bharath Aikya Ward",
+      "corp_ward_number": 36,
+      "assembly_constituency": "Mahadevapura",
+      "city_corporation": "Bengaluru East City Corporation"
+    },
+    {
+      "sl_no": 212,
+      "ward_name": "Kundalahalli",
+      "corp_ward_number": 37,
+      "assembly_constituency": "Mahadevapura",
+      "city_corporation": "Bengaluru East City Corporation"
+    },
+    {
+      "sl_no": 213,
+      "ward_name": "Whitefield",
+      "corp_ward_number": 38,
+      "assembly_constituency": "Mahadevapura",
+      "city_corporation": "Bengaluru East City Corporation"
+    },
+    {
+      "sl_no": 214,
+      "ward_name": "Hagadur",
+      "corp_ward_number": 39,
+      "assembly_constituency": "Mahadevapura",
+      "city_corporation": "Bengaluru East City Corporation"
+    },
+    {
+      "sl_no": 215,
+      "ward_name": "Varthur",
+      "corp_ward_number": 40,
+      "assembly_constituency": "Mahadevapura",
+      "city_corporation": "Bengaluru East City Corporation"
+    },
+    {
+      "sl_no": 216,
+      "ward_name": "Munnekollalu",
+      "corp_ward_number": 41,
+      "assembly_constituency": "Mahadevapura",
+      "city_corporation": "Bengaluru East City Corporation"
+    },
+    {
+      "sl_no": 217,
+      "ward_name": "Priyadarshini Ward",
+      "corp_ward_number": 42,
+      "assembly_constituency": "Mahadevapura",
+      "city_corporation": "Bengaluru East City Corporation"
+    },
+    {
+      "sl_no": 218,
+      "ward_name": "Dodda Nekkundi",
+      "corp_ward_number": 43,
+      "assembly_constituency": "Mahadevapura",
+      "city_corporation": "Bengaluru East City Corporation"
+    },
+    {
+      "sl_no": 219,
+      "ward_name": "Ashwath Nagar",
+      "corp_ward_number": 44,
+      "assembly_constituency": "Mahadevapura",
+      "city_corporation": "Bengaluru East City Corporation"
+    },
+    {
+      "sl_no": 220,
+      "ward_name": "Marathahalli",
+      "corp_ward_number": 45,
+      "assembly_constituency": "Mahadevapura",
+      "city_corporation": "Bengaluru East City Corporation"
+    },
+    {
+      "sl_no": 221,
+      "ward_name": "Yamalur",
+      "corp_ward_number": 46,
+      "assembly_constituency": "Mahadevapura",
+      "city_corporation": "Bengaluru East City Corporation"
+    },
+    {
+      "sl_no": 222,
+      "ward_name": "Bellandur",
+      "corp_ward_number": 47,
+      "assembly_constituency": "Mahadevapura",
+      "city_corporation": "Bengaluru East City Corporation"
+    },
+    {
+      "sl_no": 223,
+      "ward_name": "Panathur",
+      "corp_ward_number": 48,
+      "assembly_constituency": "Mahadevapura",
+      "city_corporation": "Bengaluru East City Corporation"
+    },
+    {
+      "sl_no": 224,
+      "ward_name": "Shivanasamudra Ward",
+      "corp_ward_number": 49,
+      "assembly_constituency": "Mahadevapura",
+      "city_corporation": "Bengaluru East City Corporation"
+    },
+    {
+      "sl_no": 225,
+      "ward_name": "Gunjur",
+      "corp_ward_number": 50,
+      "assembly_constituency": "Mahadevapura",
+      "city_corporation": "Bengaluru East City Corporation"
+    },
+    {
+      "sl_no": 226,
+      "ward_name": "Kasavanahalli",
+      "corp_ward_number": 31,
+      "assembly_constituency": "Mahadevapura",
+      "city_corporation": "Bengaluru South City Corporation"
+    },
+    {
+      "sl_no": 227,
+      "ward_name": "Nalwadi Krishnaraja Wadiyar Ward",
+      "corp_ward_number": 36,
+      "assembly_constituency": "Mahalakshmi Layout",
+      "city_corporation": "Bengaluru West City Corporation"
+    },
+    {
+      "sl_no": 228,
+      "ward_name": "Dr. Puneeth Rajkumar Ward",
+      "corp_ward_number": 37,
+      "assembly_constituency": "Mahalakshmi Layout",
+      "city_corporation": "Bengaluru West City Corporation"
+    },
+    {
+      "sl_no": 229,
+      "ward_name": "Nandini Layout",
+      "corp_ward_number": 38,
+      "assembly_constituency": "Mahalakshmi Layout",
+      "city_corporation": "Bengaluru West City Corporation"
+    },
+    {
+      "sl_no": 230,
+      "ward_name": "Jai Maruthi Nagar",
+      "corp_ward_number": 39,
+      "assembly_constituency": "Mahalakshmi Layout",
+      "city_corporation": "Bengaluru West City Corporation"
+    },
+    {
+      "sl_no": 231,
+      "ward_name": "Mahalakshmipuram",
+      "corp_ward_number": 40,
+      "assembly_constituency": "Mahalakshmi Layout",
+      "city_corporation": "Bengaluru West City Corporation"
+    },
+    {
+      "sl_no": 232,
+      "ward_name": "Nagapura",
+      "corp_ward_number": 41,
+      "assembly_constituency": "Mahalakshmi Layout",
+      "city_corporation": "Bengaluru West City Corporation"
+    },
+    {
+      "sl_no": 233,
+      "ward_name": "Raja Mayura Varma Ward",
+      "corp_ward_number": 42,
+      "assembly_constituency": "Mahalakshmi Layout",
+      "city_corporation": "Bengaluru West City Corporation"
+    },
+    {
+      "sl_no": 234,
+      "ward_name": "Kethamaranahalli",
+      "corp_ward_number": 43,
+      "assembly_constituency": "Mahalakshmi Layout",
+      "city_corporation": "Bengaluru West City Corporation"
+    },
+    {
+      "sl_no": 235,
+      "ward_name": "Shankar Mutt",
+      "corp_ward_number": 44,
+      "assembly_constituency": "Mahalakshmi Layout",
+      "city_corporation": "Bengaluru West City Corporation"
+    },
+    {
+      "sl_no": 236,
+      "ward_name": "Shakthi Ganapathi Nagara",
+      "corp_ward_number": 45,
+      "assembly_constituency": "Mahalakshmi Layout",
+      "city_corporation": "Bengaluru West City Corporation"
+    },
+    {
+      "sl_no": 237,
+      "ward_name": "Kamalanagara",
+      "corp_ward_number": 46,
+      "assembly_constituency": "Mahalakshmi Layout",
+      "city_corporation": "Bengaluru West City Corporation"
+    },
+    {
+      "sl_no": 238,
+      "ward_name": "Vrishabhavathi Nagar",
+      "corp_ward_number": 47,
+      "assembly_constituency": "Mahalakshmi Layout",
+      "city_corporation": "Bengaluru West City Corporation"
+    },
+    {
+      "sl_no": 239,
+      "ward_name": "Mathikere",
+      "corp_ward_number": 48,
+      "assembly_constituency": "Malleshwaram",
+      "city_corporation": "Bengaluru West City Corporation"
+    },
+    {
+      "sl_no": 240,
+      "ward_name": "Aramane Nagara",
+      "corp_ward_number": 49,
+      "assembly_constituency": "Malleshwaram",
+      "city_corporation": "Bengaluru West City Corporation"
+    },
+    {
+      "sl_no": 241,
+      "ward_name": "Sadashiva Nagara",
+      "corp_ward_number": 50,
+      "assembly_constituency": "Malleshwaram",
+      "city_corporation": "Bengaluru West City Corporation"
+    },
+    {
+      "sl_no": 242,
+      "ward_name": "Rajamahal",
+      "corp_ward_number": 51,
+      "assembly_constituency": "Malleshwaram",
+      "city_corporation": "Bengaluru West City Corporation"
+    },
+    {
+      "sl_no": 243,
+      "ward_name": "Kodandarampura",
+      "corp_ward_number": 52,
+      "assembly_constituency": "Malleshwaram",
+      "city_corporation": "Bengaluru West City Corporation"
+    },
+    {
+      "sl_no": 244,
+      "ward_name": "Malleshwaram",
+      "corp_ward_number": 53,
+      "assembly_constituency": "Malleshwaram",
+      "city_corporation": "Bengaluru West City Corporation"
+    },
+    {
+      "sl_no": 245,
+      "ward_name": "Subedarpalya",
+      "corp_ward_number": 54,
+      "assembly_constituency": "Malleshwaram",
+      "city_corporation": "Bengaluru West City Corporation"
+    },
+    {
+      "sl_no": 246,
+      "ward_name": "Subramanyanagara",
+      "corp_ward_number": 55,
+      "assembly_constituency": "Malleshwaram",
+      "city_corporation": "Bengaluru West City Corporation"
+    },
+    {
+      "sl_no": 247,
+      "ward_name": "Gayathri Nagara",
+      "corp_ward_number": 56,
+      "assembly_constituency": "Malleshwaram",
+      "city_corporation": "Bengaluru West City Corporation"
+    },
+    {
+      "sl_no": 248,
+      "ward_name": "Kuvempu Ward",
+      "corp_ward_number": 57,
+      "assembly_constituency": "Malleshwaram",
+      "city_corporation": "Bengaluru West City Corporation"
+    },
+    {
+      "sl_no": 249,
+      "ward_name": "Yediyuru",
+      "corp_ward_number": 105,
+      "assembly_constituency": "Padmanabanagar",
+      "city_corporation": "Bengaluru West City Corporation"
+    },
+    {
+      "sl_no": 250,
+      "ward_name": "Devagiri Temple Ward",
+      "corp_ward_number": 106,
+      "assembly_constituency": "Padmanabanagar",
+      "city_corporation": "Bengaluru West City Corporation"
+    },
+    {
+      "sl_no": 251,
+      "ward_name": "Dharmagiri Ward",
+      "corp_ward_number": 107,
+      "assembly_constituency": "Padmanabanagar",
+      "city_corporation": "Bengaluru West City Corporation"
+    },
+    {
+      "sl_no": 252,
+      "ward_name": "Ganesh Mandira Ward",
+      "corp_ward_number": 108,
+      "assembly_constituency": "Padmanabanagar",
+      "city_corporation": "Bengaluru West City Corporation"
+    },
+    {
+      "sl_no": 253,
+      "ward_name": "Kamakya Layout",
+      "corp_ward_number": 109,
+      "assembly_constituency": "Padmanabanagar",
+      "city_corporation": "Bengaluru West City Corporation"
+    },
+    {
+      "sl_no": 254,
+      "ward_name": "Chikkalasandra",
+      "corp_ward_number": 110,
+      "assembly_constituency": "Padmanabanagar",
+      "city_corporation": "Bengaluru West City Corporation"
+    },
+    {
+      "sl_no": 255,
+      "ward_name": "Ittamadu",
+      "corp_ward_number": 111,
+      "assembly_constituency": "Padmanabanagar",
+      "city_corporation": "Bengaluru West City Corporation"
+    },
+    {
+      "sl_no": 256,
+      "ward_name": "Hosakerehalli",
+      "corp_ward_number": 112,
+      "assembly_constituency": "Padmanabanagar",
+      "city_corporation": "Bengaluru West City Corporation"
+    },
+    {
+      "sl_no": 257,
+      "ward_name": "Padmanabhanagara",
+      "corp_ward_number": 1,
+      "assembly_constituency": "Padmanabanagar",
+      "city_corporation": "Bengaluru South City Corporation"
+    },
+    {
+      "sl_no": 258,
+      "ward_name": "Kadirenahalli",
+      "corp_ward_number": 2,
+      "assembly_constituency": "Padmanabanagar",
+      "city_corporation": "Bengaluru South City Corporation"
+    },
+    {
+      "sl_no": 259,
+      "ward_name": "Kumaraswamy Layout",
+      "corp_ward_number": 3,
+      "assembly_constituency": "Padmanabanagar",
+      "city_corporation": "Bengaluru South City Corporation"
+    },
+    {
+      "sl_no": 260,
+      "ward_name": "Banashankari Temple Ward",
+      "corp_ward_number": 4,
+      "assembly_constituency": "Padmanabanagar",
+      "city_corporation": "Bengaluru South City Corporation"
+    },
+    {
+      "sl_no": 261,
+      "ward_name": "Kane Muneshwara Ward",
+      "corp_ward_number": 5,
+      "assembly_constituency": "Padmanabanagar",
+      "city_corporation": "Bengaluru South City Corporation"
+    },
+    {
+      "sl_no": 262,
+      "ward_name": "Gowdanapalya",
+      "corp_ward_number": 6,
+      "assembly_constituency": "Padmanabanagar",
+      "city_corporation": "Bengaluru South City Corporation"
+    },
+    {
+      "sl_no": 263,
+      "ward_name": "Shampura",
+      "corp_ward_number": 38,
+      "assembly_constituency": "Pulakeshinagar",
+      "city_corporation": "Bengaluru North City Corporation"
+    },
+    {
+      "sl_no": 264,
+      "ward_name": "Kaval Byrasandra",
+      "corp_ward_number": 39,
+      "assembly_constituency": "Pulakeshinagar",
+      "city_corporation": "Bengaluru North City Corporation"
+    },
+    {
+      "sl_no": 265,
+      "ward_name": "Shakthi Nagar",
+      "corp_ward_number": 40,
+      "assembly_constituency": "Pulakeshinagar",
+      "city_corporation": "Bengaluru North City Corporation"
+    },
+    {
+      "sl_no": 266,
+      "ward_name": "Periyar Nagar",
+      "corp_ward_number": 41,
+      "assembly_constituency": "Pulakeshinagar",
+      "city_corporation": "Bengaluru North City Corporation"
+    },
+    {
+      "sl_no": 267,
+      "ward_name": "Aruna Asif Ali Ward",
+      "corp_ward_number": 42,
+      "assembly_constituency": "Pulakeshinagar",
+      "city_corporation": "Bengaluru North City Corporation"
+    },
+    {
+      "sl_no": 268,
+      "ward_name": "Varalakshmi Nagar",
+      "corp_ward_number": 43,
+      "assembly_constituency": "Pulakeshinagar",
+      "city_corporation": "Bengaluru North City Corporation"
+    },
+    {
+      "sl_no": 269,
+      "ward_name": "Doddanna Nagar",
+      "corp_ward_number": 44,
+      "assembly_constituency": "Pulakeshinagar",
+      "city_corporation": "Bengaluru North City Corporation"
+    },
+    {
+      "sl_no": 270,
+      "ward_name": "Kushal Nagar",
+      "corp_ward_number": 45,
+      "assembly_constituency": "Pulakeshinagar",
+      "city_corporation": "Bengaluru North City Corporation"
+    },
+    {
+      "sl_no": 271,
+      "ward_name": "Sagayapuram",
+      "corp_ward_number": 46,
+      "assembly_constituency": "Pulakeshinagar",
+      "city_corporation": "Bengaluru North City Corporation"
+    },
+    {
+      "sl_no": 272,
+      "ward_name": "Pulakeshi Nagar",
+      "corp_ward_number": 47,
+      "assembly_constituency": "Pulakeshinagar",
+      "city_corporation": "Bengaluru North City Corporation"
+    },
+    {
+      "sl_no": 273,
+      "ward_name": "S.K Garden",
+      "corp_ward_number": 48,
+      "assembly_constituency": "Pulakeshinagar",
+      "city_corporation": "Bengaluru North City Corporation"
+    },
+    {
+      "sl_no": 274,
+      "ward_name": "Dayanand Nagara",
+      "corp_ward_number": 58,
+      "assembly_constituency": "Rajajinagar",
+      "city_corporation": "Bengaluru West City Corporation"
+    },
+    {
+      "sl_no": 275,
+      "ward_name": "Bandi Reddy Circle Ward",
+      "corp_ward_number": 59,
+      "assembly_constituency": "Rajajinagar",
+      "city_corporation": "Bengaluru West City Corporation"
+    },
+    {
+      "sl_no": 276,
+      "ward_name": "Prakash Nagara",
+      "corp_ward_number": 60,
+      "assembly_constituency": "Rajajinagar",
+      "city_corporation": "Bengaluru West City Corporation"
+    },
+    {
+      "sl_no": 277,
+      "ward_name": "Da.Ra. Bendre Ward",
+      "corp_ward_number": 61,
+      "assembly_constituency": "Rajajinagar",
+      "city_corporation": "Bengaluru West City Corporation"
+    },
+    {
+      "sl_no": 278,
+      "ward_name": "Rama Mandira",
+      "corp_ward_number": 62,
+      "assembly_constituency": "Rajajinagar",
+      "city_corporation": "Bengaluru West City Corporation"
+    },
+    {
+      "sl_no": 279,
+      "ward_name": "Rajajinagara",
+      "corp_ward_number": 63,
+      "assembly_constituency": "Rajajinagar",
+      "city_corporation": "Bengaluru West City Corporation"
+    },
+    {
+      "sl_no": 280,
+      "ward_name": "Shivanagara",
+      "corp_ward_number": 64,
+      "assembly_constituency": "Rajajinagar",
+      "city_corporation": "Bengaluru West City Corporation"
+    },
+    {
+      "sl_no": 281,
+      "ward_name": "Manjunath Nagara",
+      "corp_ward_number": 65,
+      "assembly_constituency": "Rajajinagar",
+      "city_corporation": "Bengaluru West City Corporation"
+    },
+    {
+      "sl_no": 282,
+      "ward_name": "Sane Guruvana Halli",
+      "corp_ward_number": 66,
+      "assembly_constituency": "Rajajinagar",
+      "city_corporation": "Bengaluru West City Corporation"
+    },
+    {
+      "sl_no": 283,
+      "ward_name": "Basaveshwara Nagara",
+      "corp_ward_number": 67,
+      "assembly_constituency": "Rajajinagar",
+      "city_corporation": "Bengaluru West City Corporation"
+    },
+    {
+      "sl_no": 284,
+      "ward_name": "Kamakshipalya",
+      "corp_ward_number": 68,
+      "assembly_constituency": "Rajajinagar",
+      "city_corporation": "Bengaluru West City Corporation"
+    },
+    {
+      "sl_no": 285,
+      "ward_name": "Bangarappa Nagara",
+      "corp_ward_number": 22,
+      "assembly_constituency": "Rajarajeshwarinagar",
+      "city_corporation": "Bengaluru West City Corporation"
+    },
+    {
+      "sl_no": 286,
+      "ward_name": "Rajarajeshwari Nagara",
+      "corp_ward_number": 23,
+      "assembly_constituency": "Rajarajeshwarinagar",
+      "city_corporation": "Bengaluru West City Corporation"
+    },
+    {
+      "sl_no": 287,
+      "ward_name": "Jnana Bharathi Ward",
+      "corp_ward_number": 24,
+      "assembly_constituency": "Rajarajeshwarinagar",
+      "city_corporation": "Bengaluru West City Corporation"
+    },
+    {
+      "sl_no": 288,
+      "ward_name": "Vinayaka Layout",
+      "corp_ward_number": 25,
+      "assembly_constituency": "Rajarajeshwarinagar",
+      "city_corporation": "Bengaluru West City Corporation"
+    },
+    {
+      "sl_no": 289,
+      "ward_name": "Mallathahalli",
+      "corp_ward_number": 26,
+      "assembly_constituency": "Rajarajeshwarinagar",
+      "city_corporation": "Bengaluru West City Corporation"
+    },
+    {
+      "sl_no": 290,
+      "ward_name": "Srigandada Kaval",
+      "corp_ward_number": 27,
+      "assembly_constituency": "Rajarajeshwarinagar",
+      "city_corporation": "Bengaluru West City Corporation"
+    },
+    {
+      "sl_no": 291,
+      "ward_name": "Kottegepalya",
+      "corp_ward_number": 28,
+      "assembly_constituency": "Rajarajeshwarinagar",
+      "city_corporation": "Bengaluru West City Corporation"
+    },
+    {
+      "sl_no": 292,
+      "ward_name": "Chowdeshwari Nagar",
+      "corp_ward_number": 29,
+      "assembly_constituency": "Rajarajeshwarinagar",
+      "city_corporation": "Bengaluru West City Corporation"
+    },
+    {
+      "sl_no": 293,
+      "ward_name": "Kempegowda Layout",
+      "corp_ward_number": 30,
+      "assembly_constituency": "Rajarajeshwarinagar",
+      "city_corporation": "Bengaluru West City Corporation"
+    },
+    {
+      "sl_no": 294,
+      "ward_name": "Freedom Fighter Ward",
+      "corp_ward_number": 31,
+      "assembly_constituency": "Rajarajeshwarinagar",
+      "city_corporation": "Bengaluru West City Corporation"
+    },
+    {
+      "sl_no": 295,
+      "ward_name": "Laggere",
+      "corp_ward_number": 32,
+      "assembly_constituency": "Rajarajeshwarinagar",
+      "city_corporation": "Bengaluru West City Corporation"
+    },
+    {
+      "sl_no": 296,
+      "ward_name": "Lakshmi Devi Nagar",
+      "corp_ward_number": 33,
+      "assembly_constituency": "Rajarajeshwarinagar",
+      "city_corporation": "Bengaluru West City Corporation"
+    },
+    {
+      "sl_no": 297,
+      "ward_name": "Peenya",
+      "corp_ward_number": 34,
+      "assembly_constituency": "Rajarajeshwarinagar",
+      "city_corporation": "Bengaluru West City Corporation"
+    },
+    {
+      "sl_no": 298,
+      "ward_name": "Goraguntepalya",
+      "corp_ward_number": 35,
+      "assembly_constituency": "Rajarajeshwarinagar",
+      "city_corporation": "Bengaluru West City Corporation"
+    },
+    {
+      "sl_no": 299,
+      "ward_name": "Jalahalli",
+      "corp_ward_number": 60,
+      "assembly_constituency": "Rajarajeshwarinagar",
+      "city_corporation": "Bengaluru North City Corporation"
+    },
+    {
+      "sl_no": 300,
+      "ward_name": "HMT Ward",
+      "corp_ward_number": 61,
+      "assembly_constituency": "Rajarajeshwarinagar",
+      "city_corporation": "Bengaluru North City Corporation"
+    },
+    {
+      "sl_no": 301,
+      "ward_name": "Brundavana Nagara",
+      "corp_ward_number": 62,
+      "assembly_constituency": "Rajarajeshwarinagar",
+      "city_corporation": "Bengaluru North City Corporation"
+    },
+    {
+      "sl_no": 302,
+      "ward_name": "J.P Park",
+      "corp_ward_number": 63,
+      "assembly_constituency": "Rajarajeshwarinagar",
+      "city_corporation": "Bengaluru North City Corporation"
+    },
+    {
+      "sl_no": 303,
+      "ward_name": "Yeshwanthpura",
+      "corp_ward_number": 64,
+      "assembly_constituency": "Rajarajeshwarinagar",
+      "city_corporation": "Bengaluru North City Corporation"
+    },
+    {
+      "sl_no": 304,
+      "ward_name": "Nagavara",
+      "corp_ward_number": 22,
+      "assembly_constituency": "Sarvagnanagar",
+      "city_corporation": "Bengaluru North City Corporation"
+    },
+    {
+      "sl_no": 305,
+      "ward_name": "Hennur",
+      "corp_ward_number": 23,
+      "assembly_constituency": "Sarvagnanagar",
+      "city_corporation": "Bengaluru North City Corporation"
+    },
+    {
+      "sl_no": 306,
+      "ward_name": "HBR Layout",
+      "corp_ward_number": 24,
+      "assembly_constituency": "Sarvagnanagar",
+      "city_corporation": "Bengaluru North City Corporation"
+    },
+    {
+      "sl_no": 307,
+      "ward_name": "Govindapura",
+      "corp_ward_number": 25,
+      "assembly_constituency": "Sarvagnanagar",
+      "city_corporation": "Bengaluru North City Corporation"
+    },
+    {
+      "sl_no": 308,
+      "ward_name": "Samadhana Nagar",
+      "corp_ward_number": 26,
+      "assembly_constituency": "Sarvagnanagar",
+      "city_corporation": "Bengaluru North City Corporation"
+    },
+    {
+      "sl_no": 309,
+      "ward_name": "K.G. Halli",
+      "corp_ward_number": 27,
+      "assembly_constituency": "Sarvagnanagar",
+      "city_corporation": "Bengaluru North City Corporation"
+    },
+    {
+      "sl_no": 310,
+      "ward_name": "Venkateshpuram",
+      "corp_ward_number": 28,
+      "assembly_constituency": "Sarvagnanagar",
+      "city_corporation": "Bengaluru North City Corporation"
+    },
+    {
+      "sl_no": 311,
+      "ward_name": "Lingarajapura",
+      "corp_ward_number": 29,
+      "assembly_constituency": "Sarvagnanagar",
+      "city_corporation": "Bengaluru North City Corporation"
+    },
+    {
+      "sl_no": 312,
+      "ward_name": "Kacharkanahalli",
+      "corp_ward_number": 30,
+      "assembly_constituency": "Sarvagnanagar",
+      "city_corporation": "Bengaluru North City Corporation"
+    },
+    {
+      "sl_no": 313,
+      "ward_name": "Kalyanagar",
+      "corp_ward_number": 31,
+      "assembly_constituency": "Sarvagnanagar",
+      "city_corporation": "Bengaluru North City Corporation"
+    },
+    {
+      "sl_no": 314,
+      "ward_name": "Banaswadi",
+      "corp_ward_number": 32,
+      "assembly_constituency": "Sarvagnanagar",
+      "city_corporation": "Bengaluru North City Corporation"
+    },
+    {
+      "sl_no": 315,
+      "ward_name": "HRBR Layout",
+      "corp_ward_number": 33,
+      "assembly_constituency": "Sarvagnanagar",
+      "city_corporation": "Bengaluru North City Corporation"
+    },
+    {
+      "sl_no": 316,
+      "ward_name": "Subbayanapalya",
+      "corp_ward_number": 34,
+      "assembly_constituency": "Sarvagnanagar",
+      "city_corporation": "Bengaluru North City Corporation"
+    },
+    {
+      "sl_no": 317,
+      "ward_name": "Kammanahalli",
+      "corp_ward_number": 35,
+      "assembly_constituency": "Sarvagnanagar",
+      "city_corporation": "Bengaluru North City Corporation"
+    },
+    {
+      "sl_no": 318,
+      "ward_name": "Maruthi Seva Nagara",
+      "corp_ward_number": 36,
+      "assembly_constituency": "Sarvagnanagar",
+      "city_corporation": "Bengaluru North City Corporation"
+    },
+    {
+      "sl_no": 319,
+      "ward_name": "Jeevanahalli",
+      "corp_ward_number": 37,
+      "assembly_constituency": "Sarvagnanagar",
+      "city_corporation": "Bengaluru North City Corporation"
+    },
+    {
+      "sl_no": 320,
+      "ward_name": "Domlur",
+      "corp_ward_number": 22,
+      "assembly_constituency": "Shanthinagar",
+      "city_corporation": "Bengaluru Central City Corporation"
+    },
+    {
+      "sl_no": 321,
+      "ward_name": "Jogupalya",
+      "corp_ward_number": 23,
+      "assembly_constituency": "Shanthinagar",
+      "city_corporation": "Bengaluru Central City Corporation"
+    },
+    {
+      "sl_no": 322,
+      "ward_name": "Agaram",
+      "corp_ward_number": 24,
+      "assembly_constituency": "Shanthinagar",
+      "city_corporation": "Bengaluru Central City Corporation"
+    },
+    {
+      "sl_no": 323,
+      "ward_name": "Ashokanagar",
+      "corp_ward_number": 25,
+      "assembly_constituency": "Shanthinagar",
+      "city_corporation": "Bengaluru Central City Corporation"
+    },
+    {
+      "sl_no": 324,
+      "ward_name": "Vannarpet",
+      "corp_ward_number": 26,
+      "assembly_constituency": "Shanthinagar",
+      "city_corporation": "Bengaluru Central City Corporation"
+    },
+    {
+      "sl_no": 325,
+      "ward_name": "Ambedkarnagar",
+      "corp_ward_number": 27,
+      "assembly_constituency": "Shanthinagar",
+      "city_corporation": "Bengaluru Central City Corporation"
+    },
+    {
+      "sl_no": 326,
+      "ward_name": "Neelasandra",
+      "corp_ward_number": 28,
+      "assembly_constituency": "Shanthinagar",
+      "city_corporation": "Bengaluru Central City Corporation"
+    },
+    {
+      "sl_no": 327,
+      "ward_name": "Austin Town",
+      "corp_ward_number": 29,
+      "assembly_constituency": "Shanthinagar",
+      "city_corporation": "Bengaluru Central City Corporation"
+    },
+    {
+      "sl_no": 328,
+      "ward_name": "Vinayakanagar",
+      "corp_ward_number": 30,
+      "assembly_constituency": "Shanthinagar",
+      "city_corporation": "Bengaluru Central City Corporation"
+    },
+    {
+      "sl_no": 329,
+      "ward_name": "Shanthinagar",
+      "corp_ward_number": 31,
+      "assembly_constituency": "Shanthinagar",
+      "city_corporation": "Bengaluru Central City Corporation"
+    },
+    {
+      "sl_no": 330,
+      "ward_name": "Ramaswamy Palya",
+      "corp_ward_number": 1,
+      "assembly_constituency": "Shivajinagar",
+      "city_corporation": "Bengaluru Central City Corporation"
+    },
+    {
+      "sl_no": 331,
+      "ward_name": "Jayamahal",
+      "corp_ward_number": 2,
+      "assembly_constituency": "Shivajinagar",
+      "city_corporation": "Bengaluru Central City Corporation"
+    },
+    {
+      "sl_no": 332,
+      "ward_name": "Vasanth Nagar",
+      "corp_ward_number": 3,
+      "assembly_constituency": "Shivajinagar",
+      "city_corporation": "Bengaluru Central City Corporation"
+    },
+    {
+      "sl_no": 333,
+      "ward_name": "Sampangirama Nagar",
+      "corp_ward_number": 4,
+      "assembly_constituency": "Shivajinagar",
+      "city_corporation": "Bengaluru Central City Corporation"
+    },
+    {
+      "sl_no": 334,
+      "ward_name": "Shivajinagar",
+      "corp_ward_number": 5,
+      "assembly_constituency": "Shivajinagar",
+      "city_corporation": "Bengaluru Central City Corporation"
+    },
+    {
+      "sl_no": 335,
+      "ward_name": "Bharathi Nagar",
+      "corp_ward_number": 6,
+      "assembly_constituency": "Shivajinagar",
+      "city_corporation": "Bengaluru Central City Corporation"
+    },
+    {
+      "sl_no": 336,
+      "ward_name": "K Kamaraj Ward",
+      "corp_ward_number": 7,
+      "assembly_constituency": "Shivajinagar",
+      "city_corporation": "Bengaluru Central City Corporation"
+    },
+    {
+      "sl_no": 337,
+      "ward_name": "Halasuru",
+      "corp_ward_number": 8,
+      "assembly_constituency": "Shivajinagar",
+      "city_corporation": "Bengaluru Central City Corporation"
+    },
+    {
+      "sl_no": 338,
+      "ward_name": "Attiguppe",
+      "corp_ward_number": 82,
+      "assembly_constituency": "Vijayanagar",
+      "city_corporation": "Bengaluru West City Corporation"
+    },
+    {
+      "sl_no": 339,
+      "ward_name": "Hampi Nagar",
+      "corp_ward_number": 83,
+      "assembly_constituency": "Vijayanagar",
+      "city_corporation": "Bengaluru West City Corporation"
+    },
+    {
+      "sl_no": 340,
+      "ward_name": "Hosahalli",
+      "corp_ward_number": 84,
+      "assembly_constituency": "Vijayanagar",
+      "city_corporation": "Bengaluru West City Corporation"
+    },
+    {
+      "sl_no": 341,
+      "ward_name": "Adi Chunchanagiri Ward",
+      "corp_ward_number": 85,
+      "assembly_constituency": "Vijayanagar",
+      "city_corporation": "Bengaluru West City Corporation"
+    },
+    {
+      "sl_no": 342,
+      "ward_name": "Vidyaranyanagara",
+      "corp_ward_number": 86,
+      "assembly_constituency": "Vijayanagar",
+      "city_corporation": "Bengaluru West City Corporation"
+    },
+    {
+      "sl_no": 343,
+      "ward_name": "K.P Agrahara",
+      "corp_ward_number": 87,
+      "assembly_constituency": "Vijayanagar",
+      "city_corporation": "Bengaluru West City Corporation"
+    },
+    {
+      "sl_no": 344,
+      "ward_name": "Sangolli Rayanna Ward",
+      "corp_ward_number": 88,
+      "assembly_constituency": "Vijayanagar",
+      "city_corporation": "Bengaluru West City Corporation"
+    },
+    {
+      "sl_no": 345,
+      "ward_name": "Bapuji Nagara",
+      "corp_ward_number": 89,
+      "assembly_constituency": "Vijayanagar",
+      "city_corporation": "Bengaluru West City Corporation"
+    },
+    {
+      "sl_no": 346,
+      "ward_name": "Krishnadevaraya Ward",
+      "corp_ward_number": 90,
+      "assembly_constituency": "Vijayanagar",
+      "city_corporation": "Bengaluru West City Corporation"
+    },
+    {
+      "sl_no": 347,
+      "ward_name": "Gali Anjaneya Temple Ward",
+      "corp_ward_number": 91,
+      "assembly_constituency": "Vijayanagar",
+      "city_corporation": "Bengaluru West City Corporation"
+    },
+    {
+      "sl_no": 348,
+      "ward_name": "Muneshwara Block",
+      "corp_ward_number": 92,
+      "assembly_constituency": "Vijayanagar",
+      "city_corporation": "Bengaluru West City Corporation"
+    },
+    {
+      "sl_no": 349,
+      "ward_name": "Avalahalli",
+      "corp_ward_number": 93,
+      "assembly_constituency": "Vijayanagar",
+      "city_corporation": "Bengaluru West City Corporation"
+    },
+    {
+      "sl_no": 350,
+      "ward_name": "Deepanjali Nagara",
+      "corp_ward_number": 94,
+      "assembly_constituency": "Vijayanagar",
+      "city_corporation": "Bengaluru West City Corporation"
+    },
+    {
+      "sl_no": 351,
+      "ward_name": "Raja Kempegowda Ward",
+      "corp_ward_number": 1,
+      "assembly_constituency": "Yelahanka",
+      "city_corporation": "Bengaluru North City Corporation"
+    },
+    {
+      "sl_no": 352,
+      "ward_name": "Akash Ward",
+      "corp_ward_number": 2,
+      "assembly_constituency": "Yelahanka",
+      "city_corporation": "Bengaluru North City Corporation"
+    },
+    {
+      "sl_no": 353,
+      "ward_name": "Yelahanka Old Town",
+      "corp_ward_number": 3,
+      "assembly_constituency": "Yelahanka",
+      "city_corporation": "Bengaluru North City Corporation"
+    },
+    {
+      "sl_no": 354,
+      "ward_name": "Nayanga Badavane",
+      "corp_ward_number": 4,
+      "assembly_constituency": "Yelahanka",
+      "city_corporation": "Bengaluru North City Corporation"
+    },
+    {
+      "sl_no": 355,
+      "ward_name": "Yelahanka Satellite Town",
+      "corp_ward_number": 5,
+      "assembly_constituency": "Yelahanka",
+      "city_corporation": "Bengaluru North City Corporation"
+    },
+    {
+      "sl_no": 356,
+      "ward_name": "Doddabettahalli",
+      "corp_ward_number": 6,
+      "assembly_constituency": "Yelahanka",
+      "city_corporation": "Bengaluru North City Corporation"
+    },
+    {
+      "sl_no": 357,
+      "ward_name": "Attur",
+      "corp_ward_number": 7,
+      "assembly_constituency": "Yelahanka",
+      "city_corporation": "Bengaluru North City Corporation"
+    },
+    {
+      "sl_no": 358,
+      "ward_name": "Dodda Bidarakallu",
+      "corp_ward_number": 11,
+      "assembly_constituency": "Yeshwanthapura",
+      "city_corporation": "Bengaluru West City Corporation"
+    },
+    {
+      "sl_no": 359,
+      "ward_name": "Andrahalli",
+      "corp_ward_number": 12,
+      "assembly_constituency": "Yeshwanthapura",
+      "city_corporation": "Bengaluru West City Corporation"
+    },
+    {
+      "sl_no": 360,
+      "ward_name": "Nada Prabhu Kempegowda Nagara",
+      "corp_ward_number": 13,
+      "assembly_constituency": "Yeshwanthapura",
+      "city_corporation": "Bengaluru West City Corporation"
+    },
+    {
+      "sl_no": 361,
+      "ward_name": "Herohalli",
+      "corp_ward_number": 14,
+      "assembly_constituency": "Yeshwanthapura",
+      "city_corporation": "Bengaluru West City Corporation"
+    },
+    {
+      "sl_no": 362,
+      "ward_name": "Byadarahalli",
+      "corp_ward_number": 15,
+      "assembly_constituency": "Yeshwanthapura",
+      "city_corporation": "Bengaluru West City Corporation"
+    },
+    {
+      "sl_no": 363,
+      "ward_name": "Ullal",
+      "corp_ward_number": 16,
+      "assembly_constituency": "Yeshwanthapura",
+      "city_corporation": "Bengaluru West City Corporation"
+    },
+    {
+      "sl_no": 364,
+      "ward_name": "Nagadevanahalli",
+      "corp_ward_number": 17,
+      "assembly_constituency": "Yeshwanthapura",
+      "city_corporation": "Bengaluru West City Corporation"
+    },
+    {
+      "sl_no": 365,
+      "ward_name": "Kengal Hanumanthaiah West",
+      "corp_ward_number": 18,
+      "assembly_constituency": "Yeshwanthapura",
+      "city_corporation": "Bengaluru West City Corporation"
+    },
+    {
+      "sl_no": 366,
+      "ward_name": "Kengeri",
+      "corp_ward_number": 19,
+      "assembly_constituency": "Yeshwanthapura",
+      "city_corporation": "Bengaluru West City Corporation"
+    },
+    {
+      "sl_no": 367,
+      "ward_name": "Hemmigepura",
+      "corp_ward_number": 20,
+      "assembly_constituency": "Yeshwanthapura",
+      "city_corporation": "Bengaluru West City Corporation"
+    },
+    {
+      "sl_no": 368,
+      "ward_name": "Mylasandra",
+      "corp_ward_number": 21,
+      "assembly_constituency": "Yeshwanthapura",
+      "city_corporation": "Bengaluru West City Corporation"
+    },
+    {
+      "sl_no": 369,
+      "ward_name": "Talaghattapura",
+      "corp_ward_number": 52,
+      "assembly_constituency": "Yeshwanthapura",
+      "city_corporation": "Bengaluru South City Corporation"
+    }
+  ]
+}

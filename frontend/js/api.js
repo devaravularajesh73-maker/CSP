@@ -168,6 +168,8 @@ const API = {
         let finalLanguage = language || ((typeof I18N !== "undefined" && I18N.getLanguage) ? I18N.getLanguage() : "en");
         let finalImageBase64 = imageBase64;
         let finalPreferredModel = modelPref;
+        let finalLatitude = null;
+        let finalLongitude = null;
 
         if (typeof param === "object" && param !== null) {
             message = param.message || "";
@@ -175,6 +177,8 @@ const API = {
             finalLanguage = param.language || finalLanguage;
             finalImageBase64 = param.imageBase64 || param.image_base64 || finalImageBase64;
             finalPreferredModel = param.preferredModel || param.preferred_model || finalPreferredModel;
+            if (param.latitude !== undefined && param.latitude !== null) finalLatitude = parseFloat(param.latitude);
+            if (param.longitude !== undefined && param.longitude !== null) finalLongitude = parseFloat(param.longitude);
         } else {
             message = typeof param === "string" ? param : "";
         }
@@ -186,13 +190,77 @@ const API = {
                 session_id: finalSessionId,
                 language: finalLanguage,
                 image_base64: finalImageBase64,
-                preferred_model: finalPreferredModel
+                preferred_model: finalPreferredModel,
+                latitude: finalLatitude,
+                longitude: finalLongitude
             })
         });
     },
 
     async getAIModels() {
         return this.request("/api/ai/models");
+    },
+
+    async transcribeVoice(wavBlob, language = "en") {
+        const formData = new FormData();
+        formData.append("file", wavBlob, "voice_input.wav");
+        formData.append("language", language || "en");
+        return this.request("/api/ai/transcribe", {
+            method: "POST",
+            body: formData
+        });
+    },
+
+    async synthesizeTTS(text, language = null) {
+        const res = await fetch(`${CONFIG.API_BASE_URL}/api/ai/tts`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ text, language })
+        });
+        if (!res.ok) throw new Error("TTS unavailable");
+        return res.blob();
+    },
+
+    async reverseWard(lat, lng) {
+        return this.request(`/api/ai/reverse-ward?lat=${encodeURIComponent(lat)}&lng=${encodeURIComponent(lng)}`);
+    },
+
+    async geolocateFallback() {
+        return this.request("/api/ai/geolocate");
+    },
+
+    async getWardsDirectory(query = "", includeGba = true) {
+        const qs = new URLSearchParams();
+        if (query) qs.append("q", query);
+        if (includeGba) qs.append("include_gba", "true");
+        return this.request(`/api/ai/wards-directory${qs.toString() ? '?' + qs.toString() : ''}`);
+    },
+
+    async getBoundaryGeoJSON(layer = "zones", corporation = "") {
+        const qs = corporation ? `?corporation=${encodeURIComponent(corporation)}` : "";
+        return this.request(`/api/ai/geojson/${encodeURIComponent(layer)}${qs}`);
+    },
+
+    async geocodeSearch(q) {
+        return this.request(`/api/ai/geocode-search?q=${encodeURIComponent(q)}`);
+    },
+
+    async calculateRoute(startLat, startLng, endLat, endLng) {
+        return this.request(`/api/ai/route?start_lat=${encodeURIComponent(startLat)}&start_lng=${encodeURIComponent(startLng)}&end_lat=${encodeURIComponent(endLat)}&end_lng=${encodeURIComponent(endLng)}`);
+    },
+
+    async confirmWorkerArrival(complaintId, latitude, longitude) {
+        return this.request(`/api/complaints/${complaintId}/arrive`, {
+            method: "POST",
+            body: JSON.stringify({ latitude, longitude, active: true })
+        });
+    },
+
+    async pingWorkerLocation(complaintId, payload) {
+        return this.request(`/api/complaints/${complaintId}/worker-location`, {
+            method: "POST",
+            body: JSON.stringify(payload)
+        });
     },
 
     // Complaints Endpoints
@@ -314,5 +382,62 @@ const API = {
 
     async trackComplaint(uid) {
         return this.request(`/api/public/track/${encodeURIComponent(uid)}`);
+    },
+
+    // Multilingual Translation Endpoints
+    async detectLanguage(text) {
+        return this.request("/api/translation/detect", {
+            method: "POST",
+            body: JSON.stringify({ text })
+        });
+    },
+
+    async translateText(text, targetLang, sourceLang = null, complaintId = null, entityType = null) {
+        return this.request("/api/translation/translate", {
+            method: "POST",
+            body: JSON.stringify({
+                text,
+                target_language: targetLang,
+                source_language: sourceLang,
+                complaint_id: complaintId,
+                entity_type: entityType
+            })
+        });
+    },
+
+    async getTranslatedComplaint(id, targetLang) {
+        return this.request(`/api/complaints/${id}/translate?target_language=${encodeURIComponent(targetLang)}`);
+    },
+
+    async postOfficerInstructions(id, instructions, language = null) {
+        return this.request(`/api/complaints/${id}/instructions`, {
+            method: "POST",
+            body: JSON.stringify({ instructions, language })
+        });
+    },
+
+    async postWorkerRemarks(id, remarks, language = null) {
+        return this.request(`/api/complaints/${id}/worker-remarks`, {
+            method: "POST",
+            body: JSON.stringify({ remarks, language })
+        });
+    },
+
+    async postCitizenFeedback(id, feedback, rating = 5, language = null) {
+        return this.request(`/api/complaints/${id}/citizen-feedback`, {
+            method: "POST",
+            body: JSON.stringify({ feedback, rating, language })
+        });
+    },
+
+    async updateUserPreferences(prefs) {
+        const res = await this.request("/api/auth/preferences", {
+            method: "PUT",
+            body: JSON.stringify(prefs)
+        });
+        if (res && res.user) {
+            this.setUser(res.user);
+        }
+        return res;
     }
 };

@@ -26,6 +26,8 @@ def create_complaint(data: dict, citizen_id: int) -> dict:
     priority = data.get("priority")
     lat = float(data.get("latitude") or 12.9716)
     lon = float(data.get("longitude") or 77.5946)
+    if not (-90.0 <= lat <= 90.0 and -180.0 <= lon <= 180.0):
+        raise ValueError("Invalid GPS coordinates provided.")
     ward_id = int(data.get("ward_id") or 1)
     address = data.get("address", "")
     landmark = data.get("landmark", "")
@@ -35,6 +37,24 @@ def create_complaint(data: dict, citizen_id: int) -> dict:
     exif_lat = data.get("exif_lat")
     exif_lng = data.get("exif_lng")
     safety_hazard = data.get("safety_hazard_details")
+    loc_accuracy = data.get("location_accuracy")
+    corp_name = data.get("corporation_name")
+    gba_ward_num = data.get("gba_ward_number")
+    muni_zone = data.get("municipal_zone")
+    loc_verified = 1 if data.get("location_verified") else 0
+
+    try:
+        from backend.app.services.spatial_locator import spatial_locator
+        poly = spatial_locator.locate_point(lat, lon)
+        if poly:
+            gw = poly.get("gba_ward") or {}
+            corp_name = corp_name or poly.get("gba_corporation")
+            muni_zone = muni_zone or gw.get("zone_name") or poly.get("gba_zone")
+            if not gba_ward_num and gw.get("ward_number") and str(gw.get("ward_number")).isdigit():
+                gba_ward_num = int(gw["ward_number"])
+            loc_verified = 1
+    except Exception:
+        pass
 
     # Run AI inference if not provided
     ai_result = predict_category(f"{title} {desc}")
@@ -55,6 +75,16 @@ def create_complaint(data: dict, citizen_id: int) -> dict:
     assigned_dept = routing["department_id"]
     assigned_worker = routing["suggested_worker_id"]
 
+    # Language detection and reference translation
+    from backend.app.services.translation_service import detect_language, translation_agent
+    det = detect_language(f"{title} {desc}")
+    src_lang = data.get("source_language") or det["language"]
+    ref_title = title
+    ref_desc = desc
+    if src_lang != "en":
+        ref_title = translation_agent._local_civic_translate(title, src_lang, "en") or title
+        ref_desc = translation_agent._local_civic_translate(desc, src_lang, "en") or desc
+
     uid = generate_complaint_uid()
 
     complaint_id = execute_insert("""
@@ -65,15 +95,19 @@ def create_complaint(data: dict, citizen_id: int) -> dict:
         address, landmark, ward_id, assigned_department_id,
         assigned_worker_id, canonical_complaint_id, upvotes,
         sla_due_at, pincode, locality, exif_lat, exif_lng, safety_hazard_details,
+        source_language, detected_language, reference_title_en, reference_description_en,
+        location_accuracy, location_timestamp, location_verified, corporation_name, gba_ward_number, municipal_zone,
         created_at, updated_at
-    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'Submitted', ?, ?, ?, ?, ?, ?, ?, ?, 1, ?, ?, ?, ?, ?, ?, datetime('now'), datetime('now'));
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'Submitted', ?, ?, ?, ?, ?, ?, ?, ?, 1, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, datetime('now'), ?, ?, ?, ?, datetime('now'), datetime('now'));
     """, (
         uid, citizen_id, title, desc, category,
         ai_cat, ai_conf, priority,
         ai_prio, lat, lon,
         address, landmark, ward_id, assigned_dept,
         assigned_worker, canonical_id, sla_due,
-        pincode, locality, exif_lat, exif_lng, safety_hazard
+        pincode, locality, exif_lat, exif_lng, safety_hazard,
+        src_lang, det["language"], ref_title, ref_desc,
+        loc_accuracy, loc_verified, corp_name, gba_ward_num, muni_zone
     ))
 
     # Log initial status history

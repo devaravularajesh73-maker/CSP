@@ -11,9 +11,13 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Kannada:wght@400;500;600;700&display=swap"
         rel="stylesheet">
-    <!-- Leaflet CSS -->
+    <!-- Leaflet CSS + MarkerCluster -->
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" />
+    <link rel="icon" type="image/png" href="assets/project-emblem.png">
+    <link rel="stylesheet" href="css/styles.css?v=20261206m">
+    <link rel="stylesheet" href="css/premium-smartcity.css?v=20261206m">
     <!-- jsPDF for Client-Side Grievance Certificate & Report PDF Generation -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 </head>
@@ -39,7 +43,7 @@
         <div class="nav-container">
             <div class="brand">
                 <a href="index.html" style="display:flex; align-items:center; gap:0.85rem; text-decoration:none;">
-                    <div class="brand-logo">CX</div>
+                    <img src="assets/project-logo.png" alt="Community Complaint Management System" class="civix-project-logo-img">
                     <div class="brand-text">
                         <h1 data-i18n="appName">CIVIX.AI</h1>
                         <span id="userRoleBadge" style="font-weight:700; color:var(--color-espresso);">Loading...</span>
@@ -72,6 +76,9 @@
 
                 <!-- Comprehensive 24-Language Indian Selector -->
                 <div id="portalLangSelectContainer"></div>
+
+                <button type="button" id="scThemeToggleBtn" class="sc-theme-toggle-btn" onclick="SmartCityUI.toggleTheme()"
+                    title="Switch Light / Dark Mode">🌙 Dark Mode</button>
 
                 <button class="btn btn-sm btn-secondary" onclick="handleLogout()" data-i18n="navLogout">Sign
                     Out</button>
@@ -111,6 +118,25 @@
                     <button class="btn btn-accent" onclick="showView('citizen-new')">
                         ➕ <span data-i18n="tabNewComplaint">Report New Grievance</span>
                     </button>
+                </div>
+
+                <!-- Smart City Citizen Enhancements Host -->
+                <div id="citizenSmartPanelHost"></div>
+
+                <!-- Citizen Dashboard: Donut Graph + Bar Graph (GPS Map lives in Interactive Ward Map) -->
+                <div class="civic-dashboard-visuals-2col" style="margin-bottom:1.5rem;">
+                    <div class="card civic-visual-card">
+                        <div class="civic-visual-header">
+                            <h4>🍩 Status Breakdown (Donut Graph)</h4>
+                        </div>
+                        <div id="citizenStatusDonut" class="civic-chart-box"></div>
+                    </div>
+                    <div class="card civic-visual-card">
+                        <div class="civic-visual-header">
+                            <h4>📊 Category Distribution (Bar Graph)</h4>
+                        </div>
+                        <div id="citizenCategoryBar" class="civic-chart-box"></div>
+                    </div>
                 </div>
 
                 <div class="card">
@@ -273,15 +299,42 @@
                             </div>
                             <div class="form-group" style="grid-column: 1 / -1;">
                                 <div style="display:flex; justify-content:space-between; align-items:center;">
-                                    <label class="form-label" data-i18n="fieldDesc">Detailed Description (English,
+                                    <label class="form-label" data-i18n="fieldDesc" style="margin-bottom:0;">Detailed
+                                        Description (English,
                                         ಕನ್ನಡ, or any Indian language)</label>
-                                    <span id="descCharCount" style="font-size:0.75rem; color:var(--color-mocha);">0 /
-                                        500 characters</span>
+                                    <div style="display:flex; align-items:center; gap:0.5rem;">
+                                        <button type="button" class="voice-mic-btn" id="descVoiceMicBtn"
+                                            onclick="toggleFormVoiceRecording()"
+                                            title="Speak grievance in your native language (ಕನ್ನಡ, हिन्दी, English, etc.)">🎤</button>
+                                        <span id="descCharCount" style="font-size:0.75rem; color:var(--color-mocha);">0
+                                            / 500 characters</span>
+                                    </div>
+                                </div>
+                                <div
+                                    style="display:flex; align-items:center; justify-content:space-between; margin-top:4px; margin-bottom:6px;">
+                                    <div id="formDetectedLangBadge" class="trans-badge detected" style="display:none;">
+                                        🌐 <span id="formDetectedLangText">Auto-Detecting Language...</span>
+                                    </div>
+                                    <div style="font-size:0.75rem; color:var(--color-mocha); margin-left:auto;">
+                                        Preferred Language:
+                                        <select id="newGrievanceSourceLang" class="trans-select"
+                                            style="font-size:0.75rem; padding:2px 6px;">
+                                            <option value="auto">Auto-Detect</option>
+                                            <option value="kn">ಕನ್ನಡ (Kannada)</option>
+                                            <option value="en">English</option>
+                                            <option value="hi">हिन्दी (Hindi)</option>
+                                            <option value="ta">தமிழ் (Tamil)</option>
+                                            <option value="te">తెలుగు (Telugu)</option>
+                                            <option value="mr">मराठी (Marathi)</option>
+                                            <option value="bn">বাংলা (Bengali)</option>
+                                            <option value="ur">اردو (Urdu)</option>
+                                        </select>
+                                    </div>
                                 </div>
                                 <textarea id="newDesc" class="form-control" rows="4" maxlength="500"
-                                    placeholder="Describe the civic problem clearly. AI will auto-categorize and assess urgency in real-time..."
+                                    placeholder="Describe the civic problem clearly. AI will auto-detect your language, categorize and assess urgency in real-time..."
                                     data-i18n="fieldDescPh" required
-                                    oninput="triggerAIClassification(); document.getElementById('descCharCount').innerText = this.value.length + ' / 500 characters';"></textarea>
+                                    oninput="handleGrievanceDescInput(this)"></textarea>
                             </div>
                             <div class="form-group">
                                 <label class="form-label" data-i18n="fieldCategory">Civic Category</label>
@@ -408,6 +461,25 @@
                     </div>
                 </div>
 
+                <!-- Smart City Administrator & Dept Officer Command Centre Host -->
+                <div id="triageSmartPanelHost"></div>
+
+                <!-- Admin & Department Officer Dashboard: Donut Graph + Bar Graph (GPS Map lives in Interactive Ward Map) -->
+                <div class="civic-dashboard-visuals-2col" style="margin-bottom:1.5rem;">
+                    <div class="card civic-visual-card">
+                        <div class="civic-visual-header">
+                            <h4>🍩 Grievance Status (Donut Graph)</h4>
+                        </div>
+                        <div id="triageStatusDonut" class="civic-chart-box"></div>
+                    </div>
+                    <div class="card civic-visual-card">
+                        <div class="civic-visual-header">
+                            <h4 id="triageBarChartTitle">📊 Ward Grievance Volume (Bar Graph)</h4>
+                        </div>
+                        <div id="triageWardBar" class="civic-chart-box"></div>
+                    </div>
+                </div>
+
                 <div class="card">
                     <div class="table-responsive">
                         <table class="civic-table">
@@ -440,6 +512,25 @@
                         <h3 data-i18n="tabFieldTasks">My Assigned Field Tasks</h3>
                         <p>Execute assigned repairs, get turn-by-turn navigation directions, report delays, and upload
                             resolution proof photos</p>
+                    </div>
+                </div>
+
+                <!-- Smart City Field Worker Mobile Operations Host -->
+                <div id="workerSmartPanelHost"></div>
+
+                <!-- Field Worker Dashboard: Donut Graph + Bar Graph (GPS Map lives in Interactive Ward & GPS Map) -->
+                <div class="civic-dashboard-visuals-2col" style="margin-bottom:1.5rem;">
+                    <div class="card civic-visual-card">
+                        <div class="civic-visual-header">
+                            <h4>🍩 My Task Status (Donut Graph)</h4>
+                        </div>
+                        <div id="workerStatusDonut" class="civic-chart-box"></div>
+                    </div>
+                    <div class="card civic-visual-card">
+                        <div class="civic-visual-header">
+                            <h4>📊 Task Urgency & SLA (Bar Graph)</h4>
+                        </div>
+                        <div id="workerPriorityBar" class="civic-chart-box"></div>
                     </div>
                 </div>
 
@@ -480,17 +571,19 @@
                     </div>
                 </div>
 
-                <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap:1.5rem;">
+                <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap:1.5rem;">
                     <div class="card">
-                        <h4 style="margin-bottom:1rem; font-weight:700; color:var(--color-espresso);">Status Breakdown
+                        <h4 style="margin-bottom:1rem; font-weight:700; color:var(--color-espresso);">🍩 Status Breakdown (Donut Graph)
                         </h4>
-                        <div id="analyticsStatusContainer" style="display:flex; flex-direction:column; gap:0.6rem;">
-                        </div>
+                        <div id="analyticsStatusContainer"></div>
                     </div>
                     <div class="card">
-                        <h4 style="margin-bottom:1rem; font-weight:700; color:var(--color-espresso);">Ward Grievance
-                            Volume</h4>
-                        <div id="analyticsWardContainer" style="display:flex; flex-direction:column; gap:0.6rem;"></div>
+                        <h4 style="margin-bottom:1rem; font-weight:700; color:var(--color-espresso);">📊 Ward Grievance Volume (Bar Graph)</h4>
+                        <div id="analyticsWardContainer"></div>
+                    </div>
+                    <div class="card">
+                        <h4 style="margin-bottom:1rem; font-weight:700; color:var(--color-espresso);">📊 Category Volume (Bar Graph)</h4>
+                        <div id="analyticsCategoryContainer"></div>
                     </div>
                 </div>
             </section>
@@ -532,13 +625,76 @@
             <section id="view-ward-map" class="portal-view" style="display:none;">
                 <div class="section-header">
                     <div>
-                        <h3>Interactive Ward & Hotspot Map</h3>
-                        <p>Geospatial GIS view of community grievances, priority markers, and BBMP municipal zones</p>
+                        <h3>Interactive Ward &amp; GPS Map</h3>
+                        <p>Live GPS location tracking, community grievance GPS pins, and BBMP municipal zones across all dashboards</p>
+                    </div>
+                    <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
+                        <button type="button" class="btn btn-sm btn-primary" onclick="CivicMap.centerOnWardDashboardGps(true)">
+                            🎯 My Location
+                        </button>
+                        <button type="button" id="btnStopLiveGps" class="btn btn-sm btn-secondary" onclick="CivicMap.stopWardLiveGps()" style="display:none;">
+                            🛑 Stop Live GPS
+                        </button>
+                        <button type="button" class="btn btn-sm btn-outline-primary" onclick="initWardDashboardView()">
+                            🔄 Refresh
+                        </button>
+                        <button type="button" class="btn btn-sm btn-outline-primary" onclick="CivicMap.toggleWardMapFullscreen()">
+                            ⛶ Fullscreen
+                        </button>
                     </div>
                 </div>
 
-                <!-- Filter Controls -->
+                <!-- Address, Road, Locality & Ward Search Bar -->
+                <div class="card" style="padding:0.65rem 0.9rem; margin-bottom:0.85rem; position:relative; z-index:30;">
+                    <div style="display:flex; gap:0.5rem; align-items:center; flex-wrap:wrap;">
+                        <span style="font-size:0.9rem;">🔍</span>
+                        <input type="text" id="wardMapSearchInput" class="form-control" style="flex:1; min-width:220px;"
+                            placeholder="Search street, crossroad, landmark, Ward # or City Corporation (e.g. Indiranagar 100ft Rd, HSR Layout, Ward 72)..."
+                            onkeydown="if(event.key==='Enter'){event.preventDefault(); CivicMap.searchWardMapAddress();}">
+                        <button type="button" class="btn btn-sm btn-primary" onclick="CivicMap.searchWardMapAddress()">Search</button>
+                        <button type="button" id="btnToggleMapLayer" class="btn btn-sm btn-secondary" onclick="CivicMap.toggleBaseLayer()">🛰️ Satellite</button>
+                        <button type="button" id="btnToggleBoundaries" class="btn btn-sm btn-secondary" onclick="CivicMap.toggleBoundariesLayer()">🏛️ Boundaries</button>
+                        <button type="button" id="btnToggleClusters" class="btn btn-sm btn-secondary" onclick="CivicMap.toggleClusterMode()">🧩 Clusters: ON</button>
+                        <button type="button" id="btnToggleHeatmap" class="btn btn-sm btn-secondary" onclick="CivicMap.toggleHeatmapLayer()" style="display:none;">🔥 Heatmap</button>
+                    </div>
+                    <div id="wardMapSearchResults" style="display:none; margin-top:0.5rem; max-height:180px; overflow-y:auto; border-top:1px solid var(--border-light); padding-top:0.35rem;"></div>
+                </div>
+
+                <!-- Live Current GPS Location & Automatic Reverse-Geocode Card (All 4 Dashboards) -->
+                <div id="wardMapLiveGpsCard" class="card" style="padding:0.75rem 1rem; margin-bottom:1rem; background:#FFFAF5; border:1px solid #CCBEB1;">
+                    <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:0.75rem;">
+                        <div style="flex:1; min-width:260px;">
+                            <div style="font-size:0.82rem; font-weight:700; color:#664930;">
+                                📡 Live GPS &amp; Selected Pin: <span id="wardMapGpsCoords" style="font-family:monospace; color:#2B1D12;">Ready — click "🎯 My Location", search, or drag/click pin on map</span>
+                            </div>
+                            <div id="wardMapGpsJurisdiction" style="font-size:0.78rem; color:#997E67; margin-top:3px; line-height:1.45;">
+                                Detects full address, road, locality, PIN code, Ward # &amp; Name, Zone, City Corporation, and responsible civic authority.
+                            </div>
+                        </div>
+                        <div style="display:flex; gap:0.4rem; flex-wrap:wrap; align-items:center;">
+                            <button type="button" id="btnMapReportAtPin" class="btn btn-sm btn-accent" onclick="CivicMap.reportComplaintAtPin()" style="display:none;">
+                                ➕ Report Issue at Pin
+                            </button>
+                            <button type="button" class="btn btn-sm btn-outline-primary" onclick="CivicMap.centerOnWardDashboardGps(true)">
+                                🔄 Refresh My GPS
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Filter Controls (Corporation, Zone, Ward, Category, Priority, Status) -->
                 <div class="map-filter-bar">
+                    <div class="map-filter-group">
+                        <label class="map-filter-label">City Corporation</label>
+                        <select id="mapFilterCorporation" class="map-filter-select" onchange="applyWardMapFilters()">
+                            <option value="">All Corporations</option>
+                            <option value="Central">Bengaluru Central</option>
+                            <option value="East">Bengaluru East</option>
+                            <option value="West">Bengaluru West</option>
+                            <option value="North">Bengaluru North</option>
+                            <option value="South">Bengaluru South</option>
+                        </select>
+                    </div>
                     <div class="map-filter-group">
                         <label class="map-filter-label">BBMP Ward</label>
                         <select id="mapFilterWard" class="map-filter-select" onchange="applyWardMapFilters()">
@@ -575,7 +731,7 @@
                         <label class="map-filter-label">Priority</label>
                         <select id="mapFilterPriority" class="map-filter-select" onchange="applyWardMapFilters()">
                             <option value="">All Priorities</option>
-                            <option value="Urgent">Urgent (Red)</option>
+                            <option value="Urgent">Critical / Urgent (Red)</option>
                             <option value="High">High (Orange)</option>
                             <option value="Medium">Medium (Yellow)</option>
                             <option value="Low">Low (Blue)</option>
@@ -585,7 +741,8 @@
                         <label class="map-filter-label">Status</label>
                         <select id="mapFilterStatus" class="map-filter-select" onchange="applyWardMapFilters()">
                             <option value="">All Statuses</option>
-                            <option value="Active">Active Issues</option>
+                            <option value="Active">Unresolved / Active</option>
+                            <option value="Overdue">Overdue SLA</option>
                             <option value="Resolved">Resolved (Green)</option>
                         </select>
                     </div>
@@ -595,16 +752,41 @@
                     </div>
                 </div>
 
-                <!-- Map Container -->
-                <div id="wardDashboardMap" class="ward-map-container"></div>
+                <!-- Map Container Workspace (Supports Fullscreen) -->
+                <div id="wardMapWorkspace" style="position:relative;">
+                    <div id="wardDashboardMap" class="ward-map-container"></div>
+                </div>
 
-                <!-- Legend -->
-                <div class="map-legend">
-                    <div class="map-legend-item"><span class="map-legend-dot urgent"></span> Urgent (6h SLA)</div>
-                    <div class="map-legend-item"><span class="map-legend-dot high"></span> High (24h SLA)</div>
-                    <div class="map-legend-item"><span class="map-legend-dot medium"></span> Medium (48h SLA)</div>
-                    <div class="map-legend-item"><span class="map-legend-dot low"></span> Low (72h SLA)</div>
-                    <div class="map-legend-item"><span class="map-legend-dot resolved"></span> Resolved</div>
+                <!-- 6-Color GPS & Complaint Marker Legend -->
+                <div class="map-legend" style="flex-wrap:wrap;">
+                    <div class="map-legend-item"><span class="civic-pin-legend-badge" style="background:#DC2626;">📍</span> Critical / Urgent</div>
+                    <div class="map-legend-item"><span class="civic-pin-legend-badge" style="background:#EA580C;">📍</span> High Priority</div>
+                    <div class="map-legend-item"><span class="civic-pin-legend-badge" style="background:#EAB308; color:#2B1D12;">📍</span> Medium Priority</div>
+                    <div class="map-legend-item"><span class="civic-pin-legend-badge" style="background:#2563EB;">📍</span> Low Priority</div>
+                    <div class="map-legend-item"><span class="civic-pin-legend-badge" style="background:#16A34A;">✓</span> Resolved</div>
+                    <div class="map-legend-item"><span class="civic-pin-legend-badge" style="background:#9333EA;">🎯</span> Current User GPS</div>
+                </div>
+
+                <!-- Route Summary & Agentic AI GIS Insights Strip -->
+                <div id="wardMapRouteBanner" class="card" style="display:none; padding:0.75rem 1rem; margin-top:0.85rem; border-left:4px solid #2F5222;"></div>
+                <div id="wardMapAiInsights" class="card ai-advisor-box" style="margin-top:0.85rem; padding:0.85rem 1rem;">
+                    <strong>🤖 Agentic AI GIS Insights:</strong> <span id="wardMapAiInsightsText">Select a GPS pin or filter complaints to inspect nearby duplicates, weather/flood risk, infrastructure health, and routing recommendations.</span>
+                </div>
+
+                <!-- Donut + Bar Charts alongside Ward GPS Map -->
+                <div class="civic-dashboard-visuals-2col" style="margin-top:1.25rem;">
+                    <div class="card civic-visual-card">
+                        <div class="civic-visual-header">
+                            <h4>🍩 Filtered Priority Share (Donut Graph)</h4>
+                        </div>
+                        <div id="wardMapPriorityDonut" class="civic-chart-box"></div>
+                    </div>
+                    <div class="card civic-visual-card">
+                        <div class="civic-visual-header">
+                            <h4>📊 Filtered Category Volume (Bar Graph)</h4>
+                        </div>
+                        <div id="wardMapCategoryBar" class="civic-chart-box"></div>
+                    </div>
                 </div>
             </section>
 
@@ -615,7 +797,7 @@
          MODAL 1: Detail & Audit Timeline Modal
          ========================================== -->
     <div id="complaintDetailModal" class="modal-overlay">
-        <div class="modal-card">
+        <div class="modal-card" style="max-width:920px; width:94%;">
             <div class="modal-header">
                 <h3 id="detailModalTitle" style="color:var(--color-espresso);">Complaint Details</h3>
                 <button class="btn btn-sm btn-secondary" onclick="closeModal('complaintDetailModal')">✕</button>
@@ -785,19 +967,26 @@
         <div id="aiChatWindow" class="ai-chat-window">
             <div class="ai-chat-header">
                 <div class="ai-chat-header-info">
-                    <div class="ai-avatar-icon">🤖</div>
+                    <div class="ai-avatar-icon ai-avatar-character">
+                        <img src="assets/chatbot-character.png" alt="CIVIX AI Character" class="ai-header-char-img">
+                    </div>
                     <div>
                         <div class="ai-header-title">CIVIX Agentic Copilot</div>
                         <div class="ai-header-status">
                             <span class="ai-header-status-dot"></span>
-                            <span id="aiActiveModelLabel">Gemini / Ollama Active</span>
+                            <span id="aiCharacterStateText">Online • Agentic AI</span>
+                            <span style="opacity:0.65;">|</span>
+                            <span id="aiActiveModelLabel" style="font-size:0.7rem;">Auto</span>
                         </div>
                     </div>
                 </div>
                 <div class="ai-chat-header-actions">
-                    <button id="aiTtsToggleBtn" class="ai-header-btn" onclick="toggleChatTTS()"
-                        title="Text-to-Speech Toggle">🔊</button>
-                    <button class="ai-header-btn" onclick="toggleAIChatbot()" title="Minimize Chat">&times;</button>
+                    <button id="aiThemeToggleBtn" class="ai-header-btn" onclick="FloatingChatbot.toggleTheme()"
+                        title="Toggle Light/Dark Theme">🌙</button>
+                    <button id="aiTtsToggleBtn" class="ai-header-btn tts-active" onclick="toggleChatTTS()"
+                        title="Voice Output On/Off (Click to Mute)">🔊</button>
+                    <button class="ai-header-btn" onclick="FloatingChatbot.minimizeChat()" title="Minimize Chat">—</button>
+                    <button class="ai-header-btn" onclick="FloatingChatbot.closeChat()" title="Close Chat">&times;</button>
                 </div>
             </div>
 
@@ -806,25 +995,50 @@
                 <span class="ai-model-tag">🧠 Router:</span>
                 <select id="aiModelSelect" class="ai-model-select" onchange="handleModelChange(this.value)">
                     <option value="auto">Auto (Gemini -> Ollama -> Local)</option>
-                    <option value="gemini">Google Gemini 1.5</option>
+                    <option value="gemini">Google Gemini</option>
                     <option value="ollama">Ollama Local LLM</option>
                     <option value="local">Civic Rule & TF-IDF Engine</option>
                 </select>
             </div>
 
+            <!-- Step 5: Municipal, Zone & Ward Live Search Bar -->
+            <div class="ai-ward-search-bar">
+                <span class="ai-ward-search-icon">🔍</span>
+                <input type="text" id="aiWardSearchInput" class="ai-ward-search-input"
+                    placeholder="Search Municipal Zone, GBA 369 Ward, or BBMP Ward..."
+                    oninput="handleChatbotWardSearch(this.value)"
+                    onfocus="handleChatbotWardSearch(this.value)">
+                <button type="button" id="aiWardSearchClear" class="ai-ward-search-clear"
+                    onclick="clearChatbotWardSearch()" title="Clear search" style="display:none;">✕</button>
+                <div id="aiWardSearchResults" class="ai-ward-search-results" style="display:none;"></div>
+            </div>
+
             <!-- Chat Messages Container -->
             <div id="aiChatMessages" class="ai-chat-messages">
-                <div class="ai-message assistant">
-                    👋 <strong>Namaskara! I am your CIVIX Agentic Civic Assistant.</strong><br>
-                    I can answer questions in any Indian language, track your complaints, analyze photos of civic
-                    defects, or prepare an official grievance report for you.<br><br>
-                    <em>How can I assist you today?</em>
-                    <div class="ai-message-time">Just now</div>
+                <div class="ai-message assistant" id="aiStep1LanguageCard">
+                    🌐 <strong>Step 1 — Choose Your Language Mode / ನಿಮ್ಮ ಭಾಷೆ / अपनी भाषा चुनें:</strong><br>
+                    Select the language you want me to read, reply, and <strong>speak aloud</strong> in:
+                    <div id="aiLangSelectPills" class="ai-lang-pills">
+                        <button type="button" class="ai-lang-pill" onclick="selectChatLanguageMode('en')">🇬🇧 English</button>
+                        <button type="button" class="ai-lang-pill" onclick="selectChatLanguageMode('kn')">ಕನ್ನಡ (Kannada)</button>
+                        <button type="button" class="ai-lang-pill" onclick="selectChatLanguageMode('hi')">हिन्दी (Hindi)</button>
+                        <button type="button" class="ai-lang-pill" onclick="selectChatLanguageMode('ta')">தமிழ் (Tamil)</button>
+                        <button type="button" class="ai-lang-pill" onclick="selectChatLanguageMode('te')">తెలుగు (Telugu)</button>
+                        <button type="button" class="ai-lang-pill" onclick="selectChatLanguageMode('mr')">मराठी (Marathi)</button>
+                        <button type="button" class="ai-lang-pill" onclick="selectChatLanguageMode('ml')">മലയാളം (Malayalam)</button>
+                        <button type="button" class="ai-lang-pill" onclick="selectChatLanguageMode('bn')">বাংলা (Bengali)</button>
+                        <button type="button" class="ai-lang-pill" onclick="selectChatLanguageMode('gu')">ગુજરાતી (Gujarati)</button>
+                    </div>
+                    <div style="font-size:0.76rem; color:var(--color-mocha); margin-top:6px;">
+                        Step 1: Language ➔ Step 2: Problem Photo (📷) ➔ Step 3: Current Location (📍/Map) ➔ Step 4: Ward &amp; Municipality Extraction ➔ Step 5–6: Verify or Edit Details.
+                    </div>
+                    <div class="ai-message-time">Step 1 of 6</div>
                 </div>
             </div>
 
             <!-- Quick Suggestion Chips -->
             <div class="ai-quick-chips">
+                <button class="ai-quick-chip" onclick="shareGpsLocationWithAI()">📍 Share My GPS Location</button>
                 <button class="ai-quick-chip" onclick="sendQuickPrompt('Track my complaints')">🔍 Track My
                     Issues</button>
                 <button class="ai-quick-chip" onclick="sendQuickPrompt('Report a dangerous pothole')">🕳️ Report
@@ -843,6 +1057,10 @@
                 <button type="button" class="ai-input-btn" onclick="document.getElementById('aiImageInput').click()"
                     title="Upload Photo for AI Vision Analysis">📷</button>
 
+                <!-- GPS Location Sharing -->
+                <button type="button" id="aiGpsBtn" class="ai-input-btn" onclick="shareGpsLocationWithAI()"
+                    title="Share GPS Location (Auto-detect Ward & Zone)">📍</button>
+
                 <!-- Voice Input (Speech-to-Text) -->
                 <button type="button" id="aiVoiceBtn" class="ai-input-btn" onclick="toggleVoiceRecording()"
                     title="Speak in Any Indian Language">🎙️</button>
@@ -856,20 +1074,43 @@
             </div>
         </div>
 
-        <!-- Floating FAB Button -->
-        <button id="aiFabBtn" class="ai-fab-btn" onclick="toggleAIChatbot()" title="Open CIVIX AI Assistant">
-            <span class="ai-fab-pulse"></span>
-            💬
-        </button>
+        <!-- Animated Floating AI Chatbot Character + Contextual Speech Bubble -->
+        <div id="floatingChatbotDock" class="floating-char-dock state-idle">
+            <div id="floatingSpeechBubble" class="floating-speech-bubble" onclick="toggleAIChatbot()" role="status" aria-live="polite">
+                <span id="floatingSpeechText">Hi! How can I help you today?</span>
+                <button type="button" class="floating-speech-close" onclick="FloatingChatbot.dismissBubble(event)" aria-label="Dismiss tip">&times;</button>
+            </div>
+
+            <button id="aiFabBtn" class="ai-fab-char-btn state-idle" onclick="toggleAIChatbot()"
+                title="Open CIVIX Agentic AI Assistant" aria-label="Open AI Civic Assistant">
+                <span class="char-glow-aura"></span>
+                <span class="char-thinking-ring"></span>
+                <span class="char-sound-wave wave-1"></span>
+                <span class="char-sound-wave wave-2"></span>
+                <span class="char-success-burst">✨🎉✨</span>
+                <div class="char-avatar-stage">
+                    <img src="assets/chatbot-character.png" alt="CIVIX Virtual Civic Assistant" class="char-logo-img" />
+                    <!-- Subtle animated eye-blink eyelids & thinking dots overlays -->
+                    <span class="char-eyelid eyelid-left"></span>
+                    <span class="char-eyelid eyelid-right"></span>
+                    <span class="char-thinking-dots"><i></i><i></i><i></i></span>
+                </div>
+            </button>
+        </div>
     </div>
 
     <!-- Scripts -->
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-    <script src="js/config.js"></script>
-    <script src="js/i18n.js"></script>
-    <script src="js/api.js"></script>
-    <script src="js/map.js"></script>
-    <script src="js/portal.js"></script>
+    <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+    <script src="https://unpkg.com/leaflet.heat@0.2.0/dist/leaflet-heat.js"></script>
+    <script src="js/config.js?v=20261206m"></script>
+    <script src="js/i18n.js?v=20261206m"></script>
+    <script src="js/api.js?v=20261206m"></script>
+    <script src="js/charts.js?v=20261206m"></script>
+    <script src="js/map.js?v=20261206m"></script>
+    <script src="js/smartcity-ui.js?v=20261206m"></script>
+    <script src="js/floating-chatbot-character.js?v=20261206m"></script>
+    <script src="js/portal.js?v=20261206m"></script>
 </body>
 
 </html>

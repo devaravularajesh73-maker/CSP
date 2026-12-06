@@ -8,7 +8,7 @@ from typing import Optional
 from fastapi import APIRouter, HTTPException, Depends, UploadFile, File, Form, Query
 from backend.app.models.schemas import (
     ComplaintCreateRequest, ComplaintAssignRequest, ComplaintStatusUpdateRequest,
-    FeedbackCreateRequest
+    FeedbackCreateRequest, WorkerLocationPingRequest
 )
 from backend.app.auth import get_current_user, require_roles
 from backend.app.services.complaint_service import (
@@ -16,7 +16,7 @@ from backend.app.services.complaint_service import (
     assign_complaint, update_complaint_status, add_community_confirmation,
     add_feedback
 )
-from backend.app.database import execute_insert
+from backend.app.database import execute_insert, execute_query, fetch_one
 from backend.app.config import UPLOAD_DIR
 
 router = APIRouter(prefix="/api/complaints", tags=["Complaints"])
@@ -138,6 +138,65 @@ def assign_handler(
     except ValueError as e:
         raise HTTPException(status_code=400, detail=str(e))
 
+
+@router.post("/{complaint_id}/arrive")
+def field_worker_confirm_arrival(
+    complaint_id: int,
+    req: WorkerLocationPingRequest,
+    current_user: dict = Depends(require_roles("field_worker", "department_officer", "administrator"))
+):
+    """Records GPS arrival timestamp & coordinates when field worker reaches the complaint site."""
+    c = fetch_one("SELECT id, complaint_uid, latitude, longitude FROM complaints WHERE id = ?", (complaint_id,))
+    if not c:
+        raise HTTPException(status_code=404, detail="Complaint not found.")
+    lat = req.latitude if req.latitude is not None else c["latitude"]
+    lng = req.longitude if req.longitude is not None else c["longitude"]
+    if not (-90.0 <= lat <= 90.0 and -180.0 <= lng <= 180.0):
+        raise HTTPException(status_code=400, detail="Invalid GPS coordinates.")
+
+    execute_query("""
+        UPDATE complaints
+        SET worker_arrived_at = datetime('now'),
+            worker_live_lat = ?,
+            worker_live_lng = ?,
+            worker_live_updated_at = datetime('now'),
+            updated_at = datetime('now')
+        WHERE id = ?;
+    """, (lat, lng, complaint_id))
+
+    execute_insert("""
+        INSERT INTO status_history (complaint_id, old_status, new_status, actor_id, remarks)
+        VALUES (?, (SELECT status FROM complaints WHERE id = ?), (SELECT status FROM complaints WHERE id = ?), ?, ?);
+    """, (complaint_id, complaint_id, complaint_id, current_user["id"],
+          f"Field worker GPS arrival confirmed at {lat:.5f}, {lng:.5f}. Before/after photo proof required for resolution."))
+
+    return {"status": "arrived", "complaint_id": complaint_id, "latitude": lat, "longitude": lng}
+
+
+@router.post("/{complaint_id}/worker-location")
+def update_worker_live_location(
+    complaint_id: int,
+    req: WorkerLocationPingRequest,
+    current_user: dict = Depends(require_roles("field_worker"))
+):
+    """Consent-based live location update during active work session (or clear when stopped)."""
+    if not req.active:
+        execute_query("""
+            UPDATE complaints SET worker_live_lat = NULL, worker_live_lng = NULL, worker_live_updated_at = NULL
+            WHERE id = ? AND assigned_worker_id = ?;
+        """, (complaint_id, current_user["id"]))
+        return {"tracking": False}
+
+    if req.latitude is None or req.longitude is None or not (-90.0 <= req.latitude <= 90.0 and -180.0 <= req.longitude <= 180.0):
+        raise HTTPException(status_code=400, detail="Valid latitude and longitude required.")
+
+    execute_query("""
+        UPDATE complaints
+        SET worker_live_lat = ?, worker_live_lng = ?, worker_live_updated_at = datetime('now')
+        WHERE id = ? AND assigned_worker_id = ?;
+    """, (req.latitude, req.longitude, complaint_id, current_user["id"]))
+    return {"tracking": True, "latitude": req.latitude, "longitude": req.longitude}
+
 @router.patch("/{complaint_id}/status")
 def status_update_handler(
     complaint_id: int,
@@ -156,6 +215,65 @@ def status_update_handler(
         return updated
     except ValueError as e:
         raise HTTPException(status_code=400, detail=str(e))
+
+
+@router.post("/{complaint_id}/arrive")
+def field_worker_confirm_arrival(
+    complaint_id: int,
+    req: WorkerLocationPingRequest,
+    current_user: dict = Depends(require_roles("field_worker", "department_officer", "administrator"))
+):
+    """Records GPS arrival timestamp & coordinates when field worker reaches the complaint site."""
+    c = fetch_one("SELECT id, complaint_uid, latitude, longitude FROM complaints WHERE id = ?", (complaint_id,))
+    if not c:
+        raise HTTPException(status_code=404, detail="Complaint not found.")
+    lat = req.latitude if req.latitude is not None else c["latitude"]
+    lng = req.longitude if req.longitude is not None else c["longitude"]
+    if not (-90.0 <= lat <= 90.0 and -180.0 <= lng <= 180.0):
+        raise HTTPException(status_code=400, detail="Invalid GPS coordinates.")
+
+    execute_query("""
+        UPDATE complaints
+        SET worker_arrived_at = datetime('now'),
+            worker_live_lat = ?,
+            worker_live_lng = ?,
+            worker_live_updated_at = datetime('now'),
+            updated_at = datetime('now')
+        WHERE id = ?;
+    """, (lat, lng, complaint_id))
+
+    execute_insert("""
+        INSERT INTO status_history (complaint_id, old_status, new_status, actor_id, remarks)
+        VALUES (?, (SELECT status FROM complaints WHERE id = ?), (SELECT status FROM complaints WHERE id = ?), ?, ?);
+    """, (complaint_id, complaint_id, complaint_id, current_user["id"],
+          f"Field worker GPS arrival confirmed at {lat:.5f}, {lng:.5f}. Before/after photo proof required for resolution."))
+
+    return {"status": "arrived", "complaint_id": complaint_id, "latitude": lat, "longitude": lng}
+
+
+@router.post("/{complaint_id}/worker-location")
+def update_worker_live_location(
+    complaint_id: int,
+    req: WorkerLocationPingRequest,
+    current_user: dict = Depends(require_roles("field_worker"))
+):
+    """Consent-based live location update during active work session (or clear when stopped)."""
+    if not req.active:
+        execute_query("""
+            UPDATE complaints SET worker_live_lat = NULL, worker_live_lng = NULL, worker_live_updated_at = NULL
+            WHERE id = ? AND assigned_worker_id = ?;
+        """, (complaint_id, current_user["id"]))
+        return {"tracking": False}
+
+    if req.latitude is None or req.longitude is None or not (-90.0 <= req.latitude <= 90.0 and -180.0 <= req.longitude <= 180.0):
+        raise HTTPException(status_code=400, detail="Valid latitude and longitude required.")
+
+    execute_query("""
+        UPDATE complaints
+        SET worker_live_lat = ?, worker_live_lng = ?, worker_live_updated_at = datetime('now')
+        WHERE id = ? AND assigned_worker_id = ?;
+    """, (req.latitude, req.longitude, complaint_id, current_user["id"]))
+    return {"tracking": True, "latitude": req.latitude, "longitude": req.longitude}
 
 @router.post("/{complaint_id}/confirm")
 def community_confirm_handler(
@@ -182,3 +300,62 @@ def feedback_handler(
         return updated
     except ValueError as e:
         raise HTTPException(status_code=400, detail=str(e))
+
+
+@router.post("/{complaint_id}/arrive")
+def field_worker_confirm_arrival(
+    complaint_id: int,
+    req: WorkerLocationPingRequest,
+    current_user: dict = Depends(require_roles("field_worker", "department_officer", "administrator"))
+):
+    """Records GPS arrival timestamp & coordinates when field worker reaches the complaint site."""
+    c = fetch_one("SELECT id, complaint_uid, latitude, longitude FROM complaints WHERE id = ?", (complaint_id,))
+    if not c:
+        raise HTTPException(status_code=404, detail="Complaint not found.")
+    lat = req.latitude if req.latitude is not None else c["latitude"]
+    lng = req.longitude if req.longitude is not None else c["longitude"]
+    if not (-90.0 <= lat <= 90.0 and -180.0 <= lng <= 180.0):
+        raise HTTPException(status_code=400, detail="Invalid GPS coordinates.")
+
+    execute_query("""
+        UPDATE complaints
+        SET worker_arrived_at = datetime('now'),
+            worker_live_lat = ?,
+            worker_live_lng = ?,
+            worker_live_updated_at = datetime('now'),
+            updated_at = datetime('now')
+        WHERE id = ?;
+    """, (lat, lng, complaint_id))
+
+    execute_insert("""
+        INSERT INTO status_history (complaint_id, old_status, new_status, actor_id, remarks)
+        VALUES (?, (SELECT status FROM complaints WHERE id = ?), (SELECT status FROM complaints WHERE id = ?), ?, ?);
+    """, (complaint_id, complaint_id, complaint_id, current_user["id"],
+          f"Field worker GPS arrival confirmed at {lat:.5f}, {lng:.5f}. Before/after photo proof required for resolution."))
+
+    return {"status": "arrived", "complaint_id": complaint_id, "latitude": lat, "longitude": lng}
+
+
+@router.post("/{complaint_id}/worker-location")
+def update_worker_live_location(
+    complaint_id: int,
+    req: WorkerLocationPingRequest,
+    current_user: dict = Depends(require_roles("field_worker"))
+):
+    """Consent-based live location update during active work session (or clear when stopped)."""
+    if not req.active:
+        execute_query("""
+            UPDATE complaints SET worker_live_lat = NULL, worker_live_lng = NULL, worker_live_updated_at = NULL
+            WHERE id = ? AND assigned_worker_id = ?;
+        """, (complaint_id, current_user["id"]))
+        return {"tracking": False}
+
+    if req.latitude is None or req.longitude is None or not (-90.0 <= req.latitude <= 90.0 and -180.0 <= req.longitude <= 180.0):
+        raise HTTPException(status_code=400, detail="Valid latitude and longitude required.")
+
+    execute_query("""
+        UPDATE complaints
+        SET worker_live_lat = ?, worker_live_lng = ?, worker_live_updated_at = datetime('now')
+        WHERE id = ? AND assigned_worker_id = ?;
+    """, (req.latitude, req.longitude, complaint_id, current_user["id"]))
+    return {"tracking": True, "latitude": req.latitude, "longitude": req.longitude}

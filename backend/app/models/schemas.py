@@ -87,6 +87,8 @@ class AIChatRequest(BaseModel):
     message: str
     language: Optional[str] = "en"
     image_base64: Optional[str] = None
+    latitude: Optional[float] = None
+    longitude: Optional[float] = None
     voice_requested: Optional[bool] = False
     preferred_model: Optional[str] = "auto"  # auto, gemini, ollama, heuristic
 
@@ -103,13 +105,30 @@ class DraftGrievanceReport(BaseModel):
     ward_name: Optional[str] = None
     ward_id: Optional[int] = 1
     municipal_zone: Optional[str] = None
+    eaasthi_zone_number: Optional[int] = None
+    eaasthi_zone_name: Optional[str] = None
+    assembly_constituency: Optional[str] = None
+    gba_corporation: Optional[str] = None
+    gba_ward_number: Optional[int] = None
+    ro_division: Optional[str] = None
+    aro_subdivision: Optional[str] = None
+    bbmp_legacy_ward: Optional[str] = None
+    street_address: Optional[str] = None
+    outside_bbmp: Optional[bool] = False
+    municipality_name: Optional[str] = None
     latitude: Optional[float] = None
     longitude: Optional[float] = None
     address: Optional[str] = None
     landmark: Optional[str] = None
+    location_pending: Optional[bool] = False
     safety_hazard_details: Optional[str] = None
     safety_precautions: List[str] = []
     recommended_action: Optional[str] = None
+    display_title: Optional[str] = None
+    display_category: Optional[str] = None
+    display_priority: Optional[str] = None
+    display_department: Optional[str] = None
+    display_safety_hazard_details: Optional[str] = None
     requires_confirmation: bool = True
 
 class AIChatResponse(BaseModel):
@@ -144,6 +163,18 @@ class ComplaintCreateRequest(BaseModel):
     exif_lat: Optional[float] = None
     exif_lng: Optional[float] = None
     safety_hazard_details: Optional[str] = None
+    source_language: Optional[str] = None
+    location_accuracy: Optional[float] = None
+    location_verified: Optional[bool] = False
+    corporation_name: Optional[str] = None
+    gba_ward_number: Optional[int] = None
+    municipal_zone: Optional[str] = None
+
+class WorkerLocationPingRequest(BaseModel):
+    latitude: Optional[float] = None
+    longitude: Optional[float] = None
+    accuracy: Optional[float] = None
+    active: bool = True
 
 class ComplaintAssignRequest(BaseModel):
     department_id: int
@@ -160,3 +191,48 @@ class FeedbackCreateRequest(BaseModel):
     rating: int = Field(..., ge=1, le=5)
     comments: Optional[str] = ""
     reopen_requested: Optional[bool] = False
+
+# ====================================================================
+# Multilingual Translation Schemas
+# ====================================================================
+class DetectLanguageRequest(BaseModel):
+    text: str
+
+class DetectLanguageResponse(BaseModel):
+    language: str
+    language_name: str
+    confidence: float
+    is_reliable: bool
+
+class TranslateTextRequest(BaseModel):
+    text: str
+    target_language: str
+    source_language: Optional[str] = None
+    complaint_id: Optional[int] = None
+    entity_type: Optional[str] = None
+
+class TranslateTextResponse(BaseModel):
+    translated_text: str
+    source_language: str
+    target_language: str
+    provider: str
+    cached: bool
+
+class UserPreferencesUpdateRequest(BaseModel):
+    preferred_language: Optional[str] = None
+    preferred_grievance_language: Optional[str] = None
+    auto_translate: Optional[bool] = None
+    preferred_voice_language: Optional[str] = None
+
+class GrievanceInstructionsRequest(BaseModel):
+    instructions: str
+    language: Optional[str] = None
+
+class WorkerRemarksRequest(BaseModel):
+    remarks: str
+    language: Optional[str] = None
+
+class CitizenFeedbackRequest(BaseModel):
+    feedback: str
+    rating: Optional[int] = 5
+    language: Optional[str] = None
