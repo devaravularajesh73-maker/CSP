@@ -1,66 +1,58 @@
 """
-Agentic Routing and Dispatch Service.
-Automatically correlates complaint category, priority, and ward location to determine:
-- Responsible Municipal Department
-- Best-fit Field Worker
-- Target SLA Resolution Time
+Department recommendation and SLA calculation service.
 """
 from datetime import datetime, timedelta
-from typing import Optional, Dict, Any
-from backend.app.database import fetch_one, fetch_all
-
-CATEGORY_TO_DEPT_CATEGORY = {
-    "Garbage Accumulation": "Garbage Accumulation",
-    "Potholes & Road Damage": "Potholes & Road Damage",
-    "Broken Streetlights & Electrical": "Broken Streetlights & Electrical",
-    "Blocked Drainage & Sewage": "Blocked Drainage & Sewage",
-    "Water Leakage & Supply": "Water Leakage & Supply",
-    "Public Health & Sanitation": "Public Health & Sanitation"
-}
+from typing import Dict, Any
+from backend.app.cache import cache_get_or_load
+from backend.app.database import fetch_all, fetch_one
 
 PRIORITY_SLA_HOURS = {
     "Urgent": 6,
     "High": 24,
     "Medium": 48,
-    "Low": 72
+    "Low": 72,
 }
 
-def suggest_routing(category: str, ward_id: int, priority: str = "Medium") -> Dict[str, Any]:
-    """
-    Suggests the department and field worker for a given category and ward.
-    """
-    # 1. Find department matching category
-    dept_cat = CATEGORY_TO_DEPT_CATEGORY.get(category, "Garbage Accumulation")
-    dept = fetch_one("SELECT * FROM departments WHERE category_name = ? LIMIT 1;", (dept_cat,))
-    if not dept:
-        dept = fetch_one("SELECT * FROM departments LIMIT 1;")
 
-    dept_id = dept["id"] if dept else 1
-    dept_name = dept["name"] if dept else "General Municipal Service"
-
-    # 2. Suggest field worker matching department or ward
-    worker = fetch_one(
-        "SELECT id, name, email, phone FROM users WHERE role = 'field_worker' AND department_id = ? LIMIT 1;",
-        (dept_id,)
-    )
-    if not worker:
-        # Fallback to any field worker
-        worker = fetch_one("SELECT id, name, email, phone FROM users WHERE role = 'field_worker' LIMIT 1;")
-
-    # 3. Calculate SLA
+def calculate_sla_due(priority: str) -> str:
     hours = PRIORITY_SLA_HOURS.get(priority, 48)
-    due_at = (datetime.now() + timedelta(hours=hours)).strftime("%Y-%m-%d %H:%M:%S")
+    return (datetime.now() + timedelta(hours=hours)).strftime("%Y-%m-%d %H:%M:%S")
 
+
+def suggest_routing(category: str, ward_id: int = 1, priority: str = "Medium") -> Dict[str, Any]:
+    """Recommends the responsible department and an available staff member using cached departments."""
+    departments = cache_get_or_load(
+        "departments_raw",
+        lambda: fetch_all("SELECT id, name, category_name FROM departments ORDER BY id ASC;"),
+        ttl_seconds=120.0,
+    )
+    cat_low = (category or "").lower()
+    dept = next((d for d in departments if (d.get("category_name") or "").lower() == cat_low), None)
+    if not dept and departments:
+        dept = departments[0]
+
+    dept_id = dept["id"] if dept else None
+    dept_name = dept["name"] if dept else "General Civic Department"
+
+    worker = None
+    if dept_id:
+        worker = fetch_one(
+            """
+            SELECT id, name, email, phone
+            FROM users
+            WHERE role IN ('field_worker', 'department_officer') AND department_id = ?
+            ORDER BY CASE role WHEN 'field_worker' THEN 1 ELSE 2 END, id ASC
+            LIMIT 1;
+            """,
+            (dept_id,),
+        )
+
+    hours = PRIORITY_SLA_HOURS.get(priority, 48)
     return {
         "department_id": dept_id,
         "department_name": dept_name,
         "suggested_worker_id": worker["id"] if worker else None,
         "suggested_worker_name": worker["name"] if worker else None,
         "sla_hours": hours,
-        "sla_due_at": due_at
+        "sla_due_at": calculate_sla_due(priority),
     }
-
-def calculate_sla_due(priority: str) -> str:
-    hours = PRIORITY_SLA_HOURS.get(priority, 48)
-    return (datetime.now() + timedelta(hours=hours)).strftime("%Y-%m-%d %H:%M:%S")
-

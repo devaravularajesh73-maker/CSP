@@ -6,8 +6,8 @@ const CONFIG = {
         ? window.location.origin
         : "http://127.0.0.1:8000",
     DEFAULT_COORDS: {
-        lat: 12.9716, // Bengaluru center
+        lat: 12.9716,
         lng: 77.5946
     },
-    APP_NAME: "CIVIX.AI — Agentic AI Community Complaint Management System"
+    APP_NAME: "AI-Powered Community Complaint & Smart Civic Issue Management System"
 };

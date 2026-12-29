@@ -1,211 +1,216 @@
 /**
- * CIVIX.AI — Landing Page & Public Transparency Logic
- * Neutral Elegance Theme
+ * Public Landing Page Logic.
+ * Loads real departments, status definitions, and live summary counts only.
+ * Renders detailed civic category guidance and the signature Civic Case File
+ * lookup view with zero invented statistics or private citizen data.
  */
-document.addEventListener("DOMContentLoaded", async () => {
-    if (typeof I18N !== "undefined" && I18N.renderLanguageSelector) {
-        I18N.renderLanguageSelector("indexLangSelectContainer");
-    }
-    updateNavAuth();
-    await loadPublicMetrics();
-    await loadHotspots();
-
-    window.addEventListener("civix:lang-changed", () => {
-        updateNavAuth();
-        if (typeof applyLanguage === "function") {
-            applyLanguage();
-        }
-    });
-});
-
-function updateNavAuth() {
-    const user = API.getUser();
-    const authBtn = document.getElementById("authNavBtn");
-    if (!authBtn) return;
-
-    if (user) {
-        authBtn.innerText = `${t('portalWelcome')}, ${user.name.split(' ')[0]}`;
-        authBtn.href = "portal.html";
-        authBtn.classList.remove("btn-primary");
-        authBtn.classList.add("btn-secondary");
-    } else {
-        authBtn.innerText = t("navLogin");
-        authBtn.href = "login.html";
-    }
-}
-
-async function loadPublicMetrics() {
-    try {
-        const data = await API.getTransparency();
-        
-        // Update metric counters
-        const totalEl = document.getElementById("statTotalCount");
-        const resolvedEl = document.getElementById("statResolvedCount");
-        const activeEl = document.getElementById("statActiveCount");
-        const rateEl = document.getElementById("statRatePercent");
-
-        if (totalEl) totalEl.innerText = data.total_complaints;
-        if (resolvedEl) resolvedEl.innerText = data.resolved_complaints;
-        if (activeEl) activeEl.innerText = data.active_complaints;
-        if (rateEl) rateEl.innerText = `${data.resolution_rate_percent}% Completion Rate`;
-
-        // Render Category Bar Graph & Ward Bar Graph & Active Donut Graph
-        if (typeof CivicCharts !== "undefined") {
-            const catItems = (data.category_distribution || []).map((c, idx) => ({
-                label: c.category,
-                value: c.count,
-                color: CivicCharts.PALETTE[idx % CivicCharts.PALETTE.length]
-            }));
-            CivicCharts.renderBar("categoryProgressContainer", catItems);
-
-            const wardItems = (data.ward_distribution || []).map((w, idx) => ({
-                label: w.ward_name || `Ward ${w.ward_number}`,
-                value: w.count,
-                color: CivicCharts.PALETTE[idx % CivicCharts.PALETTE.length]
-            }));
-            CivicCharts.renderBar("publicWardBar", wardItems);
-
-            CivicCharts.renderDonut("publicStatusDonut", [
-                { label: "Resolved", value: data.resolved_complaints || 0, color: "#2F5222" },
-                { label: "Active / Backlog", value: data.active_complaints || 0, color: "#EA580C" }
-            ], { centerLabel: "Total" });
-        }
-
-        // Render Ward Table
-        const wardTbody = document.getElementById("wardTableBody");
-        if (wardTbody && data.ward_distribution) {
-            wardTbody.innerHTML = data.ward_distribution.map(w => `
-                <tr>
-                    <td style="font-weight:600; color:var(--color-text);">${w.ward_name} (Ward ${w.ward_number})</td>
-                    <td><span class="status-pill status-submitted">${w.zone}</span></td>
-                    <td style="font-weight:700; color:var(--color-espresso);">${w.count}</td>
-                </tr>
-            `).join("");
-        }
-
-        // Render Recent Activity Feed
-        const recentTbody = document.getElementById("recentActivityBody");
-        if (recentTbody && data.recent_activity) {
-            recentTbody.innerHTML = data.recent_activity.map(item => `
-                <tr>
-                    <td style="font-family:monospace; font-weight:700; color:var(--color-espresso);">
-                        <a href="javascript:void(0)" onclick="quickTrack('${item.complaint_uid}')">${item.complaint_uid}</a>
-                    </td>
-                    <td style="font-weight:600; color:var(--color-text);">${item.title}</td>
-                    <td>${item.category}</td>
-                    <td>${item.ward_name}</td>
-                    <td><span class="priority-pill priority-${item.priority.toLowerCase()}">${item.priority}</span></td>
-                    <td><span class="status-pill status-${item.status.toLowerCase().replace(/\s+/g, '-')}">${item.status}</span></td>
-                </tr>
-            `).join("");
-        }
-
-    } catch (err) {
-        console.error("Failed to load public metrics:", err);
-    }
-}
-
-async function loadHotspots() {
-    try {
-        const hotspots = await API.getHotspots();
-        CivicMap.initHotspotMap("hotspotMap", hotspots, async (id) => {
-            await handleMapUpvote(id);
-        });
-    } catch (err) {
-        console.error("Failed to load hotspots:", err);
-    }
-}
-
-// Global handler for map popup upvote
-window.handleMapUpvote = async function(complaintId) {
-    const user = API.getUser();
-    if (!user) {
-        alert("Please sign in or select a quick demo role to confirm civic issues.");
-        window.location.href = "login.html";
-        return;
-    }
-    try {
-        const res = await API.confirmComplaint(complaintId);
-        alert(`Thank you! Issue confirmed. Total citizen confirmations: ${res.upvotes}`);
-        await loadHotspots();
-        await loadPublicMetrics();
-    } catch (err) {
-        alert(err.message || "Could not confirm issue.");
+const CATEGORY_GUIDANCE = {
+    "Potholes & Road Damage": {
+        description: "Covers structural defects and surface damage on public roads, junctions, and pedestrian pathways that affect safe movement.",
+        examples: "Potholes, sunken road patches, cracked asphalt, damaged speed breakers, broken footpaths, or road cave-ins.",
+        supporting: "Exact street name or cross road, nearby landmark, approximate size/hazard description, and a clear daylight photograph."
+    },
+    "Garbage Accumulation": {
+        description: "Covers solid waste collection gaps and improper dumping in public areas, streets, and community collection points.",
+        examples: "Uncollected household waste piles, overflowing public bins, construction debris dumped roadside, or irregular pickup.",
+        supporting: "Location of the waste pile or bin, how long it has remained uncollected, and a photo showing the affected area."
+    },
+    "Broken Streetlights & Electrical": {
+        description: "Covers non-functional public street lighting and visible electrical hazards connected to civic lighting infrastructure.",
+        examples: "Dark street segments, flickering or broken streetlight lamps, damaged pole wiring, or hanging cables posing risk.",
+        supporting: "Road/cross-road location, approximate pole number if visible, time observed, and emergency flag if live wires are exposed."
+    },
+    "Blocked Drainage & Sewage": {
+        description: "Covers stormwater drains, underground sewers, and street-level water channels experiencing blockage, overflow, or damage.",
+        examples: "Overflowing sewage lines, clogged roadside drains, waterlogging after rain, or missing/damaged manhole covers.",
+        supporting: "Precise spot and nearest landmark, whether sewage is overflowing onto the road, and emergency flag for open manholes."
+    },
+    "Water Leakage & Supply": {
+        description: "Covers public drinking water supply interruptions, pipeline bursts, and visible leakage from municipal water lines.",
+        examples: "Burst water mains, continuous pipe leakage, low or irregular water supply, or damaged public taps and valves.",
+        supporting: "Street and ward details, whether clean water is actively wasting, and a clear photograph if the leak is visible."
+    },
+    "Public Health & Sanitation": {
+        description: "Covers hygiene, cleanliness, and vector-control concerns in shared public spaces that may affect community health.",
+        examples: "Stagnant water breeding sites, unclean public areas or toilets, dead animal disposal needs, or foul odour sources.",
+        supporting: "Specific public spot or locality, duration of the sanitation issue, and any immediate health concern for nearby residents."
     }
 };
 
-// Complaint Tracking Handlers
-async function handleTrackComplaint() {
-    const input = document.getElementById("trackInput");
-    if (!input || !input.value.trim()) {
-        alert("Please enter a valid complaint tracking ID.");
+document.addEventListener("DOMContentLoaded", () => {
+    syncAuthNav();
+    loadPublicSummary();
+    loadDepartmentsDirectory();
+    loadSystemFooter();
+    renderStatusLegend();
+
+    const params = new URLSearchParams(window.location.search);
+    const ref = params.get("track");
+    if (ref) {
+        const input = document.getElementById("trackInput");
+        if (input) input.value = ref;
+        lookupCase(ref);
+    }
+});
+
+function syncAuthNav() {
+    const user = API.getUser();
+    if (user && API.getToken()) {
+        const reg = document.getElementById("navRegisterLink");
+        const sign = document.getElementById("navSignInBtn");
+        if (reg) reg.style.display = "none";
+        if (sign) {
+            sign.textContent = "Open workspace";
+            sign.href = "portal.html";
+        }
+    }
+}
+
+function renderStatusLegend() {
+    const host = document.getElementById("landingStatusLegend");
+    if (host) host.innerHTML = UI.statusLegendHtml();
+}
+
+async function loadPublicSummary() {
+    const el = document.getElementById("liveSummaryStrip");
+    if (!el) return;
+    try {
+        const s = await API.getPublicSummary();
+        el.textContent = `Live portal record counts: ${s.total_complaints} recorded · ${s.pending_complaints} pending · ${s.in_progress_complaints} in progress · ${s.resolved_complaints} resolved`;
+    } catch {
+        el.textContent = "";
+    }
+}
+
+async function loadSystemFooter() {
+    const el = document.getElementById("footerSystemInfo");
+    if (!el) return;
+    try {
+        const h = await API.getHealth();
+        el.textContent = `Database: ${h.database.db_backend} · Triage: ${h.ai.gemini_configured ? "Gemini + Local ML" : "Local ML"}`;
+    } catch {
+        el.textContent = "";
+    }
+}
+
+async function loadDepartmentsDirectory() {
+    const container = document.getElementById("publicDeptList");
+    if (!container) return;
+    try {
+        const depts = await API.getDepartments();
+        if (!depts.length) {
+            container.innerHTML = `<p class="text-muted mt-3">No departments have been configured yet.</p>`;
+            return;
+        }
+        container.innerHTML = depts.map(d => {
+            const g = CATEGORY_GUIDANCE[d.category_name] || {
+                description: "Civic issues handled under this department's designated service scope.",
+                examples: "Report verifiable public-service problems relevant to this category.",
+                supporting: "Accurate location, ward, description, and optional photo evidence."
+            };
+            const ic = UI.categoryIconName(d.category_name);
+            const cc = UI.categoryColorClass(d.category_name);
+            return `
+                <article class="category-card ${cc}">
+                    <div class="category-card-head">
+                        <span class="category-icon-box" aria-hidden="true">${UI.icon(ic, "icon-lg")}</span>
+                        <div>
+                            <h3 style="font-size:15px; line-height:20px;">${UI.escape(d.category_name)}</h3>
+                            <div class="text-sm text-muted">Responsible department: ${UI.escape(d.name)}</div>
+                        </div>
+                    </div>
+                    <p>${UI.escape(g.description)}</p>
+                    <div class="category-meta">
+                        <div><strong>Examples of reportable issues:</strong> ${UI.escape(g.examples)}</div>
+                        <div><strong>Helpful supporting details:</strong> ${UI.escape(g.supporting)}</div>
+                    </div>
+                </article>`;
+        }).join("");
+    } catch (err) {
+        container.innerHTML = `
+            <div class="banner banner-error mt-3" style="grid-column:1/-1;">
+                ${UI.icon("alert")}
+                <div>
+                    <p>${UI.escape(err.message)}</p>
+                    <button type="button" class="btn btn-sm btn-secondary mt-2" onclick="loadDepartmentsDirectory()">Retry</button>
+                </div>
+            </div>`;
+    }
+}
+
+function handleTrackSubmit(e) {
+    e.preventDefault();
+    const uid = (document.getElementById("trackInput")?.value || "").trim().toUpperCase();
+    const errBox = document.getElementById("trackError");
+    if (!uid) {
+        errBox.style.display = "block";
+        errBox.innerHTML = `<div class="field-error">${UI.icon("alert")}<span>Enter a complaint reference ID to search.</span></div>`;
         return;
     }
-    await quickTrack(input.value.trim());
+    const url = new URL(window.location.href);
+    url.searchParams.set("track", uid);
+    window.history.replaceState({}, "", url);
+    lookupCase(uid);
 }
 
-async function quickTrack(uid) {
+async function lookupCase(uid) {
+    const btn = document.getElementById("trackBtn");
+    const errBox = document.getElementById("trackError");
+    const out = document.getElementById("trackResult");
+
+    errBox.style.display = "none";
+    out.style.display = "block";
+    out.innerHTML = UI.skeletonCase();
+    UI.setButtonLoading(btn, true, "Looking up...");
+
     try {
         const c = await API.trackComplaint(uid);
-        showTrackingModal(c);
+        const statusInfo = (UI.STATUS_MEANINGS || []).find(s => s.status === c.status);
+        out.innerHTML = `
+            <div class="panel panel-pad">
+                ${UI.caseHeader(c)}
+                ${statusInfo ? `
+                    <div class="context-note mb-4">
+                        <strong>Current status (${UI.escape(c.status)}):</strong> ${UI.escape(statusInfo.text)}
+                    </div>` : ""}
+                <div class="mb-4">
+                    <h3 class="mb-2">Complaint Description</h3>
+                    <p>${UI.escape(c.description)}</p>
+                </div>
+                <dl class="dl-grid mb-6">
+                    <div class="dl-item"><dt>Reference Number</dt><dd class="mono">${UI.escape(c.complaint_uid)}</dd></div>
+                    <div class="dl-item"><dt>Submission Date</dt><dd class="mono">${UI.formatDate(c.created_at)}</dd></div>
+                    <div class="dl-item"><dt>Category</dt><dd>${UI.escape(c.category)}</dd></div>
+                    <div class="dl-item"><dt>Assigned Department</dt><dd>${UI.escape(c.department_name || "Awaiting assignment")}</dd></div>
+                    <div class="dl-item"><dt>Ward / Area</dt><dd>${UI.escape(c.ward_name || "—")}</dd></div>
+                    <div class="dl-item"><dt>Address</dt><dd>${UI.escape(c.address || "—")}</dd></div>
+                </dl>
+                ${c.resolution_notes ? `
+                    <div class="banner banner-success mb-6">
+                        ${UI.icon("checkCircle")}
+                        <div>
+                            <div class="fw-600 text-sm mb-1">Public Resolution Note</div>
+                            <div>${UI.escape(c.resolution_notes)}</div>
+                        </div>
+                    </div>` : ""}
+                <div>
+                    <h3 class="mb-2">Status History &amp; Department Remarks</h3>
+                    <p class="text-sm text-muted mb-3">Chronological log of every recorded status update and public remark for this reference number.</p>
+                    ${UI.timeline(c.timeline || [])}
+                </div>
+            </div>`;
     } catch (err) {
-        alert(`Grievance not found: ${err.message}`);
-    }
-}
-
-function showTrackingModal(c) {
-    const modal = document.getElementById("trackingModal");
-    const titleEl = document.getElementById("modalTrackId");
-    const bodyEl = document.getElementById("modalTrackBody");
-
-    titleEl.innerText = `${c.complaint_uid} - Status Overview`;
-
-    const timelineHtml = (c.timeline || []).map(t => `
-        <div class="timeline-item">
-            <div class="timeline-dot"></div>
-            <div class="timeline-time">${t.changed_at}</div>
-            <div class="timeline-text">
-                <strong>${t.new_status}</strong>: ${t.remarks || 'Status updated'}
-            </div>
-        </div>
-    `).join("");
-
-    bodyEl.innerHTML = `
-        <div style="margin-bottom:1.25rem;">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-                <span class="status-pill status-${c.status.toLowerCase().replace(/\s+/g, '-')}">${c.status}</span>
-                <span class="priority-pill priority-${c.priority.toLowerCase()}">${c.priority} Priority</span>
-            </div>
-            <h3 style="font-size:1.15rem; margin-bottom:6px; color:var(--color-espresso);">${c.title}</h3>
-            <p style="color:var(--color-mocha); font-size:0.9rem; margin-bottom:10px;">${c.description}</p>
-            <div style="background:var(--color-bg); border:1px solid var(--color-sand); padding:10px; border-radius:8px; font-size:0.85rem;">
-                <div>📍 <strong>Location:</strong> ${c.address || ''} (${c.ward_name || ''})</div>
-                <div>🏢 <strong>Assigned Department:</strong> ${c.department_name || 'BBMP Central Triage'}</div>
-                <div>⏱️ <strong>SLA Resolution Target:</strong> ${c.sla_due_at || 'Standard target'}</div>
-            </div>
-        </div>
-        <div>
-            <h4 style="font-size:0.95rem; font-weight:700; margin-bottom:8px; color:var(--color-espresso);">Audit & Resolution Timeline</h4>
-            <div class="timeline">
-                ${timelineHtml || '<p style="color:var(--color-mocha); font-size:0.85rem;">No timeline events recorded yet.</p>'}
-            </div>
-        </div>
-    `;
-
-    modal.classList.add("active");
-}
-
-function closeTrackingModal() {
-    const modal = document.getElementById("trackingModal");
-    if (modal) modal.classList.remove("active");
-}
-
-// Quick Demo Login Helper for Evaluator Convenience
-async function quickLogin(email, password) {
-    try {
-        await API.login(email, password);
-        window.location.href = "portal.html";
-    } catch (err) {
-        alert("Demo login failed: " + err.message);
+        out.style.display = "none";
+        errBox.style.display = "block";
+        errBox.innerHTML = `
+            <div class="banner banner-error">
+                ${UI.icon("alert")}
+                <div>
+                    <p>${UI.escape(err.message)}</p>
+                    <button type="button" class="btn btn-sm btn-secondary mt-2" onclick="lookupCase('${UI.escape(uid)}')">Retry</button>
+                </div>
+            </div>`;
+    } finally {
+        UI.setButtonLoading(btn, false);
     }
 }

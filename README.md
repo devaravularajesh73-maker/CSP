@@ -1,124 +1,158 @@
-# CIVIX.AI — Agentic AI Community Complaint Management System
-> **Centralized Civic Grievance Triage, Smart Department Dispatch, and Public Transparency Portal for Bengaluru (BBMP)**  
-> *Namma Ooru, Namma Javabdari — Report. Track. Resolve.*
+# CivicCase — AI-Powered Community Complaint & Smart Civic Issue Management System
+
+A centralized, role-based web platform for reporting, analyzing, prioritizing, assigning, and resolving civic complaints across **Citizen**, **Department Staff**, and **Administrator** workflows.
+
+> **Academic Project Notice:** This application is a college Community Service Project prototype. It is not an official government portal.
 
 ---
 
-## 🌟 Overview
+## Core Features
 
-**CIVIX.AI** is an intelligent, bilingual civic complaint management website built according to the **CIVIX-AI Project Proposal & UI/UX Specification v1.0**. It empowers citizens to report community grievances (garbage accumulation, hazardous potholes, dark streetlights, drainage blockage, water leaks) with photographs and GPS geotagging. 
+### 1. Citizen Module
+- Citizen registration and JWT-based login (public registration creates citizen accounts only).
+- **Citizen Dashboard:** Displays personal status summary counts alongside **all community complaints** recorded in the portal (sanitized — no private citizen names, emails, or phone numbers). Clicking any row opens the read-only public status tracker.
+- **My Complaints:** Displays **only the logged-in citizen's own posted complaints** with search, status/emergency filters, full case details, photo evidence, location map, status timeline, and public resolution notes.
+- **Guided Submission:** Title, category (or auto-detect), description, priority (or auto-assess), emergency flag, ward/area, address, landmark, browser GPS / interactive Leaflet map pin, and optional photo evidence (`.jpg`, `.jpeg`, `.png`, `.webp`, max 10 MB).
 
-Designed with the **Neutral Elegance** design system (cream `#FFDBBB`, sand `#CCBEB1`, mocha `#997E67`, espresso `#664930`, and warm background `#FFFAF5`), the system combines:
-1. **Bilingual Agentic AI** (English & **ಕನ್ನಡ**): Evaluates text and image heuristics to predict categories with confidence scores.
-2. **Urgency & Risk Assessment**: Calculates priority scores (0–100) and maps them to strict SLA targets (6h to 72h).
-3. **Geospatial Duplicate Detection**: Uses Haversine distance ($\le 300\text{ m}$) to prevent redundant tickets while allowing residents to upvote existing issues.
-4. **Smart Department Routing**: Automatically allocates cases to the right municipal department and field specialists.
-5. **Field Proof-of-Work Verification**: Field staff upload completion proof photos before cases can be marked resolved.
-6. **Citizen Feedback & Dispute Reopening**: Citizens can accept resolutions with 5-star ratings or dispute and reopen cases.
-7. **Public Transparency Scorecard**: Interactive Leaflet + OpenStreetMap civic hotspot map and ward accountability metrics.
+### 2. Staff / Department Module
+- Role-based login (`department_officer` and `field_worker`) with department-scoped access.
+- Separate **Assigned to me** and **Department queue** views plus **Emergency** queue filtering.
+- Update complaint status (`Submitted`, `Pending`, `Under Review`, `Assigned`, `In Progress`, `Resolved`, `Rejected`), record public resolution notes/remarks, and optionally upload resolution proof photographs.
+- Department officers can assign department complaints to field staff.
 
----
+### 3. Administrator Module
+- System overview showing unassigned/ageing complaints, portal counts, and sortable department workload bars (with accessible table toggle).
+- Monitor and filter all registered complaints and emergency reports.
+- Assign complaints to departments and staff members.
+- Full CRUD management for **users** (citizens, department officers, field staff, administrators) and **departments**.
 
-## 🎨 UI/UX Design System ("Neutral Elegance")
-
-| Token / Color | Hex | Role | Where It Is Used |
-| :--- | :--- | :--- | :--- |
-| **Cream** | `#FFDBBB` | Highlight Surface | AI advisor callout, hero banner, active nav items, selected states |
-| **Sand** | `#CCBEB1` | Borders & Neutral Fill | Dividers, card borders, input borders, disabled controls, "Submitted" chip |
-| **Mocha** | `#997E67` | Secondary Accent | Icons, secondary metrics, non-urgent map markers, metadata text |
-| **Espresso** | `#664930` | Primary Brand | Primary buttons, navbar brand, headings, links, focus rings, table headers |
-| **Page BG** | `#FFFAF5` | Supporting Tint | Default warm page background |
-| **Body Text** | `#2B1D12` | Supporting Ink | Form values, body text (near-black brown) |
-
-### Semantic Lifecycle Status Chips (Section 19.7)
-- **Submitted**: `#CCBEB1` / `#2B1D12`
-- **AI Review**: `#FFDBBB` / `#664930`
-- **Assigned**: `#FFFFFF` / `#664930` (with mocha outline)
-- **In Progress**: `#F3D9A4` / `#5A3B00`
-- **Resolution Submitted**: `#D5E3E8` / `#24485A`
-- **Resolved**: `#D6E5CF` / `#2F5222`
-- **Closed**: `#664930` / `#FFFFFF`
-- **Reopened / Overdue / High Priority**: `#F4D3CB` / `#7A2A1A`
+### 4. AI-Assisted Complaint Analysis
+- **Google Gemini API Integration** (`backend/app/services/gemini_service.py`): Uses `GEMINI_API_KEY` and `GEMINI_MODEL` (default `gemini-flash-latest` with dynamic `/v1beta/models` auto-discovery) for classification, priority scoring, department recommendation, and image evidence analysis.
+- **Graceful Local ML Fallback:** Falls back automatically to the local scikit-learn `TfidfVectorizer` + `LogisticRegression` model, keyword priority scorer, and Pillow image analyzer when Gemini is unavailable.
+- **Duplicate Complaint Detection** (`POST /api/ai/duplicates`): TF-IDF cosine similarity + Jaccard overlap + category match + GPS Haversine proximity (<= 500 m) to suggest similar records for human review (never deletes complaints automatically).
+- **AI Status** (`GET /api/ai/status`): Reports configuration status without exposing any API key.
 
 ---
 
-## 🏗️ System Architecture
+## Project Structure
 
 ```
 AI-Community-Complaint-Management-System/
-├── backend/                  # Python FastAPI Backend
+├── .env                             # Single environment file (gitignored — never commit)
+├── backend/
 │   ├── app/
-│   │   ├── main.py           # FastAPI entrypoint, CORS & static frontend mounting
-│   │   ├── config.py         # App configuration & JWT settings
-│   │   ├── database.py       # Dual SQLite (zero-config) & MySQL engine
-│   │   ├── auth.py           # JWT Authentication & RBAC role guards
-│   │   ├── models/           # Pydantic request/response schemas
-│   │   ├── api/              # REST Endpoints (Auth, AI, Complaints, Admin, Public)
-│   │   ├── services/         # Lifecycle workflow, routing, and notifications
-│   │   └── ml/               # Bilingual ML model, dataset & inference
-│   ├── uploads/              # Photo evidence storage
-│   ├── requirements.txt      # Python dependencies
-│   └── run_backend.py        # Standalone server runner
-├── database/                 # Database Assets
-│   ├── schema.sql            # Production MySQL 8.0 DDL
-│   ├── seed_data.sql         # SQL seed statements
-│   └── community_complaints.db # Pre-seeded SQLite database
-├── frontend/                 # Responsive Civic Tech Web Application (HTML/CSS/JS)
-│   ├── index.html            # Public Dashboard, Hotspot Map, 3-Step Guide & Tracker
-│   ├── login.html            # Sign In, Registration, Password Toggle & 1-Click Role Switcher
-│   ├── portal.html           # Role-based workspace (Citizen, Admin, Officer, Worker)
-│   ├── css/styles.css        # Neutral Elegance design system & responsive styling
-│   └── js/
-│       ├── config.js         # API endpoints configuration
-│       ├── i18n.js           # Bilingual English & Kannada (ಕನ್ನಡ) switcher
-│       ├── api.js            # REST API wrapper
-│       ├── map.js            # Leaflet + OpenStreetMap integration with Neutral Elegance markers
-│       ├── landing.js        # Public metrics & live tracking logic
-│       └── portal.js         # 4-step wizard, AI transparency labels & triage logic
-└── docs/                     # Technical Documentation
-    ├── ARCHITECTURE.md       # Architectural blueprints & state machines
-    ├── API_DOCUMENTATION.md  # Comprehensive REST API reference
-    └── AI_METHODOLOGY.md     # Scikit-learn classifier, formulas & SLA matrix
+│   │   ├── main.py                  # FastAPI entrypoint, CORS & static frontend mount
+│   │   ├── config.py                # Env loader, paths, JWT, Supabase & Gemini settings
+│   │   ├── database.py              # Dual SQLite / Supabase PostgreSQL database layer
+│   │   ├── cache.py                 # Thread-safe TTL cache with automatic invalidation
+│   │   ├── auth.py                  # JWT issuance & RBAC guards
+│   │   ├── models/schemas.py        # Pydantic request/response models
+│   │   ├── api/                     # auth, complaints, ai, admin, public routers
+│   │   ├── services/                # complaint_service, routing_service, gemini_service, supabase_service
+│   │   └── ml/                      # classifier_service, dataset, train script, .joblib artifacts
+│   ├── uploads/                     # Local fallback upload directory
+│   ├── requirements.txt             # Python dependencies
+│   └── run_backend.py               # Server runner (defaults to http://127.0.0.1:8000)
+├── database/
+│   ├── schema.sql                   # SQLite 6-table DDL
+│   ├── seed_data.sql                # Default wards, departments & demo accounts
+│   ├── supabase_schema.sql          # PostgreSQL schema & indexes for Supabase
+│   ├── supabase_full_schema_and_seed.sql # Full PostgreSQL schema + seed snapshot
+│   ├── supabase_rls.sql             # Row Level Security policies for Supabase
+│   └── community_complaints.db      # Local SQLite database (offline fallback)
+├── frontend/
+│   ├── index.html                   # Public overview, civic info, guidelines, FAQ & tracker
+│   ├── login.html                   # Sign in & citizen registration
+│   ├── portal.html                  # Role-based workspace (Citizen / Staff / Admin)
+│   ├── css/design-system.css        # Civic-service stylesheet
+│   └── js/                          # config.js, api.js, ui.js, map.js, landing.js, portal.js
+├── docs/                            # ARCHITECTURE.md, API_DOCUMENTATION.md, AI_METHODOLOGY.md
+└── tests/                           # test_system.py, verify_live_server.py
 ```
 
 ---
 
-## ⚡ Quick Start Guide
+## Single `.env` Configuration (Supabase & Gemini)
 
-### 1. Requirements
-- Python 3.10+ (Python 3.13 tested)
-- Modern web browser (Chrome, Edge, Firefox)
+Keep **only one `.env` file** at the project root (`AI-Community-Complaint-Management-System/.env`). It is gitignored — never commit real keys.
 
-### 2. Install Dependencies
-```bash
-pip install -r backend/requirements.txt
+```env
+HOST=127.0.0.1
+PORT=8000
+
+SECRET_KEY=replace_with_a_strong_random_secret
+ACCESS_TOKEN_EXPIRE_MINUTES=1440
+
+# "supabase" for Supabase PostgreSQL + Storage, or "sqlite" for local offline mode
+DB_BACKEND=supabase
+
+# Supabase project settings (Dashboard -> Project Settings -> API / Database)
+SUPABASE_URL=https://YOUR_PROJECT_REF.supabase.co
+SUPABASE_ANON_KEY=
+SUPABASE_SERVICE_ROLE_KEY=
+SUPABASE_DB_URL=postgresql://postgres:URL_ENCODED_PASSWORD@db.YOUR_PROJECT_REF.supabase.co:5432/postgres
+SUPABASE_STORAGE_BUCKET=complaint-images
+
+# Optional: Google Gemini API
+GEMINI_API_KEY=
+GEMINI_MODEL=gemini-flash-latest
 ```
 
-### 3. Run the Backend & Website
-```bash
-python backend/run_backend.py
-```
-*The database automatically creates all tables and seeds BBMP wards, departments, test users, and complaints on first launch.*
-
-Open your browser to:
-- **Unified Website Portal:** `http://localhost:8000/`
-- **Interactive Swagger REST API Docs:** `http://localhost:8000/docs`
+> **Security:** Never expose `SUPABASE_SERVICE_ROLE_KEY`, `SUPABASE_DB_URL`, `SECRET_KEY`, or `GEMINI_API_KEY` in frontend code or public repositories.
 
 ---
 
-## 👥 Demo User Credentials (1-Click Login Available)
+## Supabase Setup Steps
 
-On the login page and portal, you can switch between any of the 4 roles with **one click** using the top quick-demo bar, or sign in manually:
-
-| Role | Email | Password | Responsibilities |
-| :--- | :--- | :--- | :--- |
-| **Chief Administrator** | `admin@bbmp.gov.in` | `admin123` | Oversees all BBMP wards, triages AI suggestions, dispatches departments & workers, monitors SLA alerts. |
-| **Citizen (Priya)** | `citizen@bengaluru.in` | `citizen123` | Submits grievances with GPS pin & photos, tracks status, upvotes community issues, rates resolutions. |
-| **Department Officer (Roads)** | `officer.roads@bbmp.gov.in` | `officer123` | Manages Road Infrastructure queue, allocates work to field workers, monitors ward SLAs. |
-| **Field Worker (Rajesh)** | `worker.rajesh@bbmp.gov.in` | `worker123` | Mobile-friendly view: accepts tasks, starts work, uploads completion proof photos, marks resolved. |
+1. **Create a Supabase Project** and copy your Project URL, publishable/anon key, service role/secret key, and PostgreSQL connection string into `.env`.
+   *(If your database password contains special characters like `@` or `#`, URL-encode them in `SUPABASE_DB_URL`.)*
+2. **Apply the Schema & Seed Data** in Supabase **SQL Editor → New Query**:
+   - Run `database/supabase_full_schema_and_seed.sql` (or `database/supabase_schema.sql` for a fresh empty schema).
+3. **Apply Row Level Security (RLS)**:
+   - Run `database/supabase_rls.sql` in the SQL Editor.
+   - Public anon/publishable keys can only read `wards` and `departments`; private tables (`users`, `complaints`, `complaint_images`, `status_history`) are locked down so all access goes through the FastAPI backend's JWT + RBAC checks.
+4. **Create Storage Bucket**:
+   - Create a public bucket named `complaint-images` (10 MB limit; MIME types: `image/jpeg`, `image/png`, `image/webp`).
+   - Uploaded complaint photos and resolution proofs are stored in this bucket when Supabase is reachable, with automatic local `/uploads/` fallback if unavailable.
 
 ---
 
-## 🌐 Bilingual Support (English & ಕನ್ನಡ)
+## How to Run
 
-Click the **ಕನ್ನಡ / English** toggle button in the top navigation bar at any time to instantly translate the entire interface, instructions, forms, and status badges between English and Kannada.
+### 1. Install Dependencies
+```powershell
+cd "d:\CSP 1\AI-Community-Complaint-Management-System"
+python -m pip install -r backend\requirements.txt
+```
+
+### 2. Start the Application
+```powershell
+python backend\run_backend.py
+```
+
+### 3. Open in Browser
+- **Public Portal & Tracker:** `http://127.0.0.1:8000/`
+- **Login / Register:** `http://127.0.0.1:8000/login.html`
+- **Role Portal:** `http://127.0.0.1:8000/portal.html`
+- **API Docs (Swagger):** `http://127.0.0.1:8000/docs`
+
+### 4. Run Tests
+```powershell
+python tests\test_system.py
+```
+*(With the server running on port 8000:)*
+```powershell
+python tests\verify_live_server.py
+```
+
+---
+
+## Local Evaluation Accounts
+
+| Role | Email | Password |
+| :--- | :--- | :--- |
+| **Administrator** | `admin@bbmp.gov.in` | `admin123` |
+| **Citizen** | `citizen@bengaluru.in` | `citizen123` |
+| **Department Officer (Roads)** | `officer.roads@bbmp.gov.in` | `officer123` |
+| **Field Staff (Roads)** | `worker.rajesh@bbmp.gov.in` | `worker123` |
+| **Field Staff (SWM)** | `worker.suresh@bbmp.gov.in` | `worker123` |

@@ -4,249 +4,374 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CIVIX.AI — Agentic AI Community Complaint Management System</title>
-    <!-- Google Fonts: Inter & Noto Sans Kannada -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Kannada:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <!-- Leaflet CSS -->
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-    <link rel="icon" type="image/png" href="assets/project-emblem.png">
-    <link rel="stylesheet" href="css/styles.css?v=20261206i">
-    <link rel="stylesheet" href="css/premium-smartcity.css?v=20261206i">
+    <title>CivicCase — Community Complaint &amp; Smart Civic Issue Management System</title>
+    <link rel="stylesheet" href="css/design-system.css">
 </head>
 
 <body>
-
-    <!-- Accessible Skip to Content Link -->
     <a href="#main-content" class="skip-link">Skip to main content</a>
 
-    <!-- Demo Role Switcher Bar for Quick Demonstration -->
-    <div class="demo-role-bar">
-        <span>⚡ <strong>Quick Demo Access:</strong> Switch roles instantly:</span>
-        <button class="demo-pill" onclick="quickLogin('admin@bbmp.gov.in', 'admin123')">👔 Chief Administrator</button>
-        <button class="demo-pill" onclick="quickLogin('citizen@bengaluru.in', 'citizen123')">🧑 Priya (Citizen)</button>
-        <button class="demo-pill" onclick="quickLogin('officer.roads@bbmp.gov.in', 'officer123')">📋 Officer Ramesh (Roads)</button>
-        <button class="demo-pill" onclick="quickLogin('worker.rajesh@bbmp.gov.in', 'worker123')">🛠️ Rajesh (Field Worker)</button>
-    </div>
-
-    <!-- Navigation Header -->
-    <header class="navbar">
-        <div class="nav-container">
+    <header class="topbar">
+        <div class="tricolour-bar" aria-hidden="true">
+            <span class="tc-saffron"></span>
+            <span class="tc-white"></span>
+            <span class="tc-green"></span>
+        </div>
+        <div class="wrap-public topbar-inner">
             <a href="index.html" class="brand">
-                <img src="assets/project-logo.png" alt="Community Complaint Management System" class="civix-project-logo-img">
-                <div class="brand-text">
-                    <h1 data-i18n="appName">CIVIX.AI</h1>
-                    <span data-i18n="tagline">Namma Ooru, Namma Javabdari — Report. Track. Resolve.</span>
-                </div>
+                <span class="brand-mark" aria-hidden="true">
+                    <svg class="icon icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3 21h18"/>
+                        <path d="M5 21V9l7-4 7 4v12"/>
+                        <line x1="9" y1="21" x2="9" y2="13"/>
+                        <line x1="15" y1="21" x2="15" y2="13"/>
+                        <line x1="9" y1="13" x2="15" y2="13"/>
+                    </svg>
+                </span>
+                <span>
+                    CivicCase
+                    <span class="brand-sub">Community Complaint &amp; Civic Issue Record</span>
+                </span>
             </a>
-            <nav class="nav-links">
-                <a href="index.html" class="nav-link active" data-i18n="navHome">Public Dashboard</a>
-                <a href="#hotspots-section" class="nav-link" data-i18n="navHotspots">Hotspot Map</a>
-                <a href="#tracking-section" class="nav-link" data-i18n="navTrack">Track Issue</a>
-                <a href="portal.html" class="btn btn-sm btn-outline-primary" data-i18n="navPortal">Portal</a>
-                <a href="login.html" id="authNavBtn" class="btn btn-sm btn-primary" data-i18n="navLogin">Sign In</a>
-                <div id="indexLangSelectContainer"></div>
+
+            <nav class="topnav" aria-label="Primary">
+                <a href="index.html" class="active">Overview</a>
+                <a href="#about">About</a>
+                <a href="#services">Services</a>
+                <a href="#how-it-works">Process</a>
+                <a href="#guidelines">Guidelines</a>
+                <a href="#track">Track</a>
+                <a href="#faq">FAQ</a>
+                <span class="nav-sep" aria-hidden="true"></span>
+                <a href="login.html?tab=register" id="navRegisterLink">Register</a>
+                <a href="login.html" id="navSignInBtn" class="btn btn-sm btn-primary">Sign in</a>
             </nav>
         </div>
     </header>
 
-    <!-- Hero Section -->
-    <section class="hero" id="main-content">
-        <div class="hero-inner">
-            <div class="hero-pill">
-                <span>🤖 Powered by Bilingual Agentic AI (English & ಕನ್ನಡ)</span>
+    <main id="main-content">
+        <!-- Hero / Overview -->
+        <section class="landing-hero">
+            <div class="wrap-public">
+                <span class="section-kicker">Public Grievance &amp; Civic Administration Portal</span>
+                <h1 class="landing-title">Report a local civic issue and follow its official record until resolution.</h1>
+                <p class="landing-lead">
+                    CivicCase provides a structured digital record for reporting everyday municipal problems such as
+                    road damage, waste accumulation, water leakage, drainage blockages, non-functional streetlights,
+                    and public sanitation issues. Every complaint receives a unique reference number and a dated
+                    status timeline from submission through departmental action and resolution.
+                </p>
+                <div class="row-gap">
+                    <a href="portal.html?view=new" class="btn btn-primary btn-touch">Report an issue</a>
+                    <a href="#track" class="btn btn-secondary btn-touch">Track a complaint</a>
+                    <a href="#guidelines" class="btn btn-tertiary btn-touch">Read citizen guidelines</a>
+                </div>
+                <div id="liveSummaryStrip" class="text-sm text-muted num mt-6"></div>
             </div>
-            <h2 data-i18n="heroTitle">Smarter, Accountable Civic Solutions for Bengaluru</h2>
-            <p data-i18n="heroSubtitle">
-                Report garbage accumulation, dangerous potholes, broken streetlights, blocked drainage and water leaks.
-                AI-assisted agents classify complaints, estimate urgency, identify duplicates and route cases to the right department.
+        </section>
+
+        <!-- About the Portal & Objectives -->
+        <section class="wrap-public mt-8" id="about" aria-labelledby="about-heading">
+            <div class="two-col-info">
+                <div>
+                    <span class="section-kicker">About the Portal</span>
+                    <h2 id="about-heading" class="mb-3">Purpose of the Civic Complaint Management System</h2>
+                    <p class="text-muted mb-3">
+                        This system is a centralized web application designed to help citizens submit local civic
+                        complaints online, attach supporting location details and photographs, and monitor how each
+                        complaint progresses through the responsible municipal department.
+                    </p>
+                    <p class="text-muted mb-3">
+                        In traditional manual reporting, residents often have difficulty identifying which department
+                        handles an issue, whether a complaint was formally logged, or what action has been taken.
+                        CivicCase addresses these gaps by keeping a single timestamped case file shared across the
+                        citizen, assigned department staff, and system administrator.
+                    </p>
+                    <p class="text-muted mb-3">
+                        When a complaint is filed, the portal applies automated text- and image-assisted triage to
+                        suggest a category, priority level, and responsible department, while also flagging potentially
+                        similar active records for review. Final routing, investigation, status updates, and closure
+                        decisions always remain under authorized staff and administrative oversight.
+                    </p>
+                    <p class="text-muted">
+                        Every change of status and public remark is recorded chronologically on the case timeline,
+                        supporting transparency and accountability across the full complaint lifecycle.
+                    </p>
+                </div>
+
+                <div class="panel panel-pad">
+                    <span class="section-kicker">Core Objectives</span>
+                    <h3 class="mb-3">What the platform aims to support</h3>
+                    <ul class="objective-list">
+                        <li>
+                            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                            <span><strong>Simpler complaint submission:</strong> A guided single-page form for title, category, description, ward/address, optional GPS pin, and photo evidence.</span>
+                        </li>
+                        <li>
+                            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                            <span><strong>Clear citizen–department communication:</strong> Public remarks and resolution notes appear directly on the complaint timeline.</span>
+                        </li>
+                        <li>
+                            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                            <span><strong>Centralized complaint records:</strong> All complaints, images, assignments, and history entries are stored in one structured database.</span>
+                        </li>
+                        <li>
+                            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                            <span><strong>Structured monitoring:</strong> Role-based views allow citizens, department staff, and administrators to monitor queues and emergency flags.</span>
+                        </li>
+                        <li>
+                            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                            <span><strong>Accountability in handling:</strong> Every assignment and status change records the responsible actor and timestamp.</span>
+                        </li>
+                        <li>
+                            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                            <span><strong>Transparent status tracking:</strong> Anyone with a complaint reference ID can verify its current status and public timeline without exposing private contact details.</span>
+                        </li>
+                        <li>
+                            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                            <span><strong>Preserved complaint history:</strong> Citizens retain access to their complete history of submitted complaints and recorded resolutions.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services and Complaint Categories -->
+        <section class="info-band mt-8" id="services" aria-labelledby="services-heading">
+            <div class="wrap-public">
+                <span class="section-kicker">Services &amp; Civic Categories</span>
+                <h2 id="services-heading" class="mb-2">Supported complaint categories and departments</h2>
+                <p class="section-intro mb-6">
+                    The portal accepts complaints under the six civic service categories maintained in the system
+                    directory. Below is guidance on the issues covered by each category and the details that help
+                    the assigned department verify and address the report.
+                </p>
+                <div id="publicDeptList" class="category-detail-grid">
+                    <div class="category-card"><div class="skeleton" style="width:65%; margin-bottom:10px;"></div><div class="skeleton" style="width:90%;"></div></div>
+                    <div class="category-card"><div class="skeleton" style="width:60%; margin-bottom:10px;"></div><div class="skeleton" style="width:85%;"></div></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- How It Works (9-step lifecycle) -->
+        <section class="wrap-public mt-8" id="how-it-works" aria-labelledby="how-heading">
+            <span class="section-kicker">Complaint Lifecycle</span>
+            <h2 id="how-heading" class="mb-2">How a complaint is processed</h2>
+            <p class="section-intro mb-6">
+                Every grievance follows a documented sequence across the Citizen, Department Staff, and Administrator
+                modules. The exact status is updated in the database at each stage.
             </p>
-            <div class="hero-cta">
-                <a href="portal.html?tab=new" class="btn btn-lg btn-accent" data-i18n="btnReportIssue">Report a Civic Issue</a>
-                <a href="#hotspots-section" class="btn btn-lg btn-secondary" data-i18n="btnExploreHotspots">View Live Hotspot Map</a>
+            <ol class="lifecycle-grid">
+                <li class="lifecycle-step">
+                    <span class="lifecycle-num">STEP 01</span>
+                    <h3>Citizen registration &amp; sign in</h3>
+                    <p>Create a citizen account with your name, email address, password, and ward/area. Existing users sign in with their registered credentials.</p>
+                </li>
+                <li class="lifecycle-step">
+                    <span class="lifecycle-num">STEP 02</span>
+                    <h3>Complaint submission</h3>
+                    <p>Provide a clear title, description, street address, optional landmark or GPS map pin, emergency flag if hazardous, and an optional photograph (JPG, PNG, or WEBP up to 10 MB).</p>
+                </li>
+                <li class="lifecycle-step">
+                    <span class="lifecycle-num">STEP 03</span>
+                    <h3>Reference ID generation</h3>
+                    <p>Upon submission, the portal saves the record and generates a unique reference ID (for example, <span class="mono">CMP-2026-1001</span>) for tracking.</p>
+                </li>
+                <li class="lifecycle-step">
+                    <span class="lifecycle-num">STEP 04</span>
+                    <h3>Initial review &amp; AI triage</h3>
+                    <p>Automated triage assists by suggesting a category, priority level, target response window, and matching department. Emergency reports are highlighted for urgent review.</p>
+                </li>
+                <li class="lifecycle-step">
+                    <span class="lifecycle-num">STEP 05</span>
+                    <h3>Department assignment</h3>
+                    <p>The complaint is routed to the responsible department queue. Administrators or department officers can review, reassign departments, or allocate field staff.</p>
+                </li>
+                <li class="lifecycle-step">
+                    <span class="lifecycle-num">STEP 06</span>
+                    <h3>Investigation &amp; field action</h3>
+                    <p>Assigned staff review the description, attached photo evidence, and map location before inspecting the site and initiating corrective work.</p>
+                </li>
+                <li class="lifecycle-step">
+                    <span class="lifecycle-num">STEP 07</span>
+                    <h3>Status updates</h3>
+                    <p>Staff update the status as work advances (such as Pending, Under Review, Assigned, or In Progress) and record public remarks explaining the action taken.</p>
+                </li>
+                <li class="lifecycle-step">
+                    <span class="lifecycle-num">STEP 08</span>
+                    <h3>Resolution documentation</h3>
+                    <p>Once work is completed, staff record public resolution notes, optionally upload a resolution proof photograph, and mark the complaint as Resolved (or Rejected with a documented reason).</p>
+                </li>
+                <li class="lifecycle-step">
+                    <span class="lifecycle-num">STEP 09</span>
+                    <h3>Citizen tracking &amp; history</h3>
+                    <p>Citizens view their full complaint history in the portal and can also look up public status progress anytime using the reference number below.</p>
+                </li>
+            </ol>
+
+            <div class="panel panel-pad mt-6">
+                <h3 class="mb-3">Understanding complaint statuses</h3>
+                <p class="text-sm text-muted mb-3">These are the exact status values recorded by the backend and reflected on citizen, staff, and administrator dashboards.</p>
+                <div id="landingStatusLegend"></div>
             </div>
+        </section>
 
-            <!-- Public Tracker Search Box -->
-            <div class="search-card" id="tracking-section">
-                <input type="text" id="trackInput" class="search-input"
-                    placeholder="Enter Complaint Tracking ID (e.g. CMP-2026-1001)..." data-i18n="searchPlaceholder">
-                <button class="btn btn-primary" onclick="handleTrackComplaint()" data-i18n="btnSearch">Track Status</button>
-            </div>
-
-            <!-- 3-Step "How It Works" per UI/UX Specification Section 19.5 -->
-            <div style="display:flex; justify-content:center; gap:2rem; margin-top:2.5rem; flex-wrap:wrap;">
-                <div style="text-align:center; max-width:220px; background:#FFFFFF; padding:1.2rem; border-radius:12px; border:1px solid #CCBEB1; box-shadow:0 1px 3px rgba(43,29,18,0.05);">
-                    <div style="font-size:2rem; margin-bottom:0.4rem;">📝</div>
-                    <h4 style="font-weight:700; color:#664930; margin-bottom:0.25rem;" data-i18n="stepReport">Report</h4>
-                    <p style="font-size:0.82rem; color:#997E67; line-height:1.4;" data-i18n="stepReportDesc">Describe your issue with text, photo and location in under 2 mins</p>
-                </div>
-                <div style="text-align:center; max-width:220px; background:#FFFFFF; padding:1.2rem; border-radius:12px; border:1px solid #CCBEB1; box-shadow:0 1px 3px rgba(43,29,18,0.05);">
-                    <div style="font-size:2rem; margin-bottom:0.4rem;">🤖</div>
-                    <h4 style="font-weight:700; color:#664930; margin-bottom:0.25rem;" data-i18n="stepAIRoutes">AI Routes</h4>
-                    <p style="font-size:0.82rem; color:#997E67; line-height:1.4;" data-i18n="stepAIRoutesDesc">Specialized agents classify, estimate urgency and assign teams</p>
-                </div>
-                <div style="text-align:center; max-width:220px; background:#FFFFFF; padding:1.2rem; border-radius:12px; border:1px solid #CCBEB1; box-shadow:0 1px 3px rgba(43,29,18,0.05);">
-                    <div style="font-size:2rem; margin-bottom:0.4rem;">✅</div>
-                    <h4 style="font-weight:700; color:#664930; margin-bottom:0.25rem;" data-i18n="stepResolved">Resolved</h4>
-                    <p style="font-size:0.82rem; color:#997E67; line-height:1.4;" data-i18n="stepResolvedDesc">Track resolution with photo proof and confirm or reopen</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Live Statistics Metric Bar -->
-    <section class="stats-grid">
-        <div class="stat-card">
-            <span class="stat-header" data-i18n="statTotal">Total Grievances</span>
-            <span class="stat-number" id="statTotalCount">--</span>
-            <span class="stat-sub">Across 10 BBMP Wards</span>
-        </div>
-        <div class="stat-card">
-            <span class="stat-header" data-i18n="statResolved">Issues Resolved</span>
-            <span class="stat-number" id="statResolvedCount" style="color:#2F5222;">--</span>
-            <span class="stat-sub" id="statRatePercent">--% Completion Rate</span>
-        </div>
-        <div class="stat-card">
-            <span class="stat-header" data-i18n="statActive">In Progress / Backlog</span>
-            <span class="stat-number" id="statActiveCount" style="color:#997E67;">--</span>
-            <span class="stat-sub">Active Field Operations</span>
-        </div>
-        <div class="stat-card">
-            <span class="stat-header" data-i18n="statSatisfaction">Citizen Satisfaction</span>
-            <span class="stat-number" id="statRating">4.8 / 5</span>
-            <span class="stat-sub">⭐ Verified Resident Ratings</span>
-        </div>
-    </section>
-
-    <!-- Hotspot Map Section -->
-    <section class="container" id="hotspots-section">
-        <div class="section-header">
-            <div>
-                <h3 data-i18n="navHotspots">Interactive Civic Hotspot Map</h3>
-                <p>Live geospatial clustering of open complaints across BBMP municipal wards (Leaflet & OpenStreetMap)</p>
-            </div>
-            <div style="display:flex; gap:0.5rem; align-items:center; flex-wrap:wrap;">
-                <button type="button" class="btn btn-sm btn-primary" onclick="CivicMap.centerOnHotspotGps(true)">
-                    🎯 Track My Live GPS
-                </button>
-                <span style="font-size:0.8rem; color:#997E67; font-weight:600;">Legend:</span>
-                <span class="priority-pill priority-urgent">Urgent</span>
-                <span class="priority-pill priority-high">High</span>
-                <span class="priority-pill priority-medium">Medium</span>
-                <span class="priority-pill priority-low">Low</span>
-            </div>
-        </div>
-
-        <div id="hotspotLiveGpsCard" class="card" style="padding:0.65rem 1rem; margin-bottom:0.85rem; background:#FFFAF5; border:1px solid #CCBEB1; font-size:0.82rem; color:#2B1D12;">
-            📡 <strong>Current GPS Location:</strong> <span id="hotspotGpsStatus">Click "🎯 Track My Live GPS" or click anywhere on the map to extract your Ward &amp; Municipal Zone</span>
-        </div>
-
-        <div class="card" style="padding:0.75rem;">
-            <div id="hotspotMap"></div>
-        </div>
-
-        <!-- Public Dashboard: Donut Graph + Bar Graph paired with GPS Hotspot Map -->
-        <div class="civic-dashboard-visuals-2col" style="margin-top:1.25rem;">
-            <div class="card civic-visual-card">
-                <div class="civic-visual-header">
-                    <h4>🍩 Active Civic Status (Donut Graph)</h4>
-                </div>
-                <div id="publicStatusDonut" class="civic-chart-box"></div>
-            </div>
-            <div class="card civic-visual-card">
-                <div class="civic-visual-header">
-                    <h4>📊 Grievances by Ward (Bar Graph)</h4>
-                </div>
-                <div id="publicWardBar" class="civic-chart-box"></div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Transparency & Municipal Performance Section -->
-    <section class="container">
-        <div class="section-header">
-            <div>
-                <h3 data-i18n="btnPublicScorecard">Municipal Transparency Scorecard</h3>
-                <p>Real-time department accountability metrics and ward distribution</p>
-            </div>
-        </div>
-
-        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap:1.5rem;">
-            <!-- Category Distribution Card (Bar Graph) -->
-            <div class="card">
-                <h4 style="font-size:1.1rem; margin-bottom:1rem; font-weight:700; color:#664930;">📊 Grievances by Category (Bar Graph)</h4>
-                <div id="categoryProgressContainer">
-                    <!-- Populated with SVG Bar Graph via landing.js -->
+        <!-- Citizen Guidelines -->
+        <section class="info-band mt-8" id="guidelines" aria-labelledby="guidelines-heading">
+            <div class="wrap-public">
+                <span class="section-kicker">Citizen Guidelines</span>
+                <h2 id="guidelines-heading" class="mb-2">How to submit a clear and actionable complaint</h2>
+                <p class="section-intro mb-6">
+                    Following these guidelines helps the assigned department verify the issue accurately without
+                    unnecessary delays caused by incomplete descriptions or unclear locations.
+                </p>
+                <div class="guidelines-grid">
+                    <div class="guideline-box">
+                        <h3>What constitutes a valid civic complaint</h3>
+                        <p>Report public infrastructure, utility, sanitation, or safety problems affecting a street, ward, or shared public area—such as potholes, uncollected garbage, broken streetlights, overflowing drains, water leaks, or unsanitary public spaces.</p>
+                    </div>
+                    <div class="guideline-box">
+                        <h3>How to write a useful description</h3>
+                        <p>State specifically what is damaged or unaddressed, how long it has been noticed, and whether it creates a hazard for pedestrians, traffic, or residents. Avoid vague single-word entries such as “fix road” or “problem here”.</p>
+                    </div>
+                    <div class="guideline-box">
+                        <h3>Providing an accurate location</h3>
+                        <p>Select the correct ward/area, enter the street name and cross road, and add a recognizable landmark (school, junction, bus stop, or park). Where possible, use the browser GPS button or place the map pin directly on the affected spot.</p>
+                    </div>
+                    <div class="guideline-box">
+                        <h3>Uploading relevant photographs</h3>
+                        <p>Clear, daylight photographs showing both the issue and its immediate surroundings make verification easier. Accepted formats are JPG, PNG, and WEBP up to 10 MB per file. Photo upload is optional but recommended.</p>
+                    </div>
+                    <div class="guideline-box">
+                        <h3>What information to avoid</h3>
+                        <p>Do not include sensitive personal information (such as Aadhaar numbers, bank details, or private passwords) inside complaint titles, descriptions, or public notes. Keep remarks factual and focused on the civic issue.</p>
+                    </div>
+                    <div class="guideline-box">
+                        <h3>Tracking and emergency use</h3>
+                        <p>Save your reference ID after filing to check updates under <strong>My complaints</strong> or in the public tracker. Mark a complaint as an <strong>Emergency</strong> only for immediate safety risks such as open manholes, live exposed wires, or major road cave-ins.</p>
+                    </div>
                 </div>
             </div>
+        </section>
 
-            <!-- Ward Backlog Table Card -->
-            <div class="card">
-                <h4 style="font-size:1.1rem; margin-bottom:1rem; font-weight:700; color:#664930;">BBMP Ward Performance</h4>
-                <div class="table-responsive">
-                    <table class="civic-table">
-                        <thead>
-                            <tr>
-                                <th>Ward</th>
-                                <th>Zone</th>
-                                <th>Total Issues</th>
-                            </tr>
-                        </thead>
-                        <tbody id="wardTableBody">
-                            <!-- Populated dynamically -->
-                        </tbody>
-                    </table>
+        <!-- Track a Complaint -->
+        <section class="wrap-public mt-8" id="track" aria-labelledby="track-heading">
+            <div class="wrap-form">
+                <span class="section-kicker">Public Status Lookup</span>
+                <h2 id="track-heading" class="mb-2">Track a complaint by reference ID</h2>
+                <p class="text-muted mb-4">
+                    Enter your unique complaint reference number to view its submission date, current status,
+                    assigned department, public department remarks, resolution information, and dated status
+                    history. Private citizen contact details are never displayed publicly.
+                </p>
+                <form onsubmit="handleTrackSubmit(event)" class="row-gap" novalidate>
+                    <label for="trackInput" class="sr-only">Complaint reference ID</label>
+                    <input type="text" id="trackInput" class="input mono" style="flex:1; min-width:220px;" placeholder="Example: CMP-2026-1001" autocomplete="off">
+                    <button type="submit" id="trackBtn" class="btn btn-primary btn-touch">Look up case</button>
+                </form>
+                <div id="trackError" class="mt-3" style="display:none;"></div>
+                <div id="trackResult" class="mt-6" style="display:none;"></div>
+            </div>
+        </section>
+
+        <!-- Frequently Asked Questions -->
+        <section class="info-band mt-8" id="faq" aria-labelledby="faq-heading">
+            <div class="wrap-public">
+                <span class="section-kicker">Frequently Asked Questions</span>
+                <h2 id="faq-heading" class="mb-2">Answers about using the portal</h2>
+                <p class="section-intro mb-6">
+                    These answers reflect the actual features implemented in the current system.
+                </p>
+                <div class="faq-list">
+                    <details class="faq-item">
+                        <summary>Do I need an account to submit a civic complaint?</summary>
+                        <div class="faq-body">Yes. Submitting a complaint requires signing in with a registered citizen account so that each record is linked securely to its owner and can be tracked inside your workspace. Public visitors can still look up status updates using a complaint reference ID.</div>
+                    </details>
+                    <details class="faq-item">
+                        <summary>How do I create a citizen account, and can I register as staff?</summary>
+                        <div class="faq-body">Open the <strong>Register</strong> tab on the sign-in page and enter your full name, email address, ward/area, optional phone number, and a password (minimum 6 characters). Public registration creates citizen accounts only. Department officer, field staff, and administrator accounts are created and managed exclusively by an administrator.</div>
+                    </details>
+                    <details class="faq-item">
+                        <summary>How is the complaint reference number generated?</summary>
+                        <div class="faq-body">Immediately after you submit the form, the backend creates a unique reference ID in the format <span class="mono">CMP-YEAR-XXXX</span>. It is displayed on the confirmation screen, stored in your complaint list, and used for public status tracking.</div>
+                    </details>
+                    <details class="faq-item">
+                        <summary>What is the difference between the Citizen Dashboard and My Complaints?</summary>
+                        <div class="faq-body">Once signed in, the <strong>Dashboard</strong> gives an overview of community complaints recorded across the portal (without showing private citizen contact details) alongside your own status summary counts. <strong>My complaints</strong> displays only the complaints submitted from your own account so you can filter and open your full personal records.</div>
+                    </details>
+                    <details class="faq-item">
+                        <summary>How is a complaint assigned to a department?</summary>
+                        <div class="faq-body">Automated triage recommends a category, priority level, and matching department when you submit a complaint. Administrators and department officers can also review the recommendation, assign or reassign the department, and allocate an individual field staff member.</div>
+                    </details>
+                    <details class="faq-item">
+                        <summary>What do the status updates and remarks mean?</summary>
+                        <div class="faq-body">Every time a complaint is filed, assigned, or updated, an entry is added to its chronological status timeline with a date, time, and public remark. Typical states progress from <strong>Submitted</strong> and <strong>Assigned</strong> to <strong>In Progress</strong> and finally <strong>Resolved</strong> (or <strong>Rejected</strong> with a documented explanation).</div>
+                    </details>
+                    <details class="faq-item">
+                        <summary>What supporting files can I upload with a complaint?</summary>
+                        <div class="faq-body">You may attach one photograph as evidence when submitting a complaint. Accepted image formats are <strong>JPG, PNG, and WEBP</strong> with a maximum file size of <strong>10 MB</strong>. Authorized staff can also attach resolution proof photographs when updating or closing a case.</div>
+                    </details>
+                    <details class="faq-item">
+                        <summary>How do I view resolution details once work is finished?</summary>
+                        <div class="faq-body">Open the complaint from <strong>My complaints</strong> or enter its reference ID in the public tracker. Public resolution notes recorded by the department appear in a highlighted banner above the timeline, and any resolution proof photo is shown in the Evidence section of your case file.</div>
+                    </details>
+                    <details class="faq-item">
+                        <summary>Does the portal send SMS, email, or push notifications?</summary>
+                        <div class="faq-body">Automated SMS, email, and push notifications are not part of the current implementation. Please check your portal dashboard or look up your reference ID to view the latest status updates.</div>
+                    </details>
+                    <details class="faq-item">
+                        <summary>Can I update my profile or delete a submitted complaint myself?</summary>
+                        <div class="faq-body">Self-service profile editing and citizen deletion of submitted complaints are not supported in the current version to preserve audit integrity. Contact your system administrator if account details or roles require correction.</div>
+                    </details>
                 </div>
             </div>
-        </div>
+        </section>
+    </main>
 
-        <!-- Recent Activity Feed -->
-        <div class="card" style="margin-top:1.5rem;">
-            <h4 style="font-size:1.1rem; margin-bottom:1rem; font-weight:700; color:#664930;">Recent Verified Activity Feed</h4>
-            <div class="table-responsive">
-                <table class="civic-table">
-                    <thead>
-                        <tr>
-                            <th data-i18n="thId">Tracking ID</th>
-                            <th data-i18n="thTitle">Issue</th>
-                            <th data-i18n="thCategory">Category</th>
-                            <th data-i18n="thWard">Ward</th>
-                            <th data-i18n="thPriority">Priority</th>
-                            <th data-i18n="thStatus">Status</th>
-                        </tr>
-                    </thead>
-                    <tbody id="recentActivityBody">
-                        <!-- Populated dynamically -->
-                    </tbody>
-                </table>
+    <footer class="site-footer">
+        <div class="wrap-public">
+            <div class="footer-grid">
+                <div>
+                    <div class="fw-600 mb-2" style="color:var(--text);">CivicCase — AI-Powered Community Complaint &amp; Smart Civic Issue Management System</div>
+                    <p class="text-sm mb-3">
+                        A structured civic grievance platform supporting citizen reporting, department processing,
+                        administrative oversight, and AI-assisted triage with transparent status timelines.
+                    </p>
+                    <div class="disclaimer-bar">
+                        <strong>Academic Project Notice:</strong> CivicCase is a college Community Service Project
+                        prototype. It is not an official Government of India, state, or municipal portal.
+                    </div>
+                </div>
+                <div>
+                    <div class="footer-heading">Portal Navigation</div>
+                    <ul class="footer-links">
+                        <li><a href="#about">About the Portal</a></li>
+                        <li><a href="#services">Services &amp; Categories</a></li>
+                        <li><a href="#how-it-works">How It Works</a></li>
+                        <li><a href="#guidelines">Citizen Guidelines</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <div class="footer-heading">Quick Actions</div>
+                    <ul class="footer-links">
+                        <li><a href="#track">Track a Complaint</a></li>
+                        <li><a href="#faq">Frequently Asked Questions</a></li>
+                        <li><a href="login.html">Sign In</a></li>
+                        <li><a href="login.html?tab=register">Citizen Registration</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="between text-sm">
+                <span>Role-based access: Citizen · Department Staff · Administrator</span>
+                <span class="mono" id="footerSystemInfo"></span>
             </div>
         </div>
-    </section>
+    </footer>
 
-    <!-- Public Tracking Modal -->
-    <div id="trackingModal" class="modal-overlay">
-        <div class="modal-card">
-            <div class="modal-header">
-                <h3 id="modalTrackId">Complaint Status</h3>
-                <button class="btn btn-sm btn-secondary" onclick="closeTrackingModal()">✕</button>
-            </div>
-            <div id="modalTrackBody">
-                <!-- Injected via JS -->
-            </div>
-        </div>
-    </div>
-
-    <!-- Scripts -->
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-    <script src="js/config.js?v=20261206i"></script>
-    <script src="js/i18n.js?v=20261206i"></script>
-    <script src="js/api.js?v=20261206i"></script>
-    <script src="js/charts.js?v=20261206i"></script>
-    <script src="js/map.js?v=20261206i"></script>
-    <script src="js/smartcity-ui.js?v=20261206i"></script>
-    <script src="js/floating-chatbot-character.js?v=20261206i"></script>
-    <script src="js/landing.js?v=20261206i"></script>
+    <script src="js/config.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/landing.js"></script>
 </body>
 
 </html>
