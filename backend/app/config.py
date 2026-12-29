@@ -36,8 +36,12 @@ def _clean_secret(val: str) -> str:
 
 _load_env_file(PROJECT_ROOT / ".env")
 
-UPLOAD_DIR = os.getenv("UPLOAD_DIR", str(BASE_DIR / "uploads"))
-DATABASE_PATH = os.getenv("DATABASE_PATH", str(PROJECT_ROOT / "database" / "community_complaints.db"))
+_IS_VERCEL = bool(os.getenv("VERCEL"))
+_DEFAULT_UPLOAD_DIR = "/tmp/uploads" if _IS_VERCEL else str(BASE_DIR / "uploads")
+_DEFAULT_DB_PATH = "/tmp/community_complaints.db" if _IS_VERCEL else str(PROJECT_ROOT / "database" / "community_complaints.db")
+
+UPLOAD_DIR = os.getenv("UPLOAD_DIR", _DEFAULT_UPLOAD_DIR)
+DATABASE_PATH = os.getenv("DATABASE_PATH", _DEFAULT_DB_PATH)
 
 # Database backend: "sqlite" (default) or "supabase" (PostgreSQL via SUPABASE_DB_URL)
 DB_BACKEND = os.getenv("DB_BACKEND", "sqlite").strip().lower()
