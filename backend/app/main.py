@@ -21,7 +21,10 @@ from backend.app.services.gemini_service import get_gemini_status
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     print("[SYSTEM] Initializing database and loading AI complaint classifier...")
-    init_db()
+    try:
+        init_db()
+    except Exception as e:
+        print(f"[SYSTEM] Database init warning: {e}")
     try:
         from backend.app.ml.classifier_service import get_model
         get_model()
@@ -72,8 +75,11 @@ def health_check():
         "ai": get_gemini_status(),
     }
 
-os.makedirs(UPLOAD_DIR, exist_ok=True)
-app.mount("/uploads", StaticFiles(directory=UPLOAD_DIR), name="uploads")
+try:
+    os.makedirs(UPLOAD_DIR, exist_ok=True)
+    app.mount("/uploads", StaticFiles(directory=UPLOAD_DIR), name="uploads")
+except Exception as e:
+    print(f"[SYSTEM] Upload mount warning: {e}")
 
 frontend_dir = os.path.join(PROJECT_ROOT, "frontend")
 if os.path.exists(frontend_dir):

@@ -36,9 +36,9 @@ def _clean_secret(val: str) -> str:
 
 _load_env_file(PROJECT_ROOT / ".env")
 
-_IS_VERCEL = bool(os.getenv("VERCEL"))
-_DEFAULT_UPLOAD_DIR = "/tmp/uploads" if _IS_VERCEL else str(BASE_DIR / "uploads")
-_DEFAULT_DB_PATH = "/tmp/community_complaints.db" if _IS_VERCEL else str(PROJECT_ROOT / "database" / "community_complaints.db")
+_IS_SERVERLESS = bool(os.getenv("VERCEL") or os.getenv("AWS_LAMBDA_FUNCTION_NAME"))
+_DEFAULT_UPLOAD_DIR = "/tmp/uploads" if _IS_SERVERLESS else str(BASE_DIR / "uploads")
+_DEFAULT_DB_PATH = "/tmp/community_complaints.db" if _IS_SERVERLESS else str(PROJECT_ROOT / "database" / "community_complaints.db")
 
 UPLOAD_DIR = os.getenv("UPLOAD_DIR", _DEFAULT_UPLOAD_DIR)
 DATABASE_PATH = os.getenv("DATABASE_PATH", _DEFAULT_DB_PATH)
@@ -67,5 +67,14 @@ GEMINI_API_KEY = _clean_secret(os.getenv("GEMINI_API_KEY", ""))
 GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-flash-latest").strip() or "gemini-flash-latest"
 GEMINI_TIMEOUT_SECONDS = float(os.getenv("GEMINI_TIMEOUT_SECONDS", "12"))
 
-os.makedirs(UPLOAD_DIR, exist_ok=True)
-os.makedirs(os.path.dirname(os.path.abspath(DATABASE_PATH)), exist_ok=True)
+try:
+    os.makedirs(UPLOAD_DIR, exist_ok=True)
+except OSError:
+    UPLOAD_DIR = "/tmp/uploads"
+    os.makedirs(UPLOAD_DIR, exist_ok=True)
+
+try:
+    os.makedirs(os.path.dirname(os.path.abspath(DATABASE_PATH)), exist_ok=True)
+except OSError:
+    DATABASE_PATH = "/tmp/community_complaints.db"
+    os.makedirs("/tmp", exist_ok=True)
